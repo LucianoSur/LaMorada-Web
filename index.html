@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>La Morada del Nuevo Tango</title>
   <link rel="icon" type="image/png" href="img/logos/capitan.png" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
@@ -27,8 +27,6 @@
       color: var(--white);
       font-family: 'Barlow Condensed', sans-serif;
       overflow-x: hidden;
-      word-break: break-word;
-      overflow-wrap: break-word;
     }
 
     /* SCANLINES overlay */
@@ -197,8 +195,6 @@
       cursor: pointer;
       text-decoration: none;
       transition: all 0.2s;
-      display: inline-block;
-      text-align: center;
     }
 
     .btn-primary {
@@ -230,7 +226,7 @@
 
     .section-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2rem, 6vw, 5rem);
+      font-size: clamp(2.5rem, 6vw, 5rem);
       letter-spacing: 0.05em;
       line-height: 1;
       margin-bottom: 1rem;
@@ -293,7 +289,7 @@
 
     .videos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 1.5rem;
     }
 
@@ -319,16 +315,13 @@
 
     .video-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem;
+      font-size: 1.1rem;
       letter-spacing: 0.05em;
       color: var(--white);
       margin-bottom: 0.3rem;
-      white-space: normal;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
     }
 
     .video-date {
@@ -415,7 +408,7 @@
     .redes-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.5rem;
       justify-content: center;
       margin-top: 3rem;
     }
@@ -424,19 +417,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-      padding: 1.5rem;
+      gap: 0.8rem;
+      padding: 2rem 2.5rem;
       border: 1px solid rgba(255,255,255,0.08);
       background: var(--card-bg);
       text-decoration: none;
       color: var(--white);
       transition: all 0.3s;
-      min-width: 100px;
+      min-width: 140px;
     }
 
     .red-card:hover { border-color: var(--magenta); transform: translateY(-6px); box-shadow: 0 10px 30px rgba(229,0,164,0.2); }
-    .red-card svg { width: 32px; height: 32px; fill: currentColor; }
-    .red-card span { font-family: 'Bebas Neue', sans-serif; font-size: 0.9rem; letter-spacing: 0.1em; }
+    .red-card svg { width: 36px; height: 36px; fill: currentColor; }
+    .red-card span { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.1em; }
 
     .red-yt:hover { border-color: #ff0000; box-shadow: 0 10px 30px rgba(255,0,0,0.2); color: #ff0000; }
     .red-tw:hover { border-color: #9147ff; box-shadow: 0 10px 30px rgba(145,71,255,0.2); color: #9147ff; }
@@ -463,23 +456,23 @@
 
     .qr-container {
       border: 1px solid rgba(229,0,164,0.3);
-      padding: 1rem;
+      padding: 1.5rem;
       background: var(--card-bg);
       display: inline-block;
       margin: 0 auto;
     }
 
     .qr-container img {
-      width: 140px;
-      height: 140px;
+      width: 160px;
+      height: 160px;
       display: block;
       filter: invert(1);
     }
 
     .qr-label {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
       color: var(--magenta);
       text-align: center;
       margin-top: 0.8rem;
@@ -487,7 +480,7 @@
     }
 
     .contacto-text {
-      font-size: 1rem;
+      font-size: 1.1rem;
       color: #aaaacc;
       max-width: 500px;
       line-height: 1.7;
@@ -497,24 +490,24 @@
     footer {
       background: var(--bg);
       border-top: 1px solid rgba(229,0,164,0.2);
-      padding: 2rem;
+      padding: 3rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1rem;
+      gap: 1.5rem;
       text-align: center;
     }
 
     .footer-logos {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 2rem;
       flex-wrap: wrap;
       justify-content: center;
     }
 
     .footer-logos img {
-      height: 40px;
+      height: 48px;
       filter: grayscale(1) brightness(0.6);
       transition: filter 0.3s;
     }
@@ -522,7 +515,7 @@
     .footer-logos img:hover { filter: grayscale(0) brightness(1); }
 
     .footer-copy {
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       color: var(--gray);
       letter-spacing: 0.1em;
     }
@@ -532,14 +525,14 @@
     /* ─── COLUMNAS ─── */
     .columnas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
       gap: 2rem;
     }
 
     .columna-card {
       background: var(--card-bg);
       border: 1px solid rgba(229,0,164,0.15);
-      padding: 1.5rem;
+      padding: 2rem;
       display: flex;
       flex-direction: column;
       transition: border-color 0.3s;
@@ -556,33 +549,33 @@
 
     .columna-numero {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.8rem;
+      font-size: 2rem;
       color: var(--magenta);
       opacity: 0.4;
       line-height: 1;
-      min-width: 35px;
+      min-width: 40px;
     }
 
     .columna-titulo {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.6rem;
       letter-spacing: 0.05em;
       color: var(--white);
-      line-height: 1.2;
+      line-height: 1;
     }
 
     .columna-conductor {
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       color: var(--magenta);
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-top: 0.2rem;
+      margin-top: 0.3rem;
     }
 
     .columna-desc {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 300;
-      line-height: 1.6;
+      line-height: 1.7;
       color: #aaaacc;
       margin-bottom: 1.5rem;
     }
@@ -602,11 +595,11 @@
 
     .columna-player-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 0.9rem;
+      font-size: 1rem;
       letter-spacing: 0.05em;
       color: var(--white);
       padding: 0.5rem 0;
-      white-space: normal;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -652,21 +645,17 @@
       justify-content: center;
     }
 
-    /* Mensaje de error en columnas */
-    .columna-error {
-      font-size: 0.8rem;
-      color: var(--gray);
-      padding: 1rem 0;
-      text-align: center;
-      border-top: 1px solid rgba(229,0,164,0.2);
+    @media (max-width: 768px) {
+      .columnas-grid { grid-template-columns: 1fr; }
+      .columna-thumbs { grid-template-columns: repeat(3, 1fr); }
     }
 
     /* ─── AMIGOS ─── */
     .amigo-card {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      padding: 1.5rem;
+      gap: 0.6rem;
+      padding: 1.8rem;
       border: 1px solid rgba(229,0,164,0.15);
       background: var(--card-bg);
       text-decoration: none;
@@ -677,22 +666,22 @@
 
     .amigo-nombre {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       letter-spacing: 0.05em;
       color: var(--white);
     }
 
     .amigo-desc {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 300;
       color: #aaaacc;
-      line-height: 1.5;
+      line-height: 1.6;
       flex: 1;
     }
 
     .amigo-link {
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.6rem;
+      font-size: 0.65rem;
       letter-spacing: 0.2em;
       color: var(--cyan);
       margin-top: 0.5rem;
@@ -730,7 +719,6 @@
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
         background: rgba(8,8,16,0.98);
-        backdrop-filter: blur(12px);
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -740,71 +728,36 @@
         z-index: 150;
         overflow-y: auto;
         padding: 2rem;
-        margin: 0;
-        list-style: none;
       }
 
       .nav-links.open { transform: translateX(0); }
-      .nav-links a { font-size: 1.5rem; }
+      .nav-links a { font-size: 1.8rem; }
 
-      section { padding: 4rem 1.5rem; }
-      #programa, #equipo, #contacto, #premios { padding: 4rem 1.5rem; }
+      section { padding: 4rem 1.2rem; }
+      #programa, #equipo, #contacto, #premios { padding: 4rem 1.2rem; }
 
-      .hero-logo { width: 160px; }
+      .hero-logo { width: 180px; }
 
-      .hero-sub { font-size: 1rem; letter-spacing: 0.15em; }
+      .section-title { font-size: clamp(2rem, 10vw, 3.5rem); }
 
-      .hero-cta { flex-direction: column; align-items: center; width: 100%; }
-      .btn { width: 100%; max-width: 260px; }
-
-      .programa-text { font-size: 1rem; }
-
-      .plataformas { flex-direction: column; align-items: stretch; }
-      .plataforma-badge { justify-content: center; }
-
-      .equipo-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-      .miembro-nombre { font-size: 1rem; }
-      .miembro-rol { font-size: 0.7rem; }
-
+      .equipo-grid { grid-template-columns: repeat(2, 1fr); }
       .videos-grid { grid-template-columns: 1fr; }
 
-      .redes-grid { gap: 0.8rem; }
-      .red-card { min-width: 80px; padding: 1rem; }
-      .red-card svg { width: 28px; height: 28px; }
-      .red-card span { font-size: 0.8rem; }
+      .plataformas { flex-direction: column; }
+      .plataforma-badge { justify-content: center; }
 
-      .footer-logos img { height: 32px; }
-
-      .columnas-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .columna-card { padding: 1.2rem; }
-      .columna-titulo { font-size: 1.2rem; }
-      .columna-desc { font-size: 0.9rem; }
-      .columna-thumbs { grid-template-columns: repeat(3, 1fr); }
-
-      .qr-container img { width: 120px; height: 120px; }
-      .qr-container { padding: 0.8rem; }
-
-      .contacto-text { font-size: 0.9rem; }
-
-      .amigo-card { padding: 1.2rem; }
-      .amigo-nombre { font-size: 1.2rem; }
-
-      /* Premios section en mobile */
       #premios > div > div[style*="grid"] {
         display: flex !important;
         flex-direction: column !important;
-        gap: 2rem;
       }
-    }
 
-    @media (max-width: 480px) {
-      .equipo-grid { grid-template-columns: 1fr; }
-      .hero-logo { width: 140px; }
-      .hero-sub { font-size: 0.85rem; }
-      .section-title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
-      .columna-thumbs { grid-template-columns: repeat(2, 1fr); }
-      .red-card { min-width: 70px; padding: 0.8rem; }
-      .red-card svg { width: 24px; height: 24px; }
+      .redes-grid { gap: 1rem; }
+      .red-card { min-width: 120px; padding: 1.5rem 1rem; }
+
+      .footer-logos img { height: 36px; }
+
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 280px; text-align: center; }
     }
   </style>
 </head>
@@ -929,8 +882,9 @@
       <div>
         <p class="section-label" style="margin-bottom: 1rem;">// Escuchá a los nominados</p>
         <iframe
-          style="border-radius: 4px; background: #0a0a14; width: 100%;"
+          style="border-radius: 4px; border: 1px solid rgba(229,0,164,0.2);"
           src="https://open.spotify.com/embed/playlist/0QnH0GrTPUru6ceBMUKSYv?utm_source=generator&theme=0"
+          width="100%"
           height="352"
           frameBorder="0"
           allowfullscreen=""
@@ -1039,7 +993,7 @@
         </div>
         <p class="columna-desc">Teo Ballesi se mete de lleno en el universo del instrumento más profundo del tango. Entrevistas a contrabajistas de la escena, yeites, trucos y experiencias de oficio en formato de masterclass, con música en vivo desde el estudio de La Morada.</p>
         <div class="columna-videos" id="col-contrabajo"></div>
-        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAugGMUIWeCCidEAmplt7ipy" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block; text-align: center;">Ver playlist completa</a>
+        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAugGMUIWeCCidEAmplt7ipy" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
       </div>
 
       <!-- ESTO ES TANGO -->
@@ -1053,7 +1007,7 @@
         </div>
         <p class="columna-desc">Nehuén Martino se hace una pregunta tan simple como incómoda: ¿qué es lo que hace al tango, tango? Conversaciones con músicos, compositores y referentes que exploran los límites, las tradiciones y las transformaciones del género en el siglo XXI.</p>
         <div class="columna-videos" id="col-estotango"></div>
-        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAvYpQl-cS5ClXPkANhLbyfL" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block; text-align: center;">Ver playlist completa</a>
+        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAvYpQl-cS5ClXPkANhLbyfL" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
       </div>
 
       <!-- TANGOS DE COSECHA PROPIA -->
@@ -1067,7 +1021,7 @@
         </div>
         <p class="columna-desc">El espacio dedicado a la producción musical de La Morada. Tangos grabados y producidos en el estudio del programa, donde músicos invitados interpretan obras propias y repertorio nuevo — un archivo vivo del tango que se está creando hoy.</p>
         <div class="columna-videos" id="col-cosecha"></div>
-        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAvhYYmlDGcTve3ums8I28Vi" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block; text-align: center;">Ver playlist completa</a>
+        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAvhYYmlDGcTve3ums8I28Vi" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
       </div>
 
     </div>
@@ -1076,7 +1030,7 @@
 
 <!-- REDES -->
 <section id="redes">
-  <p class="section-label">// 005</p>
+  <p class="section-label">// 004</p>
   <h2 class="section-title">Seguinos en <span>Redes</span></h2>
   <div class="divider" style="margin: 0 auto 3rem;"></div>
   <div class="redes-grid">
@@ -1112,7 +1066,7 @@
 <!-- AMIGOS -->
 <section id="amigos" style="background: var(--bg); max-width: 100%; padding: 6rem 3rem;">
   <div style="max-width: 1300px; margin: 0 auto;">
-    <p class="section-label">// 008</p>
+    <p class="section-label">// 009</p>
     <h2 class="section-title">Amigos de <span>La Morada</span></h2>
     <div class="divider"></div>
     <p class="programa-text" style="margin-bottom: 2.5rem;">Medios, portales y proyectos que forman parte de la escena del tango contemporáneo.</p>
@@ -1148,20 +1102,20 @@
 
 <!-- CONTACTO -->
 <section id="contacto" style="text-align: center;">
-  <p class="section-label">// 007</p>
+  <p class="section-label">// 005</p>
   <h2 class="section-title"><span>Contacto</span></h2>
   <div class="divider" style="margin: 0 auto 3rem;"></div>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 2rem;">
     <p class="contacto-text">
       Todos nuestros links en un solo lugar. Escaneá el QR o visitá nuestro Linktree.
     </p>
-    <div style="display:flex; gap: 1.5rem; flex-wrap:wrap; justify-content:center;">
-      <a href="tel:+541524092854" style="display:flex; align-items:center; gap:0.5rem; color:var(--cyan); text-decoration:none; font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+    <div style="display:flex; gap: 2rem; flex-wrap:wrap; justify-content:center;">
+      <a href="tel:+541524092854" style="display:flex; align-items:center; gap:0.6rem; color:var(--cyan); text-decoration:none; font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.1em;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
         +54 15 2409-2854
       </a>
-      <a href="/cdn-cgi/l/email-protection#88e4fdebe1e9e6e7fbfdfac8efe5e9e1e4a6ebe7e5" style="display:flex; align-items:center; gap:0.5rem; color:var(--cyan); text-decoration:none; font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <a href="/cdn-cgi/l/email-protection#88e4fdebe1e9e6e7fbfdfac8efe5e9e1e4a6ebe7e5" style="display:flex; align-items:center; gap:0.6rem; color:var(--cyan); text-decoration:none; font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.1em;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
         <span class="__cf_email__" data-cfemail="c4a8b1a7ada5aaabb7b1b684a3a9a5ada8eaa7aba9">[email&#160;protected]</span>
       </a>
     </div>
@@ -1187,28 +1141,25 @@
   </p>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   // ─── MENÚ HAMBURGUESA ──────────────────────────────────────────
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navLinks');
   const navLinkItems = document.querySelectorAll('.nav-link');
 
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      navToggle.classList.toggle('active');
-      navMenu.classList.toggle('open');
-      document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
-    });
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navMenu.classList.toggle('open');
+    document.body.style.overflow = navMenu.classList.contains('open') ? 'hidden' : '';
+  });
 
-    navLinkItems.forEach(link => {
-      link.addEventListener('click', () => {
-        navToggle.classList.remove('active');
-        navMenu.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+  navLinkItems.forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('active');
+      navMenu.classList.remove('open');
+      document.body.style.overflow = '';
     });
-  }
+  });
 
   // ─── COLUMNAS ──────────────────────────────────────────────────
   const PLAYLISTS = [
@@ -1221,15 +1172,13 @@
     const CACHE_KEY = `morada_pl_${playlistId}`;
     const CACHE_TIME = `morada_pl_time_${playlistId}`;
     const CACHE_HOURS = 24;
-    const container = document.getElementById(containerId);
-    if (!container) return;
 
     const cached = localStorage.getItem(CACHE_KEY);
     const cachedTime = localStorage.getItem(CACHE_TIME);
     if (cached && cachedTime) {
       const hoursAgo = (Date.now() - parseInt(cachedTime)) / (1000 * 60 * 60);
       if (hoursAgo < CACHE_HOURS) {
-        renderPlaylistVideos(JSON.parse(cached), container);
+        renderPlaylistVideos(JSON.parse(cached), containerId);
         return;
       }
     }
@@ -1241,21 +1190,17 @@
       if (data.items) {
         localStorage.setItem(CACHE_KEY, JSON.stringify(data.items));
         localStorage.setItem(CACHE_TIME, Date.now().toString());
-        renderPlaylistVideos(data.items, container);
-      } else {
-        throw new Error('No items');
+        renderPlaylistVideos(data.items, containerId);
       }
     } catch (err) {
-      container.innerHTML = `<div class="columna-error">// No se pudieron cargar los videos</div>`;
+      document.getElementById(containerId).innerHTML = '';
     }
   }
 
-  function renderPlaylistVideos(items, container) {
+  function renderPlaylistVideos(items, containerId) {
+    const container = document.getElementById(containerId);
     container.innerHTML = '';
-    if (!items || items.length === 0) {
-      container.innerHTML = `<div class="columna-error">// No hay videos disponibles</div>`;
-      return;
-    }
+    if (!items || items.length === 0) return;
 
     // Primer video como player embebido
     const first = items[0];
@@ -1292,7 +1237,10 @@
     }
   }
 
+  PLAYLISTS.forEach(pl => loadPlaylistVideos(pl.id, pl.container));
+
   // ─── YOUTUBE API ───────────────────────────────────────────────
+  // IMPORTANTE: Reemplazá TU_API_KEY_AQUI con tu clave de Google
   const API_KEY = 'AIzaSyB9U-2cwKb00WU-L1d57megS5-qwVrgkJw';
   const MAX_RESULTS = 6;
 
@@ -1305,6 +1253,7 @@
     const CACHE_TIME = 'morada_videos_time';
     const CACHE_HOURS = 24;
 
+    // Verificar si hay caché válido
     const cached = localStorage.getItem(CACHE_KEY);
     const cachedTime = localStorage.getItem(CACHE_TIME);
     if (cached && cachedTime) {
@@ -1314,13 +1263,29 @@
       }
     }
 
-    const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&maxResults=${MAX_RESULTS}&order=date&type=video&videoDuration=medium&key=${API_KEY}`;
-    const res = await fetch(url);
-    const data = await res.json();
-    if (data.items) {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(data.items));
+    // Dos llamadas: medium (4-20 min) y long (más de 20 min) — excluye Shorts
+    const baseUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&maxResults=${MAX_RESULTS}&order=date&type=video&key=${API_KEY}`;
+    const [resMedium, resLong] = await Promise.all([
+      fetch(baseUrl + '&videoDuration=medium'),
+      fetch(baseUrl + '&videoDuration=long')
+    ]);
+    const [dataMedium, dataLong] = await Promise.all([
+      resMedium.json(),
+      resLong.json()
+    ]);
+
+    const itemsMedium = dataMedium.items || [];
+    const itemsLong = dataLong.items || [];
+
+    // Combinar, ordenar por fecha y tomar los 6 más recientes
+    const combined = [...itemsMedium, ...itemsLong]
+      .sort((a, b) => new Date(b.snippet.publishedAt) - new Date(a.snippet.publishedAt))
+      .slice(0, MAX_RESULTS);
+
+    if (combined.length > 0) {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(combined));
       localStorage.setItem(CACHE_TIME, Date.now().toString());
-      return data.items;
+      return combined;
     }
     throw new Error('No se pudieron cargar los videos');
   }
@@ -1368,9 +1333,7 @@
     }
   }
 
-  // Inicializar
   loadVideos();
-  PLAYLISTS.forEach(pl => loadPlaylistVideos(pl.id, pl.container));
 
   // ─── NAV activo al hacer scroll ────────────────────────────────
   const sections = document.querySelectorAll('section, #hero');
