@@ -12,6 +12,8 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#130b2
 main{width:min(100%,960px);padding:8px}
 canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:none;cursor:pointer;background:#2b1a5e}
 button{display:block;margin:8px auto 0;background:none;border:1px solid #6a58a8;color:#b9a8e0;border-radius:6px;padding:4px 14px;font:14px system-ui,sans-serif;cursor:pointer}
+p.rot{display:none;color:#ffd23f;font-weight:600}
+@media (orientation:portrait) and (max-width:700px){p.rot{display:block}}
 p.ev{color:#fff6e6;font-weight:600}
 p{margin:10px 0 0;text-align:center;color:#b9a8e0;font-size:14px}
 </style>
@@ -19,8 +21,10 @@ p{margin:10px 0 0;text-align:center;color:#b9a8e0;font-size:14px}
 <body>
 <main>
 <canvas id="g" aria-label="Corré guachín, el tango te espera. Juego: esquivá a la cana y juntá los logos"></canvas>
-<p>Saltar: Espacio, flecha arriba o toque (mantené para saltar más alto). Agacharse: flecha abajo, S o tocar la parte de abajo de la pantalla.</p>
-<p class="ev">Milonga del Bicentenario: sábado 5 de diciembre, Colón y Berutti, Avellaneda. Clase a las 21 hs y milonga hasta las 2. Entrada a la gorra.</p>
+<p class="rot">Para jugar mejor en el celu, girá el teléfono a horizontal.</p>
+<p>En PC: saltar con Espacio o flecha arriba (mantené para saltar más alto), agacharse con flecha abajo o S. En el celu: tocá la pantalla para saltar (mantené para ir más alto) y tocá la parte de abajo para agacharte. Juntá los 5 logos para volverte imparable.</p>
+<p class="ev">Milonga del Bicentenario: sábado 5 de diciembre, Colón y Berutti, Avellaneda. Clase a las 21 hs y milonga hasta las 2, después el after en Leales y Pampeanos. Entrada a la gorra.</p>
+<p>Premios: un pancho a los 3000 m, pancho y coca a los 6000 m y un vino a los 12000 m. Sacale una captura a la pantalla del final y canjealo en la barra de La Morada.</p>
 <button id="mu" type="button">Música: sí</button>
 <audio id="bgm" loop preload="auto">
 <!-- Bajá el mp3 de Suno y subilo al lado de este archivo como tema.mp3. Si no está, usa el link de Suno. -->
@@ -64,7 +68,7 @@ const MSGS=['Última Milonga del Bicentenario: sábado 5 de diciembre, Colón y 
 'La mejor barra milonguera de la mano de La Morada. ¡Lxs esperamos para despedir el año!'];
 let best=0;try{best=+localStorage.getItem('morada_best')||0}catch(e){}
 let S;
-function reset(st){S={st,t:0,dist:0,bonus:0,speed:6,scroll:0,py:GY-40,vy:0,obs:[],logos:[],got:{},nextO:350,nextL:300,flash:0,flashT:'¡Tango para todxs!',giant:0,pan:[],pt:2800+Math.random()*800,mi:0,msgDur:520,lastL:'',power:0,fade:0,zone:0,place:'',boca:false,bocaEnd:0,bocaA:0,msg:0,mt:'',duck:false,deadAt:0}}
+function reset(st){S={st,t:0,dist:0,bonus:0,pops:[],speed:6,scroll:0,py:GY-40,vy:0,obs:[],logos:[],got:{},nextO:350,nextL:300,flash:0,flashT:'¡Poder milonguero!',giant:0,pan:[],pt:2800+Math.random()*800,mi:0,msgDur:520,lastL:'',power:0,fade:0,zone:0,place:'',boca:false,bocaEnd:0,bocaA:0,msg:0,mt:'',duck:false,deadAt:0}}
 reset('intro');
 const score=()=>Math.floor(S.dist)+S.bonus;
 
@@ -93,6 +97,16 @@ function drawCop(x,y,t){
 }
 const copW=n=>n*32+(n-1)*10,T=(o,i)=>(o.run?S.t*2.5:S.t)+i*5;
 
+const addB=(n,x,y,big)=>{S.bonus+=n;S.pops.push({txt:'+'+n,x,y,l:big?90:55,big})};
+function drawCar(x,y,t){
+  const f=Math.floor(t/6)%2;
+  R('#f4f4f4',x,y+12,84,16);R('#25336b',x,y+20,84,6);R('#f4f4f4',x+18,y,42,13);
+  R('#8fb4e8',x+22,y+3,15,9);R('#8fb4e8',x+41,y+3,15,9);R('#25336b',x+18,y,42,2);
+  R(f?'#ff3b3b':'#3b6bff',x+28,y-4,10,4);R(f?'#3b6bff':'#ff3b3b',x+40,y-4,10,4);
+  R('#ffe27a',x,y+15,4,5);R('#c4452d',x+80,y+15,4,5);
+  ctx.font='700 7px system-ui,sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('POLICÍA',x+42,y+25);ctx.textAlign='left';
+  for(const cx of [20,64]){ctx.fillStyle='#111';ctx.beginPath();ctx.arc(x+cx,y+29,7,0,7);ctx.fill();ctx.fillStyle='#9aa0b4';ctx.beginPath();ctx.arc(x+cx,y+29,3,0,7);ctx.fill()}
+}
 function drawHeli(x,y,t){
   const u=4,r=(c,a,b,w,h)=>R(c,x+a*u,y+b*u,w*u,h*u),f=Math.floor(t/2)%2;
   r('#1a1a2e',f?0:2,0,f?15:11,1);r('#1a1a2e',7,1,1,1);
@@ -101,10 +115,10 @@ function drawHeli(x,y,t){
   r(Math.floor(t/6)%2?'#ff3b3b':'#3b6bff',5,1,2,1);r('#111',2,5,8,1);
 }
 function drawObs(o){
-  const w=o.heli?60:copW(o.n),h=o.heli?24:48;
+  const w=o.heli?60:o.car?84:copW(o.n),h=o.heli?24:o.car?36:48;
   ctx.save();
   if(o.fly){ctx.translate(o.x+w/2,o.y+h/2);ctx.rotate(o.rot);ctx.translate(-w/2,-h/2)}else ctx.translate(o.x,o.y);
-  if(o.heli)drawHeli(0,0,S.t);else for(let i=0;i<o.n;i++)drawCop(i*42,0,T(o,i));
+  if(o.heli)drawHeli(0,0,S.t);else if(o.car)drawCar(0,0,S.t);else for(let i=0;i<o.n;i++)drawCop(i*42,0,T(o,i));
   ctx.restore();
 }
 function layer(arr,off,col,win){
@@ -324,6 +338,7 @@ function draw(){
   for(const o of S.obs)drawObs(o);for(const q of S.pan)drawPancho(q.x,q.y,S.t);
   if(S.giant>0){const k=gk();ctx.save();ctx.translate(90,S.py+40);ctx.scale(k,k);drawPlayer(0,-40,S.py<GY-40,S.t,S.power);ctx.restore()}else if(S.duck&&S.py>=GY-40){ctx.save();ctx.translate(0,GY);ctx.scale(1,.55);ctx.translate(0,-GY);drawPlayer(90,S.py,false,S.t*1.6,S.power);ctx.restore()}else drawPlayer(90,S.py,S.py<GY-40,S.t,S.power);
 
+  ctx.textAlign='center';for(const q of S.pops){ctx.globalAlpha=Math.min(1,q.l/20);ctx.font=(q.big?'700 30px':'700 20px')+' system-ui,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a1030';ctx.strokeText(q.txt,q.x,q.y);ctx.fillStyle='#ffd23f';ctx.fillText(q.txt,q.x,q.y)}ctx.globalAlpha=1;ctx.textAlign='left';
   if(S.msg>0){
     R('rgba(20,10,40,.92)',0,GY+12,W,H-GY-12);
     ctx.font='700 20px system-ui,sans-serif';ctx.fillStyle='#ffd23f';
@@ -335,11 +350,31 @@ function draw(){
   for(const k of ORDER){const w=lw(k,34);ctx.globalAlpha=S.got[k]?1:.28;ctx.drawImage(IM[k],hx,10,w,34);hx+=w+10}
   ctx.globalAlpha=1;if(S.power>0){R('rgba(0,0,0,.35)',12,52,160,8);R('#ffd23f',12,52,160*S.power/POWER,8)}if(S.giant>0){R('rgba(0,0,0,.35)',12,64,160,8);R('#e8803a',12,64,160*S.giant/GIANT,8)}ctx.textAlign='right';ctx.fillStyle='#fff6e6';
   ctx.font='700 20px system-ui,sans-serif';ctx.fillText(score()+' m',W-14,30);
-  ctx.font='14px system-ui,sans-serif';ctx.fillText('Récord '+Math.max(best,score())+' m',W-14,50);
+  ctx.font='14px system-ui,sans-serif';ctx.fillText('Récord '+Math.max(best,score())+' m',W-14,50);if(S.bonus>0){ctx.fillStyle='#ffd23f';ctx.fillText('Bonus +'+S.bonus+' m',W-14,70);ctx.fillStyle='#fff6e6'}
   ctx.textAlign='left';
   if(S.flash>0){ctx.textAlign='center';ctx.font='38px Rye,Georgia,serif';ctx.fillStyle='#1a1030';ctx.fillText(S.flashT,403,127);ctx.fillStyle='#fff6e6';ctx.fillText(S.flashT,400,124);ctx.textAlign='left'}
   if(S.fade>0){ctx.globalAlpha=S.fade;R('#000',0,0,W,H);ctx.globalAlpha=1}
-  if(S.st==='over')panel('Te agarró la cana',[...(score()>3000?['¡Pasaste los 3000 m: te ganaste un pancho! Pedilo en la barra.']:[]),score()+' m. Récord: '+best+' m.','Nos vemos el sábado 5 de diciembre en Colón y Berutti.','Espacio o toque para volver a correr.']);
+  if(S.st==='over')overScreen();
+}
+const PRIZES=[[12000,'¡Pasaste los 12000 m: te ganaste un vino!'],[6000,'¡Pasaste los 6000 m: te ganaste un pancho y una coca!'],[3000,'¡Pasaste los 3000 m: te ganaste un pancho!']];
+const NEXTP=[[3000,'Próximo premio: un pancho a los 3000 m'],[6000,'Próximo premio: pancho y coca a los 6000 m'],[12000,'Próximo premio: un vino a los 12000 m']];
+const CRONO=[['21 hs','Clase de Victor y Male'],['22 hs','Titonauta abre la pista'],['24 hs','La Martino Orquesta Típica'],['02 hs','Nos mudamos al after en Leales y Pampeanos']];
+function overScreen(){
+  const sc=score(),pr=PRIZES.find(p=>sc>=p[0]),nx=NEXTP.find(p=>sc<p[0]);
+  R('rgba(26,16,48,.92)',70,8,660,304);ctx.textAlign='center';
+  ctx.font='28px Rye,Georgia,serif';ctx.fillStyle='#c1304b';ctx.fillText('Te agarró la cana',402,44);ctx.fillStyle='#fff6e6';ctx.fillText('Te agarró la cana',400,41);
+  ctx.font='15px system-ui,sans-serif';ctx.fillStyle='#fff6e6';ctx.fillText(sc+' m (incluye '+S.bonus+' de bonus). Récord: '+best+' m.',400,66);
+  let y=88;
+  if(pr){ctx.font='700 17px system-ui,sans-serif';ctx.fillStyle='#ffd23f';ctx.fillText(pr[1],400,y);y+=20;
+    ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#fff6e6';ctx.fillText('Sacale una captura a esta pantalla y mostrala en la barra de La Morada.',400,y);y+=18}
+  else{ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#fff6e6';ctx.fillText('Los premios se canjean en la barra de La Morada con una captura de esta pantalla.',400,y);y+=18}
+  if(nx){ctx.font='14px system-ui,sans-serif';ctx.fillStyle='#b9a8e0';ctx.fillText(nx[1],400,y)}
+  R('rgba(255,210,63,.35)',110,134,580,1);
+  ctx.font='20px Rye,Georgia,serif';ctx.fillStyle='#ffd23f';ctx.fillText('Milonga del Bicentenario',400,160);
+  ctx.font='15px system-ui,sans-serif';ctx.fillStyle='#fff6e6';ctx.fillText('Sábado 5 de diciembre · Colón y Berutti, Avellaneda · Entrada a la gorra',400,181);
+  CRONO.forEach((c,i)=>{const yy=210+i*24;ctx.font='700 17px system-ui,sans-serif';ctx.textAlign='right';ctx.fillStyle='#ffd23f';ctx.fillText(c[0],330,yy);ctx.textAlign='left';ctx.fillStyle='#fff6e6';ctx.fillText(c[1],350,yy)});
+  ctx.textAlign='center';ctx.font='15px system-ui,sans-serif';ctx.fillStyle='#b9a8e0';ctx.fillText('Espacio o toque para volver a correr.',400,304);
+  ctx.textAlign='left';
 }
 const gk=()=>1+1.2*Math.min(1,S.giant/60);
 const IT=300;
@@ -347,13 +382,14 @@ function drawIntro(){
   R('#000',0,0,W,H);const t=S.t,a=(s,d)=>Math.max(0,Math.min(1,(t-s)/d));
   ctx.textAlign='center';ctx.globalAlpha=a(20,40);ctx.font='16px system-ui,sans-serif';ctx.fillStyle='#ffd23f';ctx.fillText('La última Milonga del Bicentenario presenta:',400,42);ctx.globalAlpha=a(60,80);ctx.font='46px Rye,Georgia,serif';
   [['Corré guachín,',92],['el tango te espera',144]].forEach(([s,y])=>{ctx.fillStyle='#c1304b';ctx.fillText(s,404,y+3);ctx.fillStyle='#fff6e6';ctx.fillText(s,400,y)});
-  ctx.globalAlpha=a(170,60);ctx.font='17px system-ui,sans-serif';ctx.fillStyle='#fff6e6';
-  ctx.fillText('Saltá con Espacio, flecha arriba o tocando la pantalla.',400,190);
-  ctx.fillText('Mantené para saltar más alto. Flecha abajo o S para agacharte.',400,214);
-  ctx.fillText('Esquivá a la cana y a los helis. Juntá los 4 logos y te volvés imparable.',400,238);
+  ctx.globalAlpha=a(170,60);ctx.font='16px system-ui,sans-serif';ctx.fillStyle='#fff6e6';
+  ctx.fillText('PC: Espacio o flecha arriba para saltar (mantené para ir más alto), flecha abajo o S para agacharte.',400,176);
+  ctx.fillText('Celu: tocá para saltar (mantené para ir más alto) y tocá la parte de abajo para agacharte.',400,198);
+  ctx.fillText('Esquivá a la cana y a los helis. Juntá los 5 logos y te volvés imparable.',400,220);
+  ctx.fillStyle='#ffd23f';ctx.fillText('En el celu recomendamos jugar en horizontal.',400,242);
   ctx.globalAlpha=a(230,60);
   const ws=ORDER.map(k=>lw(k,30)),tot=ws.reduce((p,c)=>p+c,0)+16*3;let x=(W-tot)/2;
-  ORDER.forEach((k,i)=>{ctx.drawImage(IM[k],x,252,ws[i],30);x+=ws[i]+16});
+  ORDER.forEach((k,i)=>{ctx.drawImage(IM[k],x,254,ws[i],30);x+=ws[i]+16});
   if(t>=IT){ctx.globalAlpha=.45+.55*Math.abs(Math.sin(t/22));ctx.font='20px Rye,Georgia,serif';ctx.fillStyle='#ffd23f';ctx.fillText('Pulsá para continuar',400,308)}
   ctx.globalAlpha=1;ctx.textAlign='left';
 }
@@ -364,27 +400,27 @@ function panel(a,b){
 }
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 function update(dt){
-  S.t+=dt;S.speed=(7+Math.min(7,S.dist/200))*(1+.3*Math.max(0,Math.min(1,S.power/150)));if(S.power>0)S.power-=dt;
+  S.t+=dt;S.pops.forEach(q=>{q.l-=dt;q.y-=.6*dt});S.pops=S.pops.filter(q=>q.l>0);S.speed=(7+Math.min(7,S.dist/200))*(1+.3*Math.max(0,Math.min(1,S.power/150)));if(S.power>0)S.power-=dt;
   const v=S.speed*dt;S.scroll+=v;S.dist+=v/20;
   const z=Math.floor(score()/1500);if(z>S.zone){S.zone=z;S.boca=z%2===1;S.place=S.boca?'Llegaste a La Boca':'Llegaste a Avellaneda';S.mt=MSGS[S.mi%MSGS.length];S.mi++;ctx.font='700 20px system-ui,sans-serif';S.msgDur=Math.ceil((W+ctx.measureText(S.mt).width+40)/3.4);S.msg=S.msgDur}
   
   S.bocaA=Math.max(0,Math.min(1,S.bocaA+(S.boca?1:-1)*dt/50));if(S.msg>0)S.msg-=dt;
   S.vy+=(.65+(S.duck?.9:0))*dt;S.py+=S.vy*dt;if(S.py>=GY-40){S.py=GY-40;S.vy=0}
-  S.nextO-=v;if(S.nextO<=0){const q=Math.random();if(S.dist>80&&Math.random()<.3)S.obs.push({heli:1,x:W+20,y:Math.random()<.5?120:GY-48});else S.obs.push({y:GY-48,x:W+20,n:q<.4?1:q<.8?2:3,run:S.dist>60&&Math.random()<.35});S.nextO=S.speed*36+70+Math.random()*170}
-  S.nextL-=v;if(S.nextL<=0){const pool=[];ORDER.forEach(k=>{if(k===S.lastL)return;for(let i=0;i<(S.got[k]?1:3);i++)pool.push(k)});const k=pool[Math.floor(Math.random()*pool.length)];S.lastL=k;S.logos.push({k,x:W+20,y:92+Math.random()*48});S.nextL=650+Math.random()*500}
+  S.nextO-=v;if(S.nextO<=0){const q=Math.random();if(S.dist>80&&Math.random()<.3)S.obs.push({heli:1,x:W+20,y:Math.random()<.5?120:GY-48});else if(S.dist>120&&Math.random()<.2)S.obs.push({car:1,x:W+20,y:GY-36});else S.obs.push({y:GY-48,x:W+20,n:q<.4?1:q<.8?2:3,run:S.dist>60&&Math.random()<.35});S.nextO=S.speed*36+70+Math.random()*170}
+  S.nextL-=v;if(S.nextL<=0&&S.power>0)S.nextL=900+Math.random()*500;else if(S.nextL<=0){const pool=[];ORDER.forEach(k=>{if(k===S.lastL)return;for(let i=0;i<(S.got[k]?1:3);i++)pool.push(k)});const k=pool[Math.floor(Math.random()*pool.length)];S.lastL=k;let tr;do{tr=Math.floor(Math.random()*3)}while(tr===S.lastT);S.lastT=tr;S.logos.push({k,x:W+20,y:tr===0?GY-LH-6:tr===1?140+Math.random()*22:92+Math.random()*20});S.nextL=650+Math.random()*500}
   if(score()>=S.pt){S.pan.push({x:W+20,y:105+Math.random()*40});S.pt+=2600+Math.random()*1000}
-  S.obs.forEach(o=>{o.x-=v+(o.fly?0:(o.run?2.5*dt:0)+(o.heli?.18*v:0));if(o.fly){o.x+=o.fvx*dt;o.y+=o.fvy*dt;o.fvy+=.6*dt;o.rot+=.3*dt}});S.logos.forEach(l=>l.x-=v);S.pan.forEach(q=>q.x-=v);S.pan=S.pan.filter(q=>q.x>-80);if(S.giant>0)S.giant-=dt;
+  S.obs.forEach(o=>{o.x-=v+(o.fly?0:(o.run?2.5*dt:0)+(o.heli?.18*v:0)+(o.car?.3*v:0));if(o.fly){o.x+=o.fvx*dt;o.y+=o.fvy*dt;o.fvy+=.6*dt;o.rot+=.3*dt}});S.logos.forEach(l=>l.x-=v);S.pan.forEach(q=>q.x-=v);S.pan=S.pan.filter(q=>q.x>-80);if(S.giant>0)S.giant-=dt;
   S.obs=S.obs.filter(o=>o.x>-100&&o.y<H+80);S.logos=S.logos.filter(l=>l.x>-100);
   if(S.flash>0)S.flash-=dt;
   const gt=S.giant>0,k2=gt?gk():1,dk=!gt&&S.duck&&S.py>=GY-40,pl=gt?{x:104-8*k2,y:S.py+38-34*k2,w:16*k2,h:34*k2}:dk?{x:94,y:GY-22,w:20,h:20}:{x:96,y:S.py+4,w:16,h:34};
-  for(const q of S.pan.slice())if(hit(pl,{x:q.x,y:q.y,w:46,h:20})){S.pan.splice(S.pan.indexOf(q),1);S.giant=GIANT;S.bonus+=100;S.flash=120;S.flashT='¡PANCHO GIGANTE!'}
+  for(const q of S.pan.slice())if(hit(pl,{x:q.x,y:q.y,w:46,h:20})){S.pan.splice(S.pan.indexOf(q),1);S.giant=GIANT;addB(100,100,S.py-8);S.flash=120;S.flashT='¡PANCHO GIGANTE!'}
   for(const l of S.logos.slice()){
     if(hit(pl,{x:l.x,y:l.y,w:lw(l.k),h:LH})){
-      S.got[l.k]=true;S.bonus+=50;S.logos.splice(S.logos.indexOf(l),1);
-      if(ORDER.every(k=>S.got[k])){S.bonus+=500;S.flash=150;S.power=POWER;S.got={};S.flashT='¡Tango para todxs!'}
+      S.got[l.k]=true;addB(50,l.x,l.y-6);S.logos.splice(S.logos.indexOf(l),1);
+      if(ORDER.every(k=>S.got[k])){addB(500,l.x,l.y-6,1);S.flash=150;S.power=POWER;S.got={};S.flashT='¡Poder milonguero!';S.logos=[];S.nextL=900+Math.random()*500;break}
     }
   }
-  for(const o of S.obs)if(!o.fly&&hit(pl,o.heli?{x:o.x+6,y:o.y+2,w:48,h:20}:{x:o.x+4,y:GY-44,w:copW(o.n)-4,h:44})){if(S.power>0||S.giant>0){o.fly=1;o.fvx=7;o.fvy=-11;o.rot=0;S.bonus+=100;continue}
+  for(const o of S.obs)if(!o.fly&&hit(pl,o.heli?{x:o.x+6,y:o.y+2,w:48,h:20}:o.car?{x:o.x+4,y:GY-34,w:78,h:34}:{x:o.x+4,y:GY-44,w:copW(o.n)-4,h:44})){if(S.power>0||S.giant>0){o.fly=1;o.fvx=7;o.fvy=-11;o.rot=0;addB(100,o.x,o.y-6);continue}
     S.st='over';S.deadAt=performance.now();
     if(score()>best){best=score();try{localStorage.setItem('morada_best',best)}catch(e){}}
   }
