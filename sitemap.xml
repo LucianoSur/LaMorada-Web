@@ -1,6 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lamoradadeltango.com.ar/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lamoradadeltango.com.ar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/cuarteto/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/cuarteto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/cuarteto/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/cuarteto/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/cuarteto/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/cuarteto/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/cuarteto/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/cuarteto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/cuarteto/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/cuarteto/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/cuarteto/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/cuarteto/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/cuarteto/?lang=de</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/cuarteto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/cuarteto/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/cuarteto/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/cuarteto/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/cuarteto/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/cuarteto/?lang=it</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/cuarteto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/cuarteto/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/cuarteto/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/cuarteto/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/cuarteto/?lang=fr"/>
+  </url>
+  <url>
+    <loc>https://lamoradadeltango.com.ar/cuarteto/?lang=fr</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/cuarteto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/cuarteto/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/cuarteto/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/cuarteto/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/cuarteto/?lang=fr"/>
+  </url>
   <url><loc>https://lamoradadeltango.com.ar/herramientas.html</loc></url>
   <url><loc>https://lamoradadeltango.com.ar/privacidad.html</loc></url>
 </urlset>

@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Morada del Nuevo Tango</title>
-<meta name="description" content="Tango del siglo XXI desde Avellaneda. En vivo los jueves de 20 a 22 por YouTube, Twitch y Kick.">
-<link rel="canonical" href="https://lamoradadeltango.com.ar/">
+  <title>La Morada del Nuevo Tango | Tango contemporáneo en vivo</title>
+<meta name="description" content="Programa de streaming de tango contemporáneo desde Avellaneda, Buenos Aires: entrevistas, orquestas nuevas y música en vivo. Jueves de 20 a 22 por YouTube, Twitch y Kick.">
+<script>document.head.insertAdjacentHTML("beforeend",'<link rel="canonical" href="https://lamoradadeltango.com.ar/'+(/[?&]lang=(en|de|it|fr)(&|$)/.test(location.search)?"?lang="+RegExp.$1:"")+'">')</script>
+<link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/">
+<link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/?lang=en">
+<link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/?lang=de">
+<link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/?lang=it">
+<link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/?lang=fr">
+<link rel="alternate" hreflang="x-default" href="https://lamoradadeltango.com.ar/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://lamoradadeltango.com.ar/#web", "url": "https://lamoradadeltango.com.ar/", "name": "La Morada del Nuevo Tango", "alternateName": "La Morada", "inLanguage": ["es", "en", "de", "it", "fr"]}, {"@type": "Organization", "@id": "https://lamoradadeltango.com.ar/#org", "name": "La Morada del Nuevo Tango", "url": "https://lamoradadeltango.com.ar/", "logo": "https://lamoradadeltango.com.ar/img/web/apple-touch-icon.png", "description": "Programa de streaming de tango contemporáneo desde Avellaneda, Buenos Aires: entrevistas, orquestas nuevas y música en vivo. Jueves de 20 a 22 por YouTube, Twitch y Kick.", "sameAs": ["https://www.youtube.com/@LaMoradatango"]}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="La Morada del Nuevo Tango">
 <meta property="og:description" content="Tango del siglo XXI desde Avellaneda. En vivo los jueves de 20 a 22 por YouTube, Twitch y Kick.">
@@ -863,7 +870,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 <!-- NAV -->
 <nav>
   <a href="#hero" class="nav-logo">
-    <img src="img/logos/capitan.png" alt="La Morada del Nuevo Tango" />
+    <img src="img/web/logo-capitan.webp" alt="La Morada del Nuevo Tango" />
   </a>
   <a href="/cuarteto/" class="ir-cuarteto"><img src="img/web/cuarteto.webp" alt="" />Cuarteto</a>
   <div class="nav-toggle" id="navToggle">
@@ -887,12 +894,12 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 <div id="hero">
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
-  <img src="img/logos/capitan.png" alt="Logo" class="hero-logo" />
-  <div class="hero-title">
-    <div class="line1">LA MORADA DEL</div>
-    <div class="line2">NUEVO TANGO</div>
-    <div class="line3">#TANGOXXI</div>
-  </div>
+  <img src="img/web/logo-capitan.webp" alt="La Morada del Nuevo Tango" class="hero-logo" />
+  <h1 class="hero-title">
+    <span class="line1" style="display:block">LA MORADA DEL</span>
+    <span class="line2">NUEVO TANGO</span>
+    <span class="line3" style="display:block">#TANGOXXI</span>
+  </h1>
   <p class="hero-sub">Streaming en vivo · <span>YouTube · Twitch · Kick</span></p>
   <div class="hero-cta">
     <a href="https://www.youtube.com/@LaMoradatango" target="_blank" class="btn btn-primary">Ver en YouTube</a>
@@ -978,7 +985,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/rodriguez_jaime_g/" target="_blank" class="miembro-card">
-        <img src="img/equipo/jaime.png" alt="Jaime Granda" loading="lazy" />
+        <img src="img/equipo/jaime.webp" alt="Jaime Granda" loading="lazy" />
         <div class="miembro-overlay">
           <div class="miembro-nombre">Jaime Granda</div>
           <div class="miembro-rol">Escritura para Bandoneón</div>
@@ -1140,35 +1147,35 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
     <h2 class="section-title">Amigos de <span>La Morada</span></h2>
     <div class="divider"></div>
     <p class="programa-text" style="margin-bottom: 2.5rem;">Medios, portales y proyectos que forman parte de la escena del tango contemporáneo.</p>
-    <div id="radios" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2.5rem;"><div class="amigo-card"><img class="amigo-logo" src="img/amigos/caff.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Radio CAFF</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://streams.radio.co/s6b80bc417/listen" aria-label="Radio CAFF en vivo" style="width:100%"></audio></div><div class="amigo-card"><img class="amigo-logo" src="img/amigos/doblea.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Doble A Radio</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://sonic.host-live.com:8268/stream" aria-label="Doble A Radio en vivo" style="width:100%"></audio></div></div>
+    <div id="radios" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2.5rem;"><div class="amigo-card"><div class="amigo-nombre">Radio CAFF</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://streams.radio.co/s6b80bc417/listen" aria-label="Radio CAFF en vivo" style="width:100%"></audio></div><div class="amigo-card"><div class="amigo-nombre">Doble A Radio</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://sonic.host-live.com:8268/stream" aria-label="Doble A Radio en vivo" style="width:100%"></audio></div></div>
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;">
 
       <a href="https://www.youtube.com/@BandoClub" target="_blank" class="amigo-card">
-        <img class="amigo-logo" src="img/amigos/bandoclub.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Bando Club</div>
+        <div class="amigo-nombre">Bando Club</div>
         <div class="amigo-desc">Solos de bandoneón por intérpretes de nuestra época.</div>
         <div class="amigo-link">Ver canal →</div>
       </a>
 
       <a href="https://revistaelsordo.com/" target="_blank" class="amigo-card">
-        <img class="amigo-logo" src="img/amigos/elsordo.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Revista El Sordo</div>
+        <div class="amigo-nombre">Revista El Sordo</div>
         <div class="amigo-desc">Periodismo cultural independiente con foco en el tango contemporáneo.</div>
         <div class="amigo-link">revistaelsordo.com →</div>
       </a>
 
       <a href="https://www.fracturaexpuesta.com.ar/gotan/" target="_blank" class="amigo-card">
-        <img class="amigo-logo" src="img/amigos/fracturaexpuesta.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Fractura Expuesta</div>
+        <div class="amigo-nombre">Fractura Expuesta</div>
         <div class="amigo-desc">Portal de referencia en la cobertura del tango actual con más de dos décadas de trayectoria.</div>
         <div class="amigo-link">fracturaexpuesta.com.ar →</div>
       </a>
 
       <a href="https://www.fracturaexpuesta.com.ar/doblearadio/" target="_blank" class="amigo-card">
-        <img class="amigo-logo" src="img/amigos/doblea.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Doble A Radio</div>
+        <div class="amigo-nombre">Doble A Radio</div>
         <div class="amigo-desc">Radio online dedicada al tango contemporáneo — así suena el tango, hoy.</div>
         <div class="amigo-link">doblearadio →</div>
       </a>
 
       <a href="https://www.radiocaff.com.ar/" target="_blank" class="amigo-card">
-        <img class="amigo-logo" src="img/amigos/caff.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Radio CAFF</div>
+        <div class="amigo-nombre">Radio CAFF</div>
         <div class="amigo-desc">La radio del Club Atlético Fernández Fierro. Tango Siglo XXI, en un mundo en ruinas.</div>
         <div class="amigo-link">radiocaff.com.ar →</div>
       </a>
@@ -1209,9 +1216,9 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 <!-- FOOTER -->
 <footer>
   <div class="footer-logos">
-    <img src="img/logos/capitan.png" alt="La Morada del Nuevo Tango" />
-    <a href="/cuarteto/" style="display:flex"><img src="img/logos/cuarteto.png" alt="Cuarteto Extraordinario" /></a>
-    <img src="img/logos/gauchito.png" alt="Gauchito Gil" />
+    <img src="img/web/logo-capitan.webp" alt="La Morada del Nuevo Tango" />
+    <a href="/cuarteto/" style="display:flex"><img src="img/web/logo-cuarteto.webp" alt="Cuarteto Extraordinario" /></a>
+    <img src="img/web/logo-gauchito.webp" alt="Gauchito Gil" />
   </div>
   <p class="footer-copy">
     © 2026 <span>La Morada del Nuevo Tango</span> · Tango Siglo XXI
@@ -1310,6 +1317,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       container.innerHTML += `
         <div class="columna-player">
           <iframe
+            title="Video de YouTube"
             src="https://www.youtube.com/embed/${firstVideoId}"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen loading="lazy">
@@ -1509,7 +1517,7 @@ const TIRA={de:[['Nuevo tango','Neuer Tango'],['Jueves de 20 a 22','Donnerstags 
 // El idioma elegido se comparte con la web del Cuarteto (clave "idioma"). ?lang=de abre directo en ese idioma.
 const L=['es','en','de','it','fr'],s=b.querySelector('select');let g=null;
 try{g=localStorage.getItem('idioma')||localStorage.getItem('lang')}catch(e){}
-let l=[new URLSearchParams(location.search).get('lang'),g,...navigator.languages.map(x=>x.slice(0,2).toLowerCase())].find(x=>L.includes(x))||'en';
+let l=[new URLSearchParams(location.search).get('lang'),g,/bot|crawl|spider|slurp/i.test(navigator.userAgent)?'es':0,...navigator.languages.map(x=>x.slice(0,2).toLowerCase())].find(x=>L.includes(x))||'en';
 const dic=(k,n)=>{
   if(l==='en')return D[k];
   const h=n.nextElementSibling,c=h&&h.firstChild,v=c&&N[k+'|'+(c._es||c.data||'').trim()]||N[k];
@@ -1529,7 +1537,7 @@ function tr(root){
     if(n.data!==t)n.data=t;
   }
 }
-function set(){tr(document.body);document.documentElement.lang=l;s.value=l;b.firstElementChild.textContent=l.toUpperCase()}
+function set(){tr(document.body);document.documentElement.lang=l;document.title='La Morada del Nuevo Tango | '+{es:'Tango contemporáneo en vivo',en:'Contemporary tango, live',de:'Zeitgenössischer Tango, live',it:'Tango contemporaneo dal vivo',fr:'Tango contemporain en direct'}[l];s.value=l;b.firstElementChild.textContent=l.toUpperCase()}
 s.addEventListener('change',()=>{l=s.value;try{localStorage.setItem('idioma',l);localStorage.removeItem('lang')}catch(e){}set()});
 b.addEventListener('keydown',e=>e.stopPropagation());
 set();

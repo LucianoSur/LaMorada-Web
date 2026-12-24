@@ -20,7 +20,6 @@ section{padding:clamp(4rem,9vw,8rem) var(--lado)}
 .barra nav{display:flex;gap:1.75rem;margin-right:auto;margin-left:1rem}
 .barra nav a{text-decoration:none;font-weight:500;padding:.6rem 0}
 .barra nav a:hover{color:var(--celeste)}
-.idioma{background:none;border:0;color:inherit;font:500 1rem var(--texto);text-decoration:underline;text-underline-offset:.25em;cursor:pointer;padding:.7rem .25rem}
 
 .morada,.barra nav a{transition:background .25s,color .25s}
 .barra nav a{white-space:nowrap}
@@ -242,10 +241,10 @@ section.bio,footer{padding-top:17rem}
 @media(max-width:860px){.disco-4{height:29.5rem}.disco-5{height:33rem}}
 @media(max-width:860px){.videos::after{left:55vw;top:-3rem;bottom:auto}}
 
-/* selector de idioma: se ve la sigla y se abre la lista con los nombres */
-.idioma{position:relative;display:flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:0 .4rem;font-weight:700;text-decoration:none}
-.idioma::after{content:"";width:.5rem;height:.5rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15rem) rotate(45deg)}
-.idioma select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
-.idioma option{background:var(--negro);color:var(--blanco)}
-.idioma:hover{color:var(--amarillo)}
-.idioma:focus-within{outline:3px solid var(--amarillo);outline-offset:2px}
+/* selector de idioma: igual al de La Morada */
+.idioma{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;background:#ffe100;color:#14110f;border:2px solid #14110f;box-shadow:3px 3px 0 #14110f;font:1.1rem var(--titulo);text-decoration:none;cursor:pointer;rotate:-3deg}
+.idioma-flecha{font-size:.7em}
+.idioma select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.idioma option{background:#fff;color:#14110f;font-family:sans-serif}
+.idioma:focus-within{outline:3px solid #e5097f;outline-offset:3px}
+footer{padding-bottom:6rem}

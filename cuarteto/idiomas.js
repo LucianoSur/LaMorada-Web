@@ -73,5 +73,5 @@ const TRADUCCIONES = {
   'Back to La Morada del Nuevo Tango': ['Zurück zu La Morada del Nuevo Tango', 'Torna a La Morada del Nuevo Tango', 'Retour à La Morada del Nuevo Tango'],
   'Enlarged photo': ['Vergrößertes Foto', 'Foto ingrandita', 'Photo agrandie'],
   'Close': ['Schließen', 'Chiudi', 'Fermer'],
-  'Cuarteto Extraordinario | Tango from Buenos Aires': ['Cuarteto Extraordinario | Tango aus Buenos Aires', 'Cuarteto Extraordinario | Tango di Buenos Aires', 'Cuarteto Extraordinario | Tango de Buenos Aires'],
+  'Cuarteto Extraordinario | Tango quartet from Buenos Aires': ['Cuarteto Extraordinario | Tangoquartett aus Buenos Aires', 'Cuarteto Extraordinario | Quartetto di tango di Buenos Aires', 'Cuarteto Extraordinario | Quatuor de tango de Buenos Aires'],
 };

@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuarteto Extraordinario | Tango de Buenos Aires</title>
-<meta name="description" content="Cuarteto de tango de Buenos Aires: violín, bandoneón, piano y contrabajo. Música, fotos, rider y contacto para contrataciones.">
+<title>Cuarteto Extraordinario | Cuarteto de tango de Buenos Aires</title>
+<meta name="description" content="Cuarteto de tango de Buenos Aires para festivales, milongas y teatros: violín, bandoneón, piano y contrabajo. Videos en vivo, discos, rider y contacto.">
 <meta property="og:title" content="Cuarteto Extraordinario">
 <meta property="og:description" content="Tango milonguero de Buenos Aires, para escuchar y para bailar.">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://lamoradadeltango.com.ar/cuarteto/">
+<script>document.head.insertAdjacentHTML("beforeend",'<link rel="canonical" href="https://lamoradadeltango.com.ar/cuarteto/'+(/[?&]lang=(en|de|it|fr)(&|$)/.test(location.search)?"?lang="+RegExp.$1:"")+'">')</script>
+<link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/cuarteto/">
+<link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/cuarteto/?lang=en">
+<link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/cuarteto/?lang=de">
+<link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/cuarteto/?lang=it">
+<link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/cuarteto/?lang=fr">
+<link rel="alternate" hreflang="x-default" href="https://lamoradadeltango.com.ar/cuarteto/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "@id": "https://lamoradadeltango.com.ar/cuarteto/#grupo", "name": "Cuarteto Extraordinario", "url": "https://lamoradadeltango.com.ar/cuarteto/", "image": "https://lamoradadeltango.com.ar/cuarteto/img/compartir.jpg", "logo": "https://lamoradadeltango.com.ar/cuarteto/img/icono-celular.png", "genre": ["Tango", "Milonga"], "description": "Cuarteto de tango de Buenos Aires para festivales, milongas y teatros: violín, bandoneón, piano y contrabajo. Videos en vivo, discos, rider y contacto.", "foundingLocation": {"@type": "City", "name": "Buenos Aires"}, "member": [{"@type": "Person", "name": "Ishtar Hernandez", "sameAs": "https://www.instagram.com/violinishtar/"}, {"@type": "Person", "name": "Basilio Fernandez", "sameAs": "https://www.instagram.com/basileofer/"}, {"@type": "Person", "name": "Juan Manuel Fagnano", "sameAs": "https://www.instagram.com/juanmanuelfagnano/"}, {"@type": "Person", "name": "Teo Ballesi", "sameAs": "https://www.instagram.com/contrabajotango/"}], "album": [{"@type": "MusicAlbum", "name": "Maleducado & Milonguero", "url": "https://open.spotify.com/album/5hxvl0EibG2kEtQdyH11KJ"}, {"@type": "MusicAlbum", "name": "Cuarteto Extraordinario", "url": "https://open.spotify.com/album/45ciFEw97TLFfEI51f02E7"}], "sameAs": ["https://www.instagram.com/cuartetoextraordinario", "https://www.youtube.com/@CuartetoExtraordinario"]}</script>
 <meta property="og:url" content="https://lamoradadeltango.com.ar/cuarteto/">
 <meta property="og:image" content="https://lamoradadeltango.com.ar/cuarteto/img/compartir.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -21,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="pintura.css?v=1fe8dad3">
-<link rel="stylesheet" href="estilo.css?v=6d05c15f">
+<link rel="stylesheet" href="estilo.css?v=23a7d7c9">
 </head>
 <body>
 <a class="saltar" href="#contenido" data-en="Skip to content">Ir al contenido</a>
@@ -36,14 +43,6 @@
     <a href="#escenarios" data-en="Stages">Escenarios</a>
   </nav>
   <a class="morada" href="https://lamoradadeltango.com.ar/#hero" aria-label="Volver a La Morada" data-en-aria-label="Back to La Morada"><span aria-hidden="true">&#8592;</span><img src="img/lamorada.webp" alt=""><span class="morada-texto">La Morada</span></a>
-  <label class="idioma"><span class="idioma-sigla" aria-hidden="true">ES</span>
-    <select aria-label="Idioma" data-en-aria-label="Language">
-      <option value="es" lang="es">Español</option>
-      <option value="en" lang="en">English</option>
-      <option value="de" lang="de">Deutsch</option>
-      <option value="it" lang="it">Italiano</option>
-      <option value="fr" lang="fr">Français</option>
-    </select></label>
   <a class="boton chico" href="#contratar" data-en="Book us">Contratar</a>
 </header>
 
@@ -210,10 +209,19 @@
   <p>Buenos Aires, Argentina</p>
 </footer>
 
+<label class="idioma"><span class="idioma-sigla" aria-hidden="true">ES</span><span class="idioma-flecha" aria-hidden="true">▼</span>
+    <select aria-label="Idioma" data-en-aria-label="Language">
+      <option value="es" lang="es">Español</option>
+      <option value="en" lang="en">English</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="fr" lang="fr">Français</option>
+    </select></label>
+
 <dialog class="visor" aria-label="Foto ampliada" data-en-aria-label="Enlarged photo">
   <button type="button" data-en="Close">Cerrar</button><img alt="">
 </dialog>
-<script src="idiomas.js?v=33c0b8cb"></script>
-<script src="sitio.js?v=c2c941d1"></script>
+<script src="idiomas.js?v=a70f90e3"></script>
+<script src="sitio.js?v=cfe7b169"></script>
 </body>
 </html>

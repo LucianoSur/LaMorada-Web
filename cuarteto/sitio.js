@@ -18,17 +18,13 @@ const atributos = ['alt', 'aria-label', 'title'].flatMap(a =>
   [...document.querySelectorAll(`[data-en-${a}]`)].map(el => ({ el, a, es: el.getAttribute(a), en: el.getAttribute(`data-en-${a}`) })));
 const tituloEs = document.title;
 
-// Títulos con letra de sello. El texto real queda para lectores de pantalla.
+// Títulos con letra de sello.
 function cortarTitulos() {
   document.querySelectorAll('h1 > span, h2, .titular, .nombre-disco > span').forEach(el => {
     if (el.querySelector('.recorte')) return;
     const texto = el.textContent;
-    const leido = document.createElement('span');
-    leido.className = 'oculto';
-    leido.textContent = texto;
     const dibujo = document.createElement('span');
     dibujo.className = 'recorte';
-    dibujo.setAttribute('aria-hidden', 'true');
     texto.split(' ').forEach((palabra, i) => {
       if (i) dibujo.append(' ');
       const p = document.createElement('span');
@@ -36,7 +32,7 @@ function cortarTitulos() {
       p.textContent = palabra;
       dibujo.append(p);
     });
-    el.replaceChildren(leido, dibujo);
+    el.replaceChildren(dibujo);
   });
   ajustarPapeles();
 }
@@ -56,7 +52,7 @@ document.fonts.ready.then(ajustarPapeles);
 
 function ponerIdioma(idioma) {
   document.documentElement.lang = idioma;
-  document.title = traducir(tituloEs, 'Cuarteto Extraordinario | Tango from Buenos Aires', idioma);
+  document.title = traducir(tituloEs, 'Cuarteto Extraordinario | Tango quartet from Buenos Aires', idioma);
   textos.forEach(t => { t.el.textContent = traducir(t.es, t.en, idioma); });
   cortarTitulos();
   atributos.forEach(t => t.el.setAttribute(t.a, traducir(t.es, t.en, idioma)));
@@ -70,7 +66,7 @@ selector.addEventListener('change', () => {
 // ?lang=de (o es, en, it, fr) permite mandar el link directo en ese idioma.
 let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch {}
-const preferidos = [new URLSearchParams(location.search).get('lang'), guardado, ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())];
+const preferidos = [new URLSearchParams(location.search).get('lang'), guardado, /bot|crawl|spider|slurp/i.test(navigator.userAgent) ? 'es' : 0, ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())];
 ponerIdioma(preferidos.find(l => IDIOMAS.includes(l)) || 'en');
 
 // Galería ampliada
