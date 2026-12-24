@@ -844,7 +844,7 @@ nav{border-bottom:2px solid #E0107A!important}
 .miembro-nombre{font-size:1.1rem}.miembro-rol{font-size:.7rem;letter-spacing:.05em}
 .miembro-card{background:#14110F}
 </style>
-<style>#afiche[hidden]{display:none}</style>
+<style>#afiche[hidden]{display:none}#afiche>a{position:absolute;width:38vmin;height:39.13vmin;left:calc((100% - 38vmin)*.02);top:calc((100% - 39.13vmin)*.06);border-radius:50%}@media(orientation:landscape){#afiche>a{left:calc((100% - 38vmin)*.6)}}</style>
 <style>
 :root{--capitan:url(img/web/capitan.webp);--cuarteto:url(img/web/cuarteto.webp);--gauchito:url(img/web/gauchito.webp);}
 #afiche{background:var(--capitan) 96% 2%/46vmin no-repeat,var(--cuarteto) 2% 6%/38vmin no-repeat,var(--gauchito) 97% 94%/36vmin no-repeat,var(--part) center/cover}
@@ -857,7 +857,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 <style>.amigo-logo{width:84px;height:84px;object-fit:contain;background:#fff;border:2px solid #14110F;padding:6px;margin-bottom:12px;align-self:flex-start}</style>
 </head>
 <body>
-<div id="afiche" hidden><p><span>Hoy</span><span>es</span><span>tango</span></p><button type="button">↑ Deslizá</button></div>
+<div id="afiche" hidden><a href="/cuarteto/" aria-label="Cuarteto Extraordinario" draggable="false"></a><p><span>Hoy</span><span>es</span><span>tango</span></p><button type="button">↑ Deslizá</button></div>
 
 <!-- NAV -->
 <nav>
@@ -1481,12 +1481,12 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 const a=document.getElementById('afiche'),root=document.documentElement;
 if(!location.hash){
   a.hidden=false;root.style.overflow='hidden';
-  let y0=null,d=0,ido=false;
+  let y0=null,d=0,ido=false,link=null;
   const fuera=()=>{if(ido)return;ido=true;a.style.transform='translateY(calc(-100% - 40px))';root.style.overflow='';setTimeout(()=>a.remove(),750);removeEventListener('keydown',tecla)};
-  const tecla=e=>{if(['ArrowUp','ArrowDown','PageDown',' ','Enter','Escape'].includes(e.key)){e.preventDefault();fuera()}};
-  a.addEventListener('pointerdown',e=>{y0=e.clientY;d=0;a.setPointerCapture(e.pointerId);a.style.transition='none'});
+  const tecla=e=>{if(e.key==='Enter'&&e.target.closest?.('#afiche>a'))return;if(['ArrowUp','ArrowDown','PageDown',' ','Enter','Escape'].includes(e.key)){e.preventDefault();fuera()}};
+  a.addEventListener('pointerdown',e=>{link=e.target.closest('a');if(link&&(e.button||e.ctrlKey||e.metaKey||e.shiftKey))return;y0=e.clientY;d=0;a.setPointerCapture(e.pointerId);a.style.transition='none'});
   a.addEventListener('pointermove',e=>{if(y0===null)return;d=Math.min(0,e.clientY-y0);a.style.transform=`translateY(${d}px)`});
-  const soltar=()=>{if(y0===null)return;y0=null;a.style.transition='';if(d<-70||d>-8)fuera();else a.style.transform=''};
+  const soltar=e=>{if(y0===null)return;y0=null;a.style.transition='';if(link&&d>-8&&e.type==='pointerup'){location.href=link.href;return}if(d<-70||d>-8)fuera();else a.style.transform=''};
   a.addEventListener('pointerup',soltar);a.addEventListener('pointercancel',soltar);
   a.addEventListener('wheel',fuera,{passive:true});a.querySelector('button').addEventListener('click',fuera);
   addEventListener('keydown',tecla);
