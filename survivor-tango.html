@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Survivor tanguero | La Morada del Nuevo Tango</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#080810;--mag:#e500a4;--cian:#00e5ff;--papel:#f2efe6;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--noche);color:var(--papel);font:500 1.25rem/1.25 'Barlow Condensed',sans-serif;
+padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+main{max-width:460px;margin:auto}
+h1,h2,.num{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:.95}
+h1{font-size:clamp(4rem,22vw,6.5rem);text-shadow:4px 4px 0 var(--mag);margin:24px 0 16px;transform:rotate(-3deg)}
+h2{font-size:2.2rem;margin:18px 0}
+button,input{font:700 1.3rem 'Barlow Condensed',sans-serif;width:100%;padding:14px;margin-top:10px;border:2px solid var(--papel);background:transparent;color:var(--papel);text-align:left}
+button{cursor:pointer;box-shadow:4px 4px 0 var(--cian)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cian)}
+button:disabled{cursor:default}
+.ppal{background:var(--mag);border-color:var(--mag);color:#fff;text-align:center}
+.ok{background:var(--cian);color:var(--noche)}
+.mal{background:var(--mag)}
+.fuera{opacity:.2}
+.fila{display:flex;justify-content:space-between;gap:10px}
+.fila button{text-align:center}
+.barra{height:10px;background:#ffffff22;margin-top:8px}
+.barra i{display:block;height:100%;background:var(--cian)}
+a{color:var(--cian)}
+ol{padding-left:1.4em;margin-top:8px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [pregunta, correcta, otras tres, link opcional]
+const P=[
+['En 2021, ¿por qué radio online salía La Morada?','Sonora Sur',['La Retaguardia','CAFF','Radio La Colifata']],
+['¿Qué instrumento toca Marcela Vigide?','Violín',['Piano','Guitarra','Bandoneón']],
+['¿Qué instrumento toca Paula Gandino?','Piano',['Violín','Contrabajo','Flauta']],
+['¿Qué instrumento toca Pablo Sensottera?','Guitarra',['Bandoneón','Cello','Piano']],
+['¿Cuál de estos columnistas es bandoneonista?','Nicolás Tognola',['Pablo Sensottera','Teo Ballesi','Leandro Alva']],
+['¿Qué día y horario tenía el programa en 2021?','Viernes de 18 a 20',['Sábados de 17 a 20','Jueves de 22.30 a 24','Lunes de 19 a 21']],
+['Natalí Di Vincenzo, columnista de La Morada, es…','Cantante',['Pianista','Violinista','Bailarina']],
+['¿A quién entrevistó Nehuen Martino en el programa #81?','Agustín Guerrero',['Diego Schissi','Acho Estol','Ariel Ardit'],'https://www.youtube.com/watch?v=8s5Po_OnBCM'],
+['En el programa #44 se charló con Pablo, ¿de qué cuarteto?','Cuarteto Mulenga',['Cuarteto Extraordinario','La Púa','Cuarteto Cedrón'],'https://www.youtube.com/watch?v=FOJRgo6MDsw'],
+['¿Qué columna acompaña a Leandro Alva en el título del programa #86?','La Guardia Novísima',['Historia Viva','Alto Estilo','Violín Criollo'],'https://www.youtube.com/watch?v=IJYQGbAU3As']
+];
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+const mezclar=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let G,reloj;
+const leer=()=>{try{return JSON.parse(localStorage.getItem('survivorTango'))||[]}catch{return[]}};
+const guardar=r=>{try{localStorage.setItem('survivorTango',JSON.stringify(r))}catch{}};
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const tabla=()=>{const r=leer();return r.length?'<h2>Ranking de este celu</h2><ol>'+r.map(x=>`<li>${esc(x.n)}: ${x.p} puntos (${x.a} aciertos)</li>`).join('')+'</ol>':''};
+
+function inicio(){
+ app.innerHTML=`<h1>Survivor<br>tanguero</h1><p>Tres vidas. El reloj aprieta cada vez más. ¿Cuánto aguantás en La Morada?</p>
+ <input id="nom" maxlength="16" placeholder="Tu nombre" aria-label="Tu nombre"><button class="ppal">Entrar a la pista</button>${tabla()}`;
+ $('button').onclick=()=>{G={nom:$('#nom').value.trim()||'Anónimo',cola:mezclar(P),vidas:3,pts:0,racha:0,bien:0,n:0,c50:true,cambio:true};seguir()};
+}
+function seguir(){
+ if(!G.vidas||!G.cola.length)return fin();
+ const q=G.cola.shift(),total=Math.max(10,20-G.n++);
+ let resta=total,hecho=false;
+ app.innerHTML=`<div class="fila"><span>Vidas: <b style="color:var(--mag)">${'♥'.repeat(G.vidas)}</b></span><span>${G.pts} puntos</span><span class="num" id="t">${total}</span></div>
+ <div class="barra"><i></i></div><h2>${q[0]}</h2><div id="ops"></div>
+ <div class="fila"><button id="c50" ${G.c50?'':'disabled class="fuera"'}>50 y 50</button><button id="cam" ${G.cambio&&G.cola.length?'':'disabled class="fuera"'}>Cambiar tema</button></div><div id="post" aria-live="polite"></div>`;
+ mezclar([q[1],...q[2]]).forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>responder(b);$('#ops').append(b)});
+ const ops=[...$('#ops').children];
+ const fin20=Date.now()+total*1000;
+ function responder(b){
+  if(hecho)return;hecho=true;clearInterval(reloj);
+  const ok=b&&b.textContent===q[1];
+  if(ok){G.bien++;G.racha++;G.pts+=100+Math.ceil(resta)*5+(G.racha-1)*20}else{G.vidas--;G.racha=0;if(b)b.classList.add('mal')}
+  app.querySelectorAll('button').forEach(x=>x.disabled=true);
+  ops.find(x=>x.textContent===q[1]).classList.add('ok');
+  $('#post').innerHTML=`<h2>${ok?'¡Bien ahí!':b?'Te pisaron':'Se acabó el tiempo'}</h2>${q[3]?`<a href="${q[3]}" target="_blank" rel="noopener">Escuchar ese programa</a>`:''}<button class="ppal">Seguir</button>`;
+  $('#post button').onclick=seguir;
+  $('#post').scrollIntoView({block:'nearest'});
+ }
+ reloj=setInterval(()=>{resta=Math.max(0,(fin20-Date.now())/1000);$('#t').textContent=Math.ceil(resta);$('.barra i').style.width=resta/total*100+'%';if(!resta)responder()},100);
+ $('#c50').onclick=e=>{G.c50=false;e.target.disabled=true;e.target.className='fuera';mezclar(ops.filter(x=>x.textContent!==q[1])).slice(0,2).forEach(x=>{x.disabled=true;x.className='fuera'})};
+ $('#cam').onclick=()=>{G.cambio=false;G.n--;clearInterval(reloj);seguir()};
+ scrollTo(0,0);
+}
+function fin(){
+ guardar([...leer(),{n:G.nom,p:G.pts,a:G.bien}].sort((a,b)=>b.p-a.p).slice(0,10));
+ app.innerHTML=`<h1>${G.vidas?'Sobreviviste':'Fin del tango'}</h1><h2>${G.pts} puntos, ${G.bien} aciertos</h2><button class="ppal">Jugar otra vez</button>${tabla()}`;
+ $('button').onclick=inicio;scrollTo(0,0);
+}
+inicio();
+</script>
+</body>
+</html>
