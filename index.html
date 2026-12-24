@@ -853,6 +853,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 </style>
 <style>@media(orientation:landscape){#afiche button{left:auto;right:4vw;translate:none}}</style>
 <style>.nav-links a[style],.nav-links a:hover{color:#ff6fb5!important}.footer-priv{display:inline-block;padding:12px;color:inherit;text-decoration:underline}</style>
+<style>.amigo-logo{width:84px;height:84px;object-fit:contain;background:#fff;border:2px solid #14110F;padding:6px;margin-bottom:12px;align-self:flex-start}</style>
 </head>
 <body>
 <div id="afiche" hidden><p><span>Hoy</span><span>es</span><span>tango</span></p><button type="button">↑ Deslizá</button></div>
@@ -1013,6 +1014,15 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
         </div>
       </a>
 
+      <a href="https://www.youtube.com/@BandoClub" target="_blank" class="miembro-card">
+        <img src="img/equipo/jaime.png" alt="Jaime" loading="lazy" />
+        <div class="miembro-overlay">
+          <div class="miembro-nombre">Jaime</div>
+          <div class="miembro-rol">Escritura para Bandoneón</div>
+        </div>
+      </a>
+
+
     </div>
   </div>
 </section>
@@ -1036,8 +1046,9 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
           </div>
         </div>
         <p class="columna-desc">Teo Ballesi se mete de lleno en el universo del instrumento más profundo del tango. Entrevistas a contrabajistas de la escena, yeites, trucos y experiencias de oficio en formato de masterclass, con música en vivo desde el estudio de La Morada.</p>
+        <p class="columna-desc"><strong>Canal satélite de La Morada: mismo equipo, misma producción, solo contrabajo.</strong></p>
         <div class="columna-videos" id="col-contrabajo"></div>
-        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAugGMUIWeCCidEAmplt7ipy" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
+        <a href="https://www.youtube.com/@ContrabajoTango" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver el canal</a>
       </div>
 
       <!-- ESTO ES TANGO -->
@@ -1051,7 +1062,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
         </div>
         <p class="columna-desc">Nehuén Martino se hace una pregunta tan simple como incómoda: ¿qué es lo que hace al tango, tango? Conversaciones con músicos, compositores y referentes que exploran los límites, las tradiciones y las transformaciones del género en el siglo XXI.</p>
         <div class="columna-videos" id="col-estotango"></div>
-        <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAvYpQl-cS5ClXPkANhLbyfL" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
+        <a href="https://www.youtube.com/watch?v=7iusxgnKYuA&list=PLFsploAkhKME" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
       </div>
 
       <!-- TANGOS DE COSECHA PROPIA -->
@@ -1067,6 +1078,19 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
         <div class="columna-videos" id="col-cosecha"></div>
         <a href="https://www.youtube.com/playlist?list=PL1RnVj-h7YAvhYYmlDGcTve3ums8I28Vi" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
       </div>
+
+      <div class="columna-card">
+        <div class="columna-header">
+          <div>
+            <div class="columna-titulo">Escritura para Bandoneón</div>
+            <div class="columna-conductor">con Jaime</div>
+          </div>
+        </div>
+        <p class="columna-desc">La columna de Jaime, de Bando Club, en colaboración con La Morada: escritura para bandoneón.</p>
+        <div class="columna-videos" id="col-bandoneon"><div class="columna-player"><iframe src="https://www.youtube.com/embed/videoseries?list=PLaowfkOghUXY" title="Escritura para Bandoneón" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+        <a href="https://www.youtube.com/playlist?list=PLaowfkOghUXY" target="_blank" class="btn btn-outline" style="margin-top: 1.5rem; display: inline-block;">Ver playlist completa</a>
+      </div>
+    
 
     </div>
   </div>
@@ -1114,29 +1138,35 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
     <h2 class="section-title">Amigos de <span>La Morada</span></h2>
     <div class="divider"></div>
     <p class="programa-text" style="margin-bottom: 2.5rem;">Medios, portales y proyectos que forman parte de la escena del tango contemporáneo.</p>
-    <div id="radios" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2.5rem;"><div class="amigo-card"><div class="amigo-nombre">Radio CAFF</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://streams.radio.co/s6b80bc417/listen" aria-label="Radio CAFF en vivo" style="width:100%"></audio></div><div class="amigo-card"><div class="amigo-nombre">Doble A Radio</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://sonic.host-live.com:8268/stream" aria-label="Doble A Radio en vivo" style="width:100%"></audio></div></div>
+    <div id="radios" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2.5rem;"><div class="amigo-card"><img class="amigo-logo" src="img/amigos/caff.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Radio CAFF</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://streams.radio.co/s6b80bc417/listen" aria-label="Radio CAFF en vivo" style="width:100%"></audio></div><div class="amigo-card"><img class="amigo-logo" src="img/amigos/doblea.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Doble A Radio</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://sonic.host-live.com:8268/stream" aria-label="Doble A Radio en vivo" style="width:100%"></audio></div></div>
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;">
 
+      <a href="https://www.youtube.com/@BandoClub" target="_blank" class="amigo-card">
+        <img class="amigo-logo" src="img/amigos/bandoclub.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Bando Club</div>
+        <div class="amigo-desc">Solos de bandoneón por intérpretes de nuestra época.</div>
+        <div class="amigo-link">Ver canal →</div>
+      </a>
+
       <a href="https://revistaelsordo.com/" target="_blank" class="amigo-card">
-        <div class="amigo-nombre">Revista El Sordo</div>
+        <img class="amigo-logo" src="img/amigos/elsordo.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Revista El Sordo</div>
         <div class="amigo-desc">Periodismo cultural independiente con foco en el tango contemporáneo.</div>
         <div class="amigo-link">revistaelsordo.com →</div>
       </a>
 
       <a href="https://www.fracturaexpuesta.com.ar/gotan/" target="_blank" class="amigo-card">
-        <div class="amigo-nombre">Fractura Expuesta</div>
+        <img class="amigo-logo" src="img/amigos/fracturaexpuesta.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Fractura Expuesta</div>
         <div class="amigo-desc">Portal de referencia en la cobertura del tango actual con más de dos décadas de trayectoria.</div>
         <div class="amigo-link">fracturaexpuesta.com.ar →</div>
       </a>
 
       <a href="https://www.fracturaexpuesta.com.ar/doblearadio/" target="_blank" class="amigo-card">
-        <div class="amigo-nombre">Doble A Radio</div>
+        <img class="amigo-logo" src="img/amigos/doblea.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Doble A Radio</div>
         <div class="amigo-desc">Radio online dedicada al tango contemporáneo — así suena el tango, hoy.</div>
         <div class="amigo-link">doblearadio →</div>
       </a>
 
       <a href="https://www.radiocaff.com.ar/" target="_blank" class="amigo-card">
-        <div class="amigo-nombre">Radio CAFF</div>
+        <img class="amigo-logo" src="img/amigos/caff.png" alt="" loading="lazy" onerror="this.remove()"><div class="amigo-nombre">Radio CAFF</div>
         <div class="amigo-desc">La radio del Club Atlético Fernández Fierro. Tango Siglo XXI, en un mundo en ruinas.</div>
         <div class="amigo-link">radiocaff.com.ar →</div>
       </a>
@@ -1210,10 +1240,10 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
   // ─── FUNCIÓN GENÉRICA PARA CARGAR VIDEOS DESDE RSS ──────────────
   // Recibe una URL de feed RSS de YouTube (canal o playlist) y un contenedor
   // Renderiza el primer video como reproductor y los siguientes 3 como miniaturas.
-  async function loadYouTubeFeed(rssUrl, containerId, maxThumbs = 3) {
+  async function loadYouTubeFeed(rssUrl, containerId, maxThumbs = 3, respaldo) {
     const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-    const cacheKey = `morada_feed_${containerId}`;
-    const cacheTimeKey = `morada_feed_time_${containerId}`;
+    const cacheKey = `morada_feed_${containerId}_${rssUrl}`;
+    const cacheTimeKey = `morada_feed_time_${containerId}_${rssUrl}`;
     const CACHE_HOURS = 24;
 
     // Verificar caché
@@ -1240,6 +1270,8 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       }
     } catch (error) {
       console.error(`Error cargando feed ${containerId}:`, error);
+      if (containerId === 'col-bandoneon') { document.getElementById(containerId).innerHTML = '<div class="columna-player"><iframe src="https://www.youtube.com/embed/videoseries?list=PLaowfkOghUXY" title="Escritura para Bandoneón" allowfullscreen loading="lazy"></iframe></div>'; return; }
+      if (respaldo) { renderFeed([{ link: `https://youtu.be/${respaldo}`, title: '¿Esto es Tango?' }], containerId, 0); return; }
       const container = document.getElementById(containerId);
       if (container) {
         container.innerHTML = `<div class="videos-error">// Error al cargar videos. Podés verlos directamente en YouTube.</div>`;
@@ -1408,15 +1440,18 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 
   // ─── CARGAR PLAYLISTS DE COLUMNAS ───────────────────────────────
   const PLAYLISTS = [
-    { id: 'PL1RnVj-h7YAugGMUIWeCCidEAmplt7ipy', container: 'col-contrabajo', name: 'Contrabajo x Contrabajo' },
-    { id: 'PL1RnVj-h7YAvYpQl-cS5ClXPkANhLbyfL', container: 'col-estotango', name: '¿Esto es Tango?' },
-    { id: 'PL1RnVj-h7YAvhYYmlDGcTve3ums8I28Vi',  container: 'col-cosecha', name: 'Tangos de Cosecha Propia' }
+    { id: 'PLFsploAkhKME', container: 'col-estotango', name: '¿Esto es Tango?', respaldo: '7iusxgnKYuA' },
+    { id: 'PL1RnVj-h7YAvhYYmlDGcTve3ums8I28Vi',  container: 'col-cosecha', name: 'Tangos de Cosecha Propia' },
+    { id: 'PLaowfkOghUXY', container: 'col-bandoneon', name: 'Escritura para Bandoneón' }
   ];
 
   PLAYLISTS.forEach(pl => {
     const rssPlaylistUrl = `https://www.youtube.com/feeds/videos.xml?playlist_id=${pl.id}`;
-    loadYouTubeFeed(rssPlaylistUrl, pl.container, 3);
+    loadYouTubeFeed(rssPlaylistUrl, pl.container, 3, pl.respaldo);
   });
+
+  // Contrabajo x Contrabajo: último video de su canal
+  loadYouTubeFeed('https://www.youtube.com/feeds/videos.xml?channel_id=UCMMJliYA7Fss1uIhK0VuszA', 'col-contrabajo', 0);
 
   // Iniciar carga principal
   loadMainVideos();
@@ -1464,7 +1499,7 @@ document.querySelectorAll('.section-title,.columna-card,.amigo-card,.red-card').
 <button id="lang" type="button" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:600;min-height:44px;padding:8px 16px;background:#FFE100;color:#14110F;border:2px solid #14110F;box-shadow:3px 3px 0 #14110F;font:1.1rem Anton,Impact,sans-serif;cursor:pointer;rotate:-3deg">EN</button>
 <script>
 (()=>{
-const D={"Hoy": "Today", "es": "is", "↑ Deslizá": "↑ Swipe up", "El Programa": "The Show", "Equipo": "Team", "Columnas": "Segments", "Redes": "Social", "Amigos": "Friends", "Contacto": "Contact", "Herramientas": "Tools", "Privacidad": "Privacy", "Streaming en vivo ·": "Live streaming ·", "Ver en YouTube": "Watch on YouTube", "Conocer el programa": "About the show", "El": "The", "Programa": "Show", "es un espacio dedicado al": "is a space devoted to", "Tango del Siglo XXI": "21st Century Tango", ": la música que nace del tango pero no se queda quieta. Desde Avellaneda, cada emisión se mete en el corazón de la escena contemporánea — orquestas nuevas, compositores, cantores, instrumentistas y proyectos que empujan al tango hacia adelante. Con columnas, entrevistas y conversaciones sin cassette, buscamos entender qué está pasando hoy en el tango: sus estéticas, sus tensiones y su manera de dialogar con la época.": ": music born from tango that refuses to stand still. From Avellaneda, every episode goes to the heart of the contemporary scene: new orchestras, composers, singers, players and projects pushing tango forward. Through segments, interviews and unscripted conversations, we try to understand what is happening in tango today: its aesthetics, its tensions and the way it speaks to its time.", "Todos los jueves de 20 a 22": "Every Thursday, 8 to 10 pm (Argentina time)", ", abrimos la puerta para escuchar, pensar y discutir el tango que se está haciendo ahora.": ", we open the door to listen to, think about and discuss the tango being made right now.", "Últimos": "Latest", "// Error al cargar videos. Podés verlos directamente en nuestro canal de YouTube.": "// Videos failed to load. You can watch them on our YouTube channel.", "// Error al cargar videos. Podés verlos directamente en YouTube.": "// Videos failed to load. You can watch them on YouTube.", "// No hay videos recientes.": "// No recent videos.", "// CARGANDO TRANSMISIONES...": "// LOADING BROADCASTS...", "Conductor": "Host", "Co Conductor · Contrabajo x Contrabajo": "Co-host · Contrabajo x Contrabajo", "Asistente Administrativo": "Administrative Assistant", "Las": "The", "con Teo Ballesi": "with Teo Ballesi", "Teo Ballesi se mete de lleno en el universo del instrumento más profundo del tango. Entrevistas a contrabajistas de la escena, yeites, trucos y experiencias de oficio en formato de masterclass, con música en vivo desde el estudio de La Morada.": "Teo Ballesi dives into the world of tango's deepest instrument. Interviews with double bass players from the scene, licks, tricks and craft in masterclass format, with live music from the La Morada studio.", "Ver playlist completa": "See full playlist", "con Nehuén Martino": "with Nehuén Martino", "Nehuén Martino se hace una pregunta tan simple como incómoda: ¿qué es lo que hace al tango, tango? Conversaciones con músicos, compositores y referentes que exploran los límites, las tradiciones y las transformaciones del género en el siglo XXI.": "Nehuén Martino asks a question as simple as it is uncomfortable: what makes tango, tango? Conversations with musicians, composers and key figures exploring the limits, traditions and transformations of the genre in the 21st century.", "El espacio dedicado a la producción musical de La Morada. Tangos grabados y producidos en el estudio del programa, donde músicos invitados interpretan obras propias y repertorio nuevo — un archivo vivo del tango que se está creando hoy.": "The home of La Morada's own music production. Tangos recorded and produced in the show's studio, where guest musicians play their own works and new repertoire: a living archive of the tango being created today.", "Seguinos en": "Follow us on", "Amigos de": "Friends of", "Medios, portales y proyectos que forman parte de la escena del tango contemporáneo.": "Media, websites and projects that are part of the contemporary tango scene.", "En vivo": "Live", "Periodismo cultural independiente con foco en el tango contemporáneo.": "Independent cultural journalism focused on contemporary tango.", "Portal de referencia en la cobertura del tango actual con más de dos décadas de trayectoria.": "A leading website covering today's tango for more than two decades.", "Radio online dedicada al tango contemporáneo — así suena el tango, hoy.": "Online radio devoted to contemporary tango: this is how tango sounds today.", "La radio del Club Atlético Fernández Fierro. Tango Siglo XXI, en un mundo en ruinas.": "The radio of Club Atlético Fernández Fierro. 21st century tango in a world in ruins.", "Todos nuestros links en un solo lugar. Escaneá el QR o visitá nuestro Linktree.": "All our links in one place. Scan the QR code or visit our Linktree.", "// Escanear para abrir Linktree": "// Scan to open Linktree", "Visitar Linktree": "Visit Linktree", "· Tango Siglo XXI": "· 21st Century Tango"},T=[['Nuevo tango','New tango'],['Jueves de 20 a 22','Thursdays 8–10 pm']],b=document.getElementById('lang');
+const D={"La columna de Jaime, de Bando Club, en colaboración con La Morada: escritura para bandoneón.": "Jaime's segment, from Bando Club, in collaboration with La Morada: writing for bandoneon.", "Escritura para Bandoneón": "Writing for Bandoneon", "con Jaime": "with Jaime", "Solos de bandoneón por intérpretes de nuestra época.": "Bandoneon solos by players of our time.", "Ver canal →": "Visit channel →", "Canal satélite de La Morada: mismo equipo, misma producción, solo contrabajo.": "A La Morada sister channel: same team, same production, all double bass.", "Ver el canal": "Visit the channel", "Hoy": "Today", "es": "is", "↑ Deslizá": "↑ Swipe up", "El Programa": "The Show", "Equipo": "Team", "Columnas": "Segments", "Redes": "Social", "Amigos": "Friends", "Contacto": "Contact", "Herramientas": "Tools", "Privacidad": "Privacy", "Streaming en vivo ·": "Live streaming ·", "Ver en YouTube": "Watch on YouTube", "Conocer el programa": "About the show", "El": "The", "Programa": "Show", "es un espacio dedicado al": "is a space devoted to", "Tango del Siglo XXI": "21st Century Tango", ": la música que nace del tango pero no se queda quieta. Desde Avellaneda, cada emisión se mete en el corazón de la escena contemporánea — orquestas nuevas, compositores, cantores, instrumentistas y proyectos que empujan al tango hacia adelante. Con columnas, entrevistas y conversaciones sin cassette, buscamos entender qué está pasando hoy en el tango: sus estéticas, sus tensiones y su manera de dialogar con la época.": ": music born from tango that refuses to stand still. From Avellaneda, every episode goes to the heart of the contemporary scene: new orchestras, composers, singers, players and projects pushing tango forward. Through segments, interviews and unscripted conversations, we try to understand what is happening in tango today: its aesthetics, its tensions and the way it speaks to its time.", "Todos los jueves de 20 a 22": "Every Thursday, 8 to 10 pm (Argentina time)", ", abrimos la puerta para escuchar, pensar y discutir el tango que se está haciendo ahora.": ", we open the door to listen to, think about and discuss the tango being made right now.", "Últimos": "Latest", "// Error al cargar videos. Podés verlos directamente en nuestro canal de YouTube.": "// Videos failed to load. You can watch them on our YouTube channel.", "// Error al cargar videos. Podés verlos directamente en YouTube.": "// Videos failed to load. You can watch them on YouTube.", "// No hay videos recientes.": "// No recent videos.", "// CARGANDO TRANSMISIONES...": "// LOADING BROADCASTS...", "Conductor": "Host", "Co Conductor · Contrabajo x Contrabajo": "Co-host · Contrabajo x Contrabajo", "Asistente Administrativo": "Administrative Assistant", "Las": "The", "con Teo Ballesi": "with Teo Ballesi", "Teo Ballesi se mete de lleno en el universo del instrumento más profundo del tango. Entrevistas a contrabajistas de la escena, yeites, trucos y experiencias de oficio en formato de masterclass, con música en vivo desde el estudio de La Morada.": "Teo Ballesi dives into the world of tango's deepest instrument. Interviews with double bass players from the scene, licks, tricks and craft in masterclass format, with live music from the La Morada studio.", "Ver playlist completa": "See full playlist", "con Nehuén Martino": "with Nehuén Martino", "Nehuén Martino se hace una pregunta tan simple como incómoda: ¿qué es lo que hace al tango, tango? Conversaciones con músicos, compositores y referentes que exploran los límites, las tradiciones y las transformaciones del género en el siglo XXI.": "Nehuén Martino asks a question as simple as it is uncomfortable: what makes tango, tango? Conversations with musicians, composers and key figures exploring the limits, traditions and transformations of the genre in the 21st century.", "El espacio dedicado a la producción musical de La Morada. Tangos grabados y producidos en el estudio del programa, donde músicos invitados interpretan obras propias y repertorio nuevo — un archivo vivo del tango que se está creando hoy.": "The home of La Morada's own music production. Tangos recorded and produced in the show's studio, where guest musicians play their own works and new repertoire: a living archive of the tango being created today.", "Seguinos en": "Follow us on", "Amigos de": "Friends of", "Medios, portales y proyectos que forman parte de la escena del tango contemporáneo.": "Media, websites and projects that are part of the contemporary tango scene.", "En vivo": "Live", "Periodismo cultural independiente con foco en el tango contemporáneo.": "Independent cultural journalism focused on contemporary tango.", "Portal de referencia en la cobertura del tango actual con más de dos décadas de trayectoria.": "A leading website covering today's tango for more than two decades.", "Radio online dedicada al tango contemporáneo — así suena el tango, hoy.": "Online radio devoted to contemporary tango: this is how tango sounds today.", "La radio del Club Atlético Fernández Fierro. Tango Siglo XXI, en un mundo en ruinas.": "The radio of Club Atlético Fernández Fierro. 21st century tango in a world in ruins.", "Todos nuestros links en un solo lugar. Escaneá el QR o visitá nuestro Linktree.": "All our links in one place. Scan the QR code or visit our Linktree.", "// Escanear para abrir Linktree": "// Scan to open Linktree", "Visitar Linktree": "Visit Linktree", "· Tango Siglo XXI": "· 21st Century Tango"},T=[['Nuevo tango','New tango'],['Jueves de 20 a 22','Thursdays 8–10 pm']],b=document.getElementById('lang');
 let en=false;
 try{en=localStorage.getItem('lang')==='en'}catch(e){}
 const q=new URLSearchParams(location.search).get('lang');if(q)en=q==='en';
