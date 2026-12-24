@@ -150,13 +150,18 @@ footer p:last-child{margin-left:auto;color:var(--gris)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 /* ───── Estética de aerosol y papel ───── */
-:root{--negro:#1c1b1d;--carbon:#2f2e30;--amarillo:#f4ff00;--magenta:#e01cc0;--verde:#0f0;--naranja:#ff6a10;--violeta:#5a33a6;--cian:#00eeff;--titulo:Anton,Impact,sans-serif}
+:root{--alto:260px;--ancho:1600px;--negro:#1c1b1d;--carbon:#2f2e30;--amarillo:#f4ff00;--magenta:#e01cc0;--verde:#0f0;--naranja:#ff6a10;--violeta:#5a33a6;--cian:#00eeff;--titulo:Anton,Impact,sans-serif}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body,section,footer{background:var(--carbon) url(img/pared.webp) 50% 0/1200px}
+body{background:var(--carbon) url(img/pared.webp) 50% 0/1200px}
 section,footer{position:relative;isolation:isolate;overflow:clip}
 section:not(.portada){padding-top:clamp(9rem,15vw,14rem)}
 /* pintura que chorrea desde arriba: --cae */
-section:not(.portada)::before,footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-1px;height:260px;background:var(--cae);-webkit-mask:var(--borde) 50% 0/1600px 260px repeat-x;mask:var(--borde) 50% 0/1600px 260px repeat-x}
+@property --h{syntax:"<length>";inherits:false;initial-value:260px}
+section:not(.portada),footer{margin-top:-1px}
+section:not(.portada)::before,footer::before{--h:var(--alto);content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:var(--alto);background:var(--cae);-webkit-mask:var(--forma) 50% 0/var(--ancho) var(--h) repeat-x;mask:var(--forma) 50% 0/var(--ancho) var(--h) repeat-x;transition:--h 1.8s cubic-bezier(.2,.75,.25,1)}
+section.seca::before,footer.seca::before{--h:calc(var(--alto)*.42)}
+/* color que entra sobre la pared: la pared se ve a través de las gotas */
+section.bio::before,section.escenarios::before{height:auto;bottom:0;background:var(--propio);-webkit-mask:var(--forma) 50% 0/var(--ancho) var(--h) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--h) - 1px)/100% 100% no-repeat;mask:var(--forma) 50% 0/var(--ancho) var(--h) repeat-x,linear-gradient(#000 0 0) 0 calc(var(--h) - 1px)/100% 100% no-repeat}
 /* mancha grande de cada sección */
 .musica::after,.videos::after,.fotos::after,.cuarteto::after,.escenarios::after,.contratar::after,.afiche::before,.afiche::after{content:"";position:absolute;z-index:-1;width:clamp(24rem,56vw,56rem);aspect-ratio:900/860;background:var(--tinta);-webkit-mask:var(--mancha) center/contain no-repeat;mask:var(--mancha) center/contain no-repeat;pointer-events:none}
 
@@ -206,7 +211,7 @@ dt,dd,.mapa li{border-color:rgb(255 255 255/.35)}
 footer{--cae:var(--cian);padding-top:clamp(9rem,14vw,13rem)}
 
 @media(max-width:860px){
-  section:not(.portada)::before,footer::before{height:180px;-webkit-mask-size:1108px 180px;mask-size:1108px 180px}
+  :root{--alto:180px;--ancho:1108px}
   h1{font-size:min(10.6vw,6rem);transform:rotate(-6deg)}
   h1>span+span{margin-left:0}
   .afiche::before{left:-45vw;top:-8%}
@@ -248,3 +253,24 @@ section.bio,footer{padding-top:17rem}
 .idioma option{background:#fff;color:#14110f;font-family:sans-serif}
 .idioma:focus-within{outline:3px solid #e5097f;outline-offset:3px}
 footer{padding-bottom:6rem}
+
+/* ───── Pintura líquida: cada unión con su forma, manchas enteras ───── */
+.videos{--forma:var(--banda-a)}.fotos{--forma:var(--banda-b)}
+.bio{--forma:var(--hueco-a);--propio:var(--amarillo);background:none}
+.escenarios{--forma:var(--hueco-b);--propio:var(--violeta);background:none}
+.cuarteto{--forma:var(--gotas-a)}.musica{--forma:var(--gotas-b)}.contratar{--forma:var(--gotas-c)}footer{--forma:var(--gotas-d)}
+.cuarteto::after{top:9rem}
+.escenarios::after{bottom:2rem}
+.contratar::after{bottom:2rem}
+@media(min-width:861px){
+  .afiche::after{width:31vw;left:33vw;bottom:3%}
+  .videos::after{bottom:2rem}
+}
+
+/* galería: blanco y negro, y el color vuelve al pasar */
+.galeria img{filter:grayscale(1) contrast(1.35);transition:filter .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.galeria a:hover img,.galeria a:focus-visible img,.galeria .a-color img{filter:none}
+/* sin rayita entre dos colores: el primer borde ya es del color de arriba */
+.cuarteto{background:linear-gradient(var(--cae) 4px,var(--magenta) 4px)}
+.contratar{background:linear-gradient(var(--cae) 4px,var(--cian) 4px)}
+.musica,footer{background:linear-gradient(var(--cae) 4px,transparent 4px)}

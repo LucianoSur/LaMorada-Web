@@ -205,3 +205,19 @@ document.querySelectorAll('.video').forEach(v => v.addEventListener('click', e =
   v.replaceWith(caja);
   marco.focus();
 }));
+
+// La pintura chorrea al llegar a cada sección.
+if (!quieto && 'IntersectionObserver' in window) {
+  const gotea = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.remove('seca');
+    gotea.unobserve(e.target);
+  }), { rootMargin: '0px 0px -18% 0px' });
+  document.querySelectorAll('section:not(.portada), footer').forEach(el => { el.classList.add('seca'); gotea.observe(el); });
+}
+
+// En pantallas táctiles no hay mouse: la foto toma color al llegar al medio de la pantalla.
+if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+  const color = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('a-color', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
+  document.querySelectorAll('.galeria a').forEach(a => color.observe(a));
+}
