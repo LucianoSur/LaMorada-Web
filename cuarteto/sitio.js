@@ -8,31 +8,70 @@ copia.inert = true;
 pista.append(copia);
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// Idioma: el español está en el HTML y el inglés en los atributos data-en.
-const boton = document.querySelector('.idioma');
+// Idioma: el español está en el HTML, el inglés en data-en y los demás en idiomas.js.
+const IDIOMAS = ['es', 'en', 'de', 'it', 'fr'];
+const selector = document.querySelector('.idioma select');
+const sigla = document.querySelector('.idioma-sigla');
+const traducir = (es, en, idioma) => idioma === 'es' ? es : TRADUCCIONES[en]?.[IDIOMAS.indexOf(idioma) - 2] ?? en;
 const textos = [...document.querySelectorAll('[data-en]')].map(el => ({ el, es: el.textContent, en: el.dataset.en }));
 const atributos = ['alt', 'aria-label', 'title'].flatMap(a =>
   [...document.querySelectorAll(`[data-en-${a}]`)].map(el => ({ el, a, es: el.getAttribute(a), en: el.getAttribute(`data-en-${a}`) })));
-const titulos = { es: document.title, en: 'Cuarteto Extraordinario | Tango from Buenos Aires' };
+const tituloEs = document.title;
+
+// Títulos con letra de sello. El texto real queda para lectores de pantalla.
+function cortarTitulos() {
+  document.querySelectorAll('h1 > span, h2, .titular, .nombre-disco > span').forEach(el => {
+    if (el.querySelector('.recorte')) return;
+    const texto = el.textContent;
+    const leido = document.createElement('span');
+    leido.className = 'oculto';
+    leido.textContent = texto;
+    const dibujo = document.createElement('span');
+    dibujo.className = 'recorte';
+    dibujo.setAttribute('aria-hidden', 'true');
+    texto.split(' ').forEach((palabra, i) => {
+      if (i) dibujo.append(' ');
+      const p = document.createElement('span');
+      p.className = 'palabra';
+      p.textContent = palabra;
+      dibujo.append(p);
+    });
+    el.replaceChildren(leido, dibujo);
+  });
+  ajustarPapeles();
+}
+
+// Si un título ocupa varios renglones, el papel se ajusta al más largo.
+function ajustarPapeles() {
+  document.querySelectorAll('h2').forEach(el => {
+    el.style.width = '';
+    const palabras = [...el.querySelectorAll('.palabra')];
+    if (!palabras.length) return;
+    const fin = Math.max(...palabras.map(p => p.offsetLeft + p.offsetWidth));
+    el.style.width = Math.ceil(fin + parseFloat(getComputedStyle(el).paddingRight) + 1) + 'px';
+  });
+}
+addEventListener('resize', ajustarPapeles);
+document.fonts.ready.then(ajustarPapeles);
 
 function ponerIdioma(idioma) {
   document.documentElement.lang = idioma;
-  document.title = titulos[idioma];
-  textos.forEach(t => { t.el.textContent = t[idioma]; });
-  atributos.forEach(t => t.el.setAttribute(t.a, t[idioma]));
-  boton.textContent = idioma === 'es' ? 'English' : 'Español';
-  boton.lang = idioma === 'es' ? 'en' : 'es';
+  document.title = traducir(tituloEs, 'Cuarteto Extraordinario | Tango from Buenos Aires', idioma);
+  textos.forEach(t => { t.el.textContent = traducir(t.es, t.en, idioma); });
+  cortarTitulos();
+  atributos.forEach(t => t.el.setAttribute(t.a, traducir(t.es, t.en, idioma)));
+  selector.value = idioma;
+  sigla.textContent = idioma.toUpperCase();
 }
-boton.addEventListener('click', () => {
-  const nuevo = document.documentElement.lang === 'es' ? 'en' : 'es';
-  ponerIdioma(nuevo);
-  try { localStorage.setItem('idioma', nuevo); } catch {}
+selector.addEventListener('change', () => {
+  ponerIdioma(selector.value);
+  try { localStorage.setItem('idioma', selector.value); } catch {}
 });
-// ?lang=en permite mandar el link directo en inglés.
+// ?lang=de (o es, en, it, fr) permite mandar el link directo en ese idioma.
 let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch {}
-const pedido = new URLSearchParams(location.search).get('lang') || guardado || (/^es/i.test(navigator.language) ? 'es' : 'en');
-if (pedido === 'en') ponerIdioma('en');
+const preferidos = [new URLSearchParams(location.search).get('lang'), guardado, ...navigator.languages.map(l => l.slice(0, 2).toLowerCase())];
+ponerIdioma(preferidos.find(l => IDIOMAS.includes(l)) || 'en');
 
 // Galería ampliada
 const visor = document.querySelector('.visor');
@@ -100,12 +139,12 @@ pista.addEventListener('keydown', e => {
 
 function mostrarPausa() {
   pausa.classList.toggle('parada', pausada);
-  const en = document.documentElement.lang === 'en';
-  pausa.setAttribute('aria-label', pausada ? (en ? 'Play' : 'Reanudar') : (en ? 'Pause' : 'Pausar'));
+  const [es, en] = pausada ? ['Reanudar', 'Play'] : ['Pausar', 'Pause'];
+  pausa.setAttribute('aria-label', traducir(es, en, document.documentElement.lang));
 }
 pausa.hidden = quieto;
 pausa.addEventListener('click', () => { pausada = !pausada; mostrarPausa(); programar(); });
-boton.addEventListener('click', mostrarPausa);
+selector.addEventListener('change', mostrarPausa);
 mostrarPausa();
 
 // Espera mientras alguien usa los botones con el teclado, toca la pantalla o mira otra parte de la página.
