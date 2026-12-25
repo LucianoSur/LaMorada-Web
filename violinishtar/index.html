@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ishtar Hernández, violinista, arreglador y docente</title>
+<meta name="claude:search" content="Portfolio profesional de Ishtar Hernández, violinista, arreglador y docente puertorriqueño radicado en Buenos Aires. Funciona como el menú de una consola de videojuegos: entrada que se desliza hacia arriba y una fila de tarjetas con nueve discos en orden cronológico con reproductor, cuarteto, videos, fotos y una tarjeta con ícono de violín que agrupa biografía, clases, trayectoria en forma de trofeos y contacto por correo y WhatsApp. Tiene hora, buscador y ajuste de idioma español o inglés. Negro, dorado y azul eléctrico.">
+<meta name="description" content="Ishtar Hernández, violinista, arreglador y docente. Integra Astillero, Gorriones y el Cuarteto Extraordinario.">
+<meta name="theme-color" content="#07080b">
+<meta property="og:title" content="Ishtar Hernández, violinista">
+<link rel="canonical" href="https://lamoradadeltango.com.ar/violinishtar/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://lamoradadeltango.com.ar/violinishtar/">
+<meta property="og:description" content="Violinista, arreglador y docente. Integra Astillero, Gorriones y el Cuarteto Extraordinario.">
+<meta property="og:image" content="https://lamoradadeltango.com.ar/violinishtar/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<noscript><style>#inicio{position:relative!important;height:100vh}#entrar{display:none!important}</style></noscript>
+</head>
+<body>
+<!--email_off-->
+<section id="inicio" aria-label="Ishtar Hernández">
+  <img src="img/g-estudio.webp" width="1000" height="1500" fetchpriority="high" draggable="false" alt="Ishtar Hernández en cuclillas, con el violín apoyado delante" data-en-alt="Ishtar Hernández crouching with his violin in front of him">
+  <canvas id="polvo" aria-hidden="true"></canvas>
+  <div>
+    <h1>Ishtar Hernández</h1>
+    <p data-en="Violinist, arranger and teacher. Puerto Rican, based in Buenos Aires.">Violinista, arreglador y docente. Puertorriqueño, radicado en Buenos Aires.</p>
+  </div>
+  <button id="entrar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span data-en="Swipe up">Deslizá hacia arriba</span></button>
+</section>
+
+<div id="sitio">
+<a class="saltar" href="#bio" data-en="Skip to biography">Ir a la biografía</a>
+
+<header>
+  <a class="marca" href="#inicio">Ishtar Hernández</a>
+  <nav aria-label="Principal" data-en-aria-label="Main">
+    <a href="#discos" data-grupo="discos" data-en="Records">Discos</a>
+    <a href="#mas" data-grupo="ishtar" data-en="About Ishtar">Sobre Ishtar</a>
+  </nav>
+  <div class="sistema">
+    <button id="ir-buscar" type="button" aria-label="Buscar" data-en-aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button>
+    <button id="ir-ajustes" type="button" aria-label="Ajustes e idioma" data-en-aria-label="Settings and language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><path id="tuerca"/></svg></button>
+    <time id="hora"></time>
+  </div>
+</header>
+
+<main id="menu">
+  <div id="fondo" aria-hidden="true"></div>
+  <div id="fila" role="group" aria-label="Menú" data-en-aria-label="Menu"></div>
+  <nav id="sub" aria-label="Más sobre Ishtar" data-en-aria-label="More about Ishtar" hidden></nav>
+
+  <section class="panel abajo retratado" id="portada">
+    <h2 class="titulo" data-en="Two decades on stage">Dos décadas de escenario</h2>
+    <p class="grande" data-en="Ishtar Hernández plays with Astillero, Gorriones and Cuarteto Extraordinario, among other groups, and has toured the world with different projects.">Ishtar Hernández toca hoy en Astillero, Gorriones y el Cuarteto Extraordinario, entre otros grupos, y giró por el mundo con distintos proyectos.</p>
+    <p class="grammy"><strong data-en="Latin Grammy nominee">Nominado al Latin Grammy</strong><span data-en="2022, best tango album, for Alma Vieja by Los Tangueros del Oeste">2022, mejor álbum de tango, por Alma Vieja, de Los Tangueros del Oeste</span></p>
+    <p class="acciones">
+      <a class="boton" href="#discos" data-en="Choose a record">Elegir un disco</a>
+      <a class="boton linea" href="#trayectoria" data-en="See trophies">Ver trofeos</a>
+      <a class="boton linea" href="#contacto" data-en="Get in touch">Contactar</a>
+    </p>
+  </section>
+
+  <section class="panel abajo" id="disco">
+    <div>
+      <h2 class="titulo" id="d-titulo"></h2>
+      <p id="d-datos"></p>
+      <div id="d-temas"></div>
+      <a class="boton" id="d-link" target="_blank" rel="noopener" data-en="Open in Spotify">Abrir en Spotify</a>
+    </div>
+    <div id="d-embed"></div>
+  </section>
+
+  <section class="panel abajo" id="mas">
+    <h2 class="titulo" data-en="About Ishtar">Sobre Ishtar</h2>
+    <div id="paginas"></div>
+  </section>
+
+  <section class="panel abajo retratado" id="bio">
+    <h2 class="titulo" data-en="From the symphony to tango">De lo sinfónico al tango</h2>
+    <div class="texto">
+      <p data-en="He trained as a classical violinist in the United States, with a bachelor’s degree from Stetson University and a master’s in violin performance from Western Michigan University. There he played in four American symphony orchestras, in Michigan and California. With the Kalamazoo Symphony he performed 20 programs per season, including a concert with cellist Yo-Yo Ma.">Se formó como violinista clásico en Estados Unidos, con una licenciatura en Stetson University y una maestría en interpretación en Western Michigan University. Allí tocó en cuatro orquestas sinfónicas estadounidenses, de Michigan y California. Con la de Kalamazoo hizo 20 programas por temporada, entre ellos un concierto con el violonchelista Yo-Yo Ma.</p>
+      <p data-en="He arrived in Buenos Aires in 2022 and trained with the Emilio Balcarce Tango School Orchestra. He also plays jazz, Latin jazz and rock, and teaches violin in person and online to students of all ages and levels, in English and Spanish.">Llegó a Buenos Aires en 2022 y se formó en la Orquesta Escuela de Tango Emilio Balcarce. También toca jazz, latin jazz y rock, y da clases de violín presenciales y online, para todas las edades y niveles, en español y en inglés.</p>
+    </div>
+  </section>
+
+  <section class="panel abajo" id="cuarteto">
+    <h2 class="titulo">Cuarteto Extraordinario</h2>
+    <div class="texto">
+      <p class="grande" data-en="Milonguero tango with the expressiveness of concert tango. No written scores: every performance comes alive in the moment, with the audience and the dance floor.">Tango milonguero con la expresividad del tango de concierto. Sin partituras escritas: cada presentación cobra vida en el momento, con el público y con la pista.</p>
+      <p data-en="Founded in 2022, the group plays classic tangos and milongas in original arrangements with room for improvisation. It has performed at the Centro Cultural Kirchner and Manzana de las Luces in Buenos Aires, and in Germany, Italy and Romania.">Desde 2022, el grupo toca tangos y milongas clásicos con arreglos propios y espacio para improvisar. Se presentó en el Centro Cultural Kirchner y la Manzana de las Luces, y en Alemania, Italia y Rumania.</p>
+      <p data-en="Ishtar Hernández, violin. Basilio Fernandez, bandoneon. Juan Manuel Fagnano, piano. Teo Ballesi, double bass.">Ishtar Hernández, violín. Basilio Fernandez, bandoneón. Juan Manuel Fagnano, piano. Teo Ballesi, contrabajo.</p>
+    </div>
+    <p class="acciones">
+      <a class="boton" href="#videos" data-en="Watch videos">Ver videos</a>
+      <a class="boton linea" href="https://www.instagram.com/cuartetoextraordinario" target="_blank" rel="noopener">Instagram</a>
+      <a class="boton linea" href="https://www.youtube.com/@CuartetoExtraordinario" target="_blank" rel="noopener">YouTube</a>
+    </p>
+  </section>
+
+  <section class="panel abajo retratado" id="clases">
+    <h2 class="titulo" data-en="Violin lessons">Clases de violín</h2>
+    <div class="texto">
+      <p class="grande" data-en="In person and online, for all ages and levels, in Spanish or English.">Presenciales y online, para todas las edades y niveles, en español o en inglés.</p>
+      <p data-en="Ishtar has taught at music academies in California and Florida, and led tango workshops in Turkey, the Netherlands and the United States.">Ishtar enseñó en academias de California y Florida, y dio talleres de tango en Turquía, Países Bajos y Estados Unidos.</p>
+    </div>
+    <p class="acciones">
+      <a class="boton" href="https://wa.me/5491127940839" target="_blank" rel="noopener" data-en="Ask on WhatsApp">Consultar por WhatsApp</a>
+      <a class="boton linea" href="mailto:ishtar.d.hernandez@gmail.com" data-en="Send an email">Escribir un correo</a>
+    </p>
+  </section>
+
+  <section class="panel" id="videos">
+    <h2 data-en="Videos">Videos</h2>
+    <div class="cine">
+      <div id="v-pantalla"></div>
+      <div id="v-lista" role="group" aria-label="Elegir video" data-en-aria-label="Choose a video"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="fotos">
+    <h2 data-en="On stage, on the street and in the studio">En el escenario, en la calle y en el estudio</h2>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <section class="panel" id="trayectoria">
+    <div class="resumen">
+      <p class="nivel"><b id="nivel"></b><span data-en="years of career">años de trayectoria</span></p>
+      <h2 data-en="Trophies">Trofeos</h2>
+      <div id="tipos" role="group" aria-label="Filtrar trofeos" data-en-aria-label="Filter trophies"></div>
+    </div>
+    <div id="trofeos"></div>
+  </section>
+
+  <section class="panel abajo" id="contacto">
+    <h2 class="titulo" data-en="Concerts, tours, recordings, lessons and workshops">Conciertos, giras, grabaciones, clases y talleres</h2>
+    <p data-en="Lessons in person and online. Write in Spanish or English.">Clases presenciales y online. Se puede escribir en español o en inglés.</p>
+    <div class="canales">
+      <a href="mailto:ishtar.d.hernandez@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.500 7 8.500-7"/></svg><span><b data-en="Send an email">Escribir un correo</b><small id="correo">ishtar.d.hernandez<wbr>@gmail.com</small></span></a>
+      <a href="https://wa.me/5491127940839" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4.300A8.500 8.500 0 1 1 8 19.300zM8.500 10h7M8.500 13.500h4.500"/></svg><span><b data-en="Chat on WhatsApp">Escribir por WhatsApp</b><small>+54 9 11 2794-0839</small></span></a>
+    </div>
+    <p class="acciones">
+      <button class="boton linea" id="copiar" type="button" data-en="Copy email">Copiar correo</button>
+      <a class="boton linea" href="https://www.instagram.com/violinishtar/" target="_blank" rel="noopener">Instagram</a>
+    </p>
+  </section>
+</main>
+</div>
+
+<dialog class="hoja" id="buscar" aria-label="Buscar" data-en-aria-label="Search">
+  <div class="campo">
+    <label for="consulta" data-en="Search records, songs, videos and career">Buscar discos, temas, videos y trayectoria</label>
+    <input id="consulta" type="search" autocomplete="off" spellcheck="false">
+  </div>
+  <div id="hallazgos" aria-live="polite"></div>
+  <button class="boton linea" data-cerrar type="button" data-en="Close">Cerrar</button>
+</dialog>
+
+<dialog class="hoja" id="ajustes" aria-labelledby="t-ajustes">
+  <h2 id="t-ajustes" data-en="Settings">Ajustes</h2>
+  <h3 data-en="Language">Idioma</h3>
+  <div id="idiomas" role="group" aria-label="Idioma" data-en-aria-label="Language">
+    <button type="button" data-l="es" lang="es">Español</button>
+    <button type="button" data-l="en" lang="en">English</button>
+  </div>
+  <button class="boton linea" data-cerrar type="button" data-en="Close">Cerrar</button>
+</dialog>
+
+<dialog id="visor" aria-label="Foto ampliada" data-en-aria-label="Enlarged photo">
+  <img id="visor-foto" alt="">
+  <div>
+    <button type="button" id="ant" data-en="Previous">Anterior</button>
+    <button type="button" id="cerrar" data-en="Close">Cerrar</button>
+    <button type="button" id="sig" data-en="Next">Siguiente</button>
+  </div>
+</dialog>
+<script src="sitio.js"></script>
+<!--/email_off-->
+</body>
+</html>
