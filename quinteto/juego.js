@@ -220,6 +220,14 @@ function cargar(r) {
   $$('[data-src]', r).forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
   $$('[data-fondo]', r).forEach(i => { i.style.backgroundImage = `url(${i.dataset.fondo})`; i.removeAttribute('data-fondo'); });
 }
+// Ya adentro, el resto se va bajando de a un lugar por vez para que al entrar esté listo
+async function adelantar() {
+  if (navigator.connection?.saveData) return;
+  for (const e of ['pieza', 'musica', 'balcon', 'fotos', 'contacto', 'nosotros']) {
+    const s = $('#e-' + e); cargar(s);
+    await Promise.all($$('.arte > img', s).map(i => i.decode().catch(() => {})));
+  }
+}
 function mostrar(e) {
   if (!Object.hasOwn(ALTO, e)) e = 'pieza';
   if (e === escena) return;
@@ -343,7 +351,7 @@ $('#sonido').onclick = e => { conSonido = !conSonido; e.currentTarget.setAttribu
 document.addEventListener('visibilitychange', () => { if (ac && !sonando) document.hidden ? ac.suspend() : ac.resume(); });
 contar(); $('#juego').inert = true; $('.barra').inert = true;
 function entrar() {
-  audio(); cargar($('#e-pieza')); cuerpo.classList.remove('intro'); $('#juego').inert = false; $('.barra').inert = false; $('.portada').inert = true; suena('puerta');
+  audio(); adelantar(); cuerpo.classList.remove('intro'); $('#juego').inert = false; $('.barra').inert = false; $('.portada').inert = true; suena('puerta');
   const e = location.hash.slice(1); if (ALTO[e] && e !== 'pieza') mostrar(e);
   else { $('.punto').focus({ preventScroll: true }); setTimeout(() => decir(matchMedia('(hover:none)').matches && innerWidth < innerHeight ? 'Deslizá para recorrer la pieza y tocá lo que te llame la atención.' : 'Tocá lo que te llame la atención. Hay más cosas de las que parecen.', 5200), 900); }
 }

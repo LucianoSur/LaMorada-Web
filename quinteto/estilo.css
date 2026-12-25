@@ -24,6 +24,14 @@ a{color:inherit}
 .lienzo{position:relative;flex:none;margin:auto;container-type:inline-size}
 .arte,.arte>img,.luz,.puntos{position:absolute;inset:0;width:100%;height:100%}
 .arte{transition:filter 1.4s}
+/* vista previa borrosa mientras baja cada imagen */
+.arte{background:center/100% 100% no-repeat}
+#e-musica .arte{background-image:url(data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBQCdASogABIAPt1aqU6opKOiMBgIARAbiWMAtRuO+oATxNQq7J/UqAuRI5/d0/84cAD+nuvkwBQjDFKParUf47oe2HyYR3i19gq6gRlU09sw4A46MrdjeDNVM1mvdx21BzyJcEgPo/5OWr/O885uubL59ukiAQjLsfZBhUuVbPkVDXFV+KdDidwjsmhDrrctc9fS/wxR6OppgaoUEASgehZ5j2fEPAp+YNXWpnRJLnYHt4uI4gav/JgXUe+6ATUUdpbqjCvJAAAA)}
+#e-fotos .arte{background-image:url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBQCdASogABIAPt1gp0yopaOiMAgBEBuJZQCpDZ/mACBABf/85B2d+f/a+Q5118HBy81WHPXAAP5xk/Zms2hiR+jAj5reRuuR138Ne1oHVa5Hwn6gsw+fr2eA5cgiO9/u920asIIdIMDTpq4t+7BtVhx8cRzyVNJZrz+dcKMaDyqoWERoRZG3N9oI9SmG/U8DnpWfWbZJ9nlbJHH1NwyHqoysUUrIMwneYVaOgPgK3vBORBQEjUIRCulEJsMwJYBMvKvxr5j0CbdJ8YAAAA==)}
+#e-nosotros .arte{background-image:url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBQCdASogABIAPt1epkyopSOiMAgBEBuJZQC2yCFsez4lf+ZB2hR8AuDFDXty1UG4gYoAAP7N0qOhZ1Orgb2dHAptulPtCw98m7ygvBU/XgVtuyv1k97FvKnHk0mUAVtWEJuwt0PVMxM1U4HJaroTQY2MHp2ho9UWC/5OGjRTuJCcC44CqxuPi3G8lbi4eue07Idyyu/UbXY6OxxobDrN1YexbxyFNS3/YQAA)}
+#e-contacto .arte{background-image:url(data:image/webp;base64,UklGRvQAAABXRUJQVlA4IOgAAABwBQCdASogABIAPt1apUyopSOiMAgBEBuJQBOgZYPACqXkBOQ+jBDHQrRIhVubConNtvgAAM44ao5qeMKgU8Lp0YpwNnE53ukonyE2ufFpI0kWpN6P+pJPOKXmRltNArrk1olbxFs8nAauQLQEJ9mP1LFRkyMpHo8G6ajkuTprBworIsp8bNmrW7W1hchB42Tk/qKj8O/Zz/zsFzm6X32G+YcXBiD8CE0Y6aMfMTWsa5sNeZw7aYmd9b93OJAcAHQi1DmIpk3sCIM0wTmaqL61Kn6YMXxxdIIe60dPzQPltCKbhWBJQAAA)}
+#e-balcon .arte{background-image:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBQCdASogABIAPt1cpkyopSOiMAgBEBuJZQCdMyGCx8462hfRUhz3EpNwut/KEQsIAP7uoKJpZGzvkDYEaS5JOGOKcBwxMqXNrkonQ6OTEZ6VjV18CqH8VBaUUdXhGLi1LDCIT71Zx65+V3dcljfRX6ggNs3/JsWPX8pZthC33aRYPpphcBP0/8G4y8PCkTrj6JE18mtKPmAA)}
+.es-noche #e-balcon .arte{background-image:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwBACdASogABIAPt1gp0yopaOiMAgBEBuJZQC/OBjFs27ZBdYEqtBGlrfdO13RsyAA/vDfdo3Bw2PgrL2OH9iTAaaUIfI8Ku6LFfGS+rt91K9QwTbWcEKqszlev3SUmv9AgQLsH2ZiZ9Kqo/gUnFGKF13V0EWGV+Jlj3/0aA5TkgLUYAA=)}
 .arte img{user-select:none}
 .arte .noche{opacity:0;transition:opacity 1.4s}.es-noche .arte .noche{opacity:1}
 #e-pieza .arte{-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
