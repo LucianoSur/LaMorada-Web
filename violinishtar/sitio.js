@@ -539,6 +539,7 @@ const TRAD = [];
 for (const el of document.querySelectorAll('[data-en]')) TRAD.push([v => el.textContent = v, el.textContent, el.dataset.en]);
 for (const a of ['alt', 'aria-label'])
   for (const el of document.querySelectorAll(`[data-en-${a}]`)) TRAD.push([v => el.setAttribute(a, v), el.getAttribute(a), el.getAttribute('data-en-' + a)]);
+for (const el of document.querySelectorAll('[data-en-href]')) TRAD.push([v => el.href = v, el.href, el.dataset.enHref]);
 function idioma(ingles) {
   en = ingles;
   raiz.lang = en ? 'en' : 'es';
