@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El asado de Alonso</title>
+<meta name="claude:search" content="Juego de tres niveles con Alonso y el sexteto de tango Gorriones, con dibujos pintados estilo película animada. Primero un asado en tiempo real, con brasas, un perro ladrón, un fisura y birra para el asador; después Peña Hero, un juego de ritmo tipo Guitar Hero con la grabación de Tanguera; al final llueven platos y botellas y hay que guardarlos antes de que toquen el suelo. Incluye el disco Oro y Gris de Gorriones, con temas para escuchar enteros. Cooking game, rhythm game, cleanup game, barbecue.">
+<meta name="description" content="Ayudá a Alonso Ortiz a hacerles un asado a los Gorriones, tocá Tanguera en Peña Hero y ordená el patio. Un juego con la música del disco Oro y Gris.">
+<meta name="theme-color" content="#33241a">
+<link rel="canonical" href="https://lamoradadeltango.com.ar/asado/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El asado de Alonso">
+<meta property="og:url" content="https://lamoradadeltango.com.ar/asado/">
+<meta property="og:description" content="Un juego con la música de Gorriones: hacé el asado, tocá Tanguera y ordená el patio.">
+<meta property="og:image" content="https://lamoradadeltango.com.ar/asado/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@500;700&family=Averia+Serif+Libre:wght@700&display=swap">
+<link rel="stylesheet" href="juego.css?v=1">
+</head>
+<body>
+<main id="game" data-l="0">
+  <div id="hud"><span><b id="pts">0</b> aplausos</span><span class="sp"></span><span id="left"></span><button id="snd">Sonido: sí</button><button id="pause">Pausa</button></div>
+
+  <section id="l0" class="lev" hidden>
+    <div id="guests"></div>
+    <div id="stage">
+      <div class="al" id="al"></div>
+      <div id="say" role="status"></div>
+      <button id="beer" aria-label="Mantené apretado para servirle una birra a Alonso"><span class="glass"><img src="img/chopp.webp" alt=""><img class="full" src="img/chopp.webp" alt=""></span><span id="beerT">Birra</span><span class="en"><i></i></span></button>
+      <div id="huelga" role="alert" hidden><b>Alonso se plantó</b><p id="huelgaT"></p><span>Mantené apretado el vaso</span></div>
+      <button id="fis" hidden aria-label="Frenar al fisura"><b>¡Pará, fisura!</b><img src="img/fisura.webp" alt=""></button>
+      <button id="dog" hidden aria-label="Espantar al perro"><b>¡Guau!</b><img src="img/perro.webp" alt=""></button>
+    </div>
+    <div id="grill"><div id="bars"></div><div id="bed"></div><div id="sup"></div></div>
+    <div id="tray"></div>
+  </section>
+
+  <section id="l1" class="lev" hidden>
+    <div id="band"></div>
+    <canvas id="cv" aria-label="Pista de Peña Hero: cuatro carriles con púas que bajan"></canvas>
+    <div id="combo"></div>
+  </section>
+
+  <section id="l2" class="lev" hidden>
+    <div id="field"><div class="al" id="al3"></div><button id="dog3" hidden aria-label="Espantar al perro"><b>¡Guau!</b><img src="img/perro.webp" alt=""></button></div>
+    <div id="say3" role="status"></div>
+    <div id="bins"></div>
+  </section>
+</main>
+
+<section class="screen" id="menu"><div class="in">
+  <div class="tit"><h1>El asado de Alonso</h1><p>Una noche con los Gorriones</p></div>
+  <div class="al" id="alMenu"></div>
+  <div class="card"><div id="levels"></div>
+<button class="go alt" id="verDisco">Escuchar el disco de Gorriones</button></div>
+</div></section>
+
+<section class="screen" id="intro" hidden><div class="in"><div class="card">
+  <h2 id="inT"></h2><ul id="inL"></ul>
+  <p id="song"></p>
+  <button class="go" id="play">Empezar</button><button class="go alt" id="inBack">Volver</button>
+</div></div></section>
+
+<section class="screen" id="end" hidden><div class="in">
+  <h2 id="endT"></h2><div id="endBand" class="cast"></div><div id="brindis" hidden><img data-n="brindis" alt="Alonso y los Gorriones sentados a la mesa, brindando"></div>
+  <div class="card"><div class="picks" id="endP"></div><p id="endS"></p><p id="sono" class="sm"></p><button class="go" id="next">Siguiente</button><button class="go alt" id="again">Otra vez</button><button class="go alt" id="toMenu">Menú</button></div>
+  <div class="card" id="links" hidden><h3>¿Te gustó la música? Es de Gorriones</h3>
+    <div class="disco"><b>Oro y Gris</b><span id="discoS"></span><ol id="temas"></ol><audio id="aud" preload="none"></audio></div>
+    <iframe id="spoti" title="Oro y Gris, de Gorriones, en Spotify" data-src="https://open.spotify.com/embed/album/3uef8kBhKjtAXTWxg8C7d6" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <div class="redes"><a href="https://open.spotify.com/album/3uef8kBhKjtAXTWxg8C7d6" target="_blank" rel="noopener">Disco en Spotify</a><a href="https://www.youtube.com/@gorrionestango" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/gorriones.tango/" target="_blank" rel="noopener">Instagram</a><a href="https://www.gorrionestango.com/es" target="_blank" rel="noopener">Web</a></div>
+  </div>
+</div></section>
+
+<section class="screen" id="disco" hidden><div class="in"><h2>Gorriones</h2><div id="discoAca"></div><button class="go" id="discoMenu">Volver al menú</button></div></section>
+
+<section class="screen" id="paused" hidden><div class="in"><div class="card"><h2>En pausa</h2><button class="go" id="resume">Seguir</button><button class="go alt" id="quit">Salir al menú</button></div></div></section>
+<script src="juego.js?v=1"></script>
+</body>
+</html>
