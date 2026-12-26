@@ -892,6 +892,35 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 .archivo-afiche a{margin-top:1.4rem;background:#C20D69;color:#fff}
 @media(max-width:700px){.archivo-afiche{flex-direction:column;align-items:flex-start}.archivo-afiche img{width:80%;margin:auto}}
 </style>
+<style>
+/* Celulares: secciones más cortas, tarjetas que se deslizan de costado e imágenes livianas. */
+picture{display:contents}
+@media(max-width:768px){
+:root{--part:url(img/celu/fondo.webp)}
+#columnas,#amigos{padding:4rem 1.2rem!important}
+.columnas-grid,.webs-nuevas,.amigos-lista{display:flex!important;gap:1.1rem!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 1.2rem;overscroll-behavior-x:contain;margin:0 -1.2rem;padding:6px 1.2rem 14px;scrollbar-width:none}
+.columnas-grid::-webkit-scrollbar,.webs-nuevas::-webkit-scrollbar,.amigos-lista::-webkit-scrollbar{display:none}
+html{scroll-padding-top:28px}
+.tira{transform:skewY(-1.5deg)}
+.columnas-grid>*{flex:0 0 86%;min-width:0;scroll-snap-align:start}
+.webs-nuevas>*{flex:0 0 82%;scroll-snap-align:start}
+.amigos-lista>*{flex:0 0 72%;scroll-snap-align:start}
+.webs-nuevas{padding-top:30px;margin-bottom:1.6rem}
+#radios{gap:1rem!important;margin-bottom:1.6rem!important}
+.columna-card{padding:1.3rem}
+.columna-card>.btn{margin-top:auto!important}
+.columna-videos,.columna-player,.columna-thumbs{min-width:0}
+.columna-videos{margin-bottom:1.3rem}
+.columna-desc{line-height:1.5;margin-bottom:1.1rem}
+.amigo-card:not(.web-nueva){padding:1.2rem}
+.miembro-rol{font-size:.82rem}
+.amigo-link{font-size:.82rem;letter-spacing:.04em;overflow-wrap:anywhere}
+.qr-label{font-size:.82rem;letter-spacing:.08em}
+#contacto a[href^="tel:"],#contacto a[href^="mailto:"]{min-height:44px}
+#contacto div:has(>a[href^="tel:"]){gap:.5rem 2rem!important}
+.nav-toggle{padding:14px 9px;margin-right:-9px}
+}
+</style>
 </head>
 <body>
 <div id="afiche" hidden><a href="/cuarteto/" aria-label="Cuarteto Extraordinario" draggable="false"></a><p><span>Hoy</span><span>es</span><span>tango</span></p><button type="button">↑ Deslizá</button></div>
@@ -1015,7 +1044,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
     <div class="equipo-grid">
 
       <a href="https://www.instagram.com/luciano.sur/" target="_blank" class="miembro-card">
-        <img src="img/equipo/lucho.jpg" alt="Lucho Porcelli" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/lucho.webp"><img src="img/equipo/lucho.jpg" alt="Lucho Porcelli" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Lucho Porcelli</div>
           <div class="miembro-rol">Conductor</div>
@@ -1023,7 +1052,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/contrabajotango/" target="_blank" class="miembro-card">
-        <img src="img/equipo/teo.jpg" alt="Teo Ballesi" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/teo.webp"><img src="img/equipo/teo.jpg" alt="Teo Ballesi" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Teo Ballesi</div>
           <div class="miembro-rol">Co Conductor · Contrabajo x Contrabajo</div>
@@ -1031,7 +1060,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://youtu.be/TFS316SzGFQ?si=ujRYOy6JAfZh7StL&t=3" target="_blank" class="miembro-card">
-        <img src="img/equipo/chevy.jpg" alt="Chevy" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/chevy.webp"><img src="img/equipo/chevy.jpg" alt="Chevy" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Chevy</div>
           <div class="miembro-rol">Asistente Administrativo</div>
@@ -1039,7 +1068,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/rodriguez_jaime_g/" target="_blank" class="miembro-card">
-        <img src="img/equipo/jaime.webp" alt="Jaime Granda" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/jaime.webp"><img src="img/equipo/jaime.webp" alt="Jaime Granda" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Jaime Granda</div>
           <div class="miembro-rol">Escritura para Bandoneón</div>
@@ -1047,7 +1076,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/lolarosa.tango/" target="_blank" class="miembro-card">
-        <img src="img/equipo/lola.jpg" alt="Lola Rosa" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/lola.webp"><img src="img/equipo/lola.jpg" alt="Lola Rosa" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Lola Rosa</div>
           <div class="miembro-rol">Sentimiento Guitarrero</div>
@@ -1055,7 +1084,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/nehuenmartino/" target="_blank" class="miembro-card">
-        <img src="img/equipo/nehuen.jpg" alt="Nehuen Martino" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/nehuen.webp"><img src="img/equipo/nehuen.jpg" alt="Nehuen Martino" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Nehuen Martino</div>
           <div class="miembro-rol">¿Esto es Tango?</div>
@@ -1063,7 +1092,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/irinachinna/" target="_blank" class="miembro-card">
-        <img src="img/equipo/irina.jpg" alt="Irina González" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/irina.webp"><img src="img/equipo/irina.jpg" alt="Irina González" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Irina González</div>
           <div class="miembro-rol">Todo Tango es Político</div>
@@ -1071,7 +1100,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/marcelavigide/" target="_blank" class="miembro-card">
-        <img src="img/equipo/marcela.jpg" alt="Marcela Vigide" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/marcela.webp"><img src="img/equipo/marcela.jpg" alt="Marcela Vigide" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Marcela Vigide</div>
           <div class="miembro-rol">Violín Criollo</div>
@@ -1079,7 +1108,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
 
       <a href="https://www.instagram.com/pablosensottera/" target="_blank" class="miembro-card">
-        <img src="img/equipo/pablo.jpg" alt="Pablo Sensottera" loading="lazy" />
+        <picture><source media="(max-width:768px)" srcset="img/celu/pablo.webp"><img src="img/equipo/pablo.jpg" alt="Pablo Sensottera" loading="lazy" /></picture>
         <div class="miembro-overlay">
           <div class="miembro-nombre">Pablo Sensottera</div>
           <div class="miembro-rol">Historia Viva</div>
@@ -1225,7 +1254,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
       </a>
     </div>
     <div id="radios" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2.5rem;"><div class="amigo-card"><div class="amigo-nombre">Radio CAFF</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://streams.radio.co/s6b80bc417/listen" aria-label="Radio CAFF en vivo" style="width:100%"></audio></div><div class="amigo-card"><div class="amigo-nombre">Doble A Radio</div><div class="amigo-desc">En vivo</div><audio class="radio" controls preload="none" src="https://sonic.host-live.com:8268/stream" aria-label="Doble A Radio en vivo" style="width:100%"></audio></div></div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;">
+    <div class="amigos-lista" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;">
 
       <a href="https://www.youtube.com/@BandoClub" target="_blank" class="amigo-card">
         <div class="amigo-nombre">Bando Club</div>
@@ -1498,7 +1527,7 @@ body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/20
 
       const title = video.title;
       const pubDate = video.pubDate ? new Date(video.pubDate).toLocaleDateString('es-AR', { day:'2-digit', month:'long', year:'numeric' }) : '';
-      const thumbUrl = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+      const thumbUrl = `https://i.ytimg.com/vi/${videoId}/${matchMedia('(max-width:768px)').matches ? 'sddefault' : 'maxresdefault'}.jpg`;
       const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
       container.innerHTML += `
