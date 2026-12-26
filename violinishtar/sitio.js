@@ -555,6 +555,8 @@ $('idiomas').addEventListener('click', e => {
 });
 let guardado = null;
 try { guardado = localStorage.getItem('idioma'); } catch {}
+// Sin elección previa, el idioma del navegador (español para los buscadores).
+if (!guardado) guardado = /bot|crawl|spider|slurp/i.test(navigator.userAgent) || /^es/i.test(navigator.language) ? 'es' : 'en';
 idioma(guardado === 'en');
 // Un enlace directo a una sección (#contacto) entra sin pasar por la pantalla de inicio.
 if (lugar(location.hash.slice(1)) > 0) { ocultarInicio(); ir(lugar(location.hash.slice(1))); scrollTo(0, 0); }
