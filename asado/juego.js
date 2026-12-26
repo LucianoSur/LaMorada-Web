@@ -10,10 +10,10 @@ async function bajar(n,intentos=3){
     guardados.push(m);src[n]=u;for(const e of document.querySelectorAll(`img[data-n="${n}"]`))if(!e.naturalWidth)e.src=u;return;
   }catch{await new Promise(f=>setTimeout(f,400*(i+1)))}
 }
-const COLA=['plato','cubiertos','botella','birra0','servilleta','hueso','vaso','partitura','tacho','pileta','cajon','estuche','cho0','cho1','mor0','mor1','pro0','pro1','tir0','tir1','vac0','vac1','perro','fisura','brindis'];
+const COLA=['plato','cubiertos','botella','birra0','servilleta','hueso','vaso','partitura','tacho','pileta','cajon','estuche','cho0','cho1','fernet','mrr0','mrr1','mor0','mor1','pro0','pro1','tir0','tir1','vac0','vac1','perro','fisura','brindis'];
 const listo=Promise.all([0,1,2,3].map(async()=>{while(COLA.length)await bajar(COLA.shift())}));
 const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
-const GENTE=[['luz','Luz'],['ishtar','Ishtar'],['federico','Federico'],['dante','Dante'],['camila','Camila']];
+const GENTE=[['luz','Luz'],['ishtar','Ishtar'],['federico','Federico'],['dante','Dante'],['camila','Cami']],CAMI=4;
 const ESTADOS=['feliz','toca','cansado','susto','birra'];
 const face=(el,s)=>{if(el.dataset.s!==s)el.dataset.s=s};
 const elenco=()=>GENTE.slice(0,2).map(g=>`<div class="m">${pic(g[0])}</div>`).join('')+`<div class="al">${ESTADOS.map(s=>pic(s,s)).join('')}</div>`+GENTE.slice(2).map(g=>`<div class="m">${pic(g[0])}</div>`).join('');
@@ -21,7 +21,7 @@ const tocando=()=>GENTE.map(g=>`<div class="m ${g[0]}">${pic(g[0]+'_a','a')}${pi
 const picks=n=>`<span class="picks" role="img" aria-label="${n} de 3 púas">${[1,2,3].map(i=>pic('pua2',i<=n?'':'off')).join('')}</span>`;
 
 const LV=[
- {n:'El asado',d:'Cociná para los Gorriones',how:['Tenés un minuto y medio para servir todo lo que puedas.','Tocá las brasas de abajo para arrimar fuego.','Elegí un corte y tocá un lugar libre de la parrilla.','En la zona dorada, tocá la carne: primero se da vuelta, después se sirve.','Sin birra Alonso no labura: mantené apretado el vaso y soltá cuando esté casi lleno.','Tocá al perro y al fisura antes de que manoteen el asado. El fisura necesita dos toques.']},
+ {n:'El asado',d:'Cociná para los Gorriones',how:['Tenés un minuto y medio. Tocá las brasas para arrimar fuego.','Elegí un corte y tocá un lugar libre de la parrilla.','En la zona dorada, tocá la carne: primero se da vuelta, después se sirve.','Sin birra Alonso no labura: mantené apretado el vaso y soltá casi lleno.','Si aparece un fernet, tocalo y queda imparable: la carne se da vuelta sola y nadie se arrima.','Frená al perro con un toque y al fisura con dos.']},
  {n:'Peña Hero',d:'Alonso agarra la viola',how:['Las púas bajan por cuatro carriles.','Tocá el carril justo cuando la púa llega a la línea.','En teclado: D, F, J y K.','Cuantas más seguidas, más aplausos.']},
  {n:'A ordenar',d:'Llueven cosas, que no toquen el suelo',how:['Las cosas caen del cielo: guardalas antes de que toquen el suelo.','Arrastrá cada una a su lugar, o tocá la cosa y después el lugar.','Basura al tacho, vajilla a la pileta, botellas al cajón y partituras al estuche.','Ojo con el perro: si no lo sacás, revolea más basura.']}];
 let best=[0,0,0];try{best=JSON.parse(localStorage.getItem('asado-noches'))||best}catch{}
@@ -87,7 +87,7 @@ const CH=[[45,60,64,69],[45,60,64,72],[50,62,65,69],[50,62,65,74],[40,59,62,68],
 const MEL=[76,0,77,76,0,74,72,0,71,72,0,76,0,81,0,0,77,0,76,74,0,72,74,0,77,0,81,0,79,77,76,74,80,0,77,76,0,74,71,0,68,71,0,74,0,77,76,0,76,72,0,69,0,71,72,74,76,0,75,76,81,0,0,0];
 function comp(st,t,g){const c=CH[(st>>3)%8],i=st%8;if(i==0||i==3||i==6)pluck(c[0]+(i==3?7:0),t,g*1.4);else pluck(c[1+i%3],t,g*.7)}
 function music(){if(!sinBg||!ac||ac.state!=='running')return;if(nextT<ac.currentTime)nextT=ac.currentTime+.05;while(nextT<ac.currentTime+.15){comp(step,nextT,.11);step++;nextT+=STEP}}
-const sfx={flip:()=>{pluck(57);pluck(64,ac&&ac.currentTime+.05)},good:()=>[69,73,76,81].forEach((m,i)=>pluck(m,ac&&ac.currentTime+i*.05)),bad:()=>{pluck(41);pluck(42)},tap:()=>pluck(52,0,.2)};
+const sfx={flip:()=>{pluck(57);pluck(64,ac&&ac.currentTime+.05)},good:()=>[69,73,76,81].forEach((m,i)=>pluck(m,ac&&ac.currentTime+i*.05)),bad:()=>{pluck(41);pluck(42)},tap:()=>pluck(52,0,.2),star:()=>[57,64,69,73,76,81,76,81,85,88].forEach((m,i)=>pluck(m,ac&&ac.currentTime+i*.075,.5))};
 
 /* ---------- Comunes ---------- */
 const say=(t,d=2.6)=>{S.msg=t;S.msgT=d};
@@ -98,8 +98,8 @@ const hush=()=>{if(siz)siz.gain.value=0};
 function stopSong(){if(H&&H.src){try{H.src.stop()}catch{}H.src=null}}
 
 /* ================= NOCHE 1: EL ASADO ================= */
-const CUTS={cho:{n:'Chorizo',t:9,fat:1},mor:{n:'Morcilla',t:7},pro:{n:'Provoleta',t:6},tir:{n:'Tira',t:12,fat:1},vac:{n:'Vacío',t:14,fat:1}},KS=Object.keys(CUTS);
-const MAX=1.6,LO=.8,HI=1.2,DURA=90,META=[3,6,10];
+const CUTS={cho:{n:'Chorizo',t:9,fat:1},mor:{n:'Morcilla',t:7},pro:{n:'Provoleta',t:6},tir:{n:'Tira',t:12,fat:1},vac:{n:'Vacío',t:14,fat:1},mrr:{n:'Morrón',t:8}},KS=Object.keys(CUTS),ESTRELLA=8;
+const MAX=1.6,LO=.74,HI=1.3,DURA=90,META=[2,5,8];
 const HUELGA=['Sin birra no laburo, papá.','¿Y la birra? Así no se puede trabajar.','Me planto. Primero una fresca y después el asado.','El asador está seco. ¡Una birra!'];
 const reloj=t=>{t=Math.max(0,Math.ceil(t));return (t/60|0)+':'+String(t%60).padStart(2,'0')};
 $('guests').innerHTML=GENTE.map(g=>`<div class="g"><div class="order" hidden></div>${pic(g[0])}<div class="nm">${g[1]}</div></div>`).join('');
@@ -114,14 +114,14 @@ const gEl=$$('.g'),sEl=$$('.slot'),cEl=$$('.coal'),sup=$$('#sup i');
 
 function start1(){
   S={pts:0,q:0,perfect:0,streak:0,burnt:0,lost:0,born:0,done:0,served:0,t:DURA,gap:[0,0,0,0,0],g:GENTE.map(()=>null),s:Array(6).fill(null),heat:[45,20,0],fl:[0,0,0],sup:4,supT:0,sel:'cho',msg:'',msgT:0,mood:0,bolsa:[],
-    en:100,queja:0,pour:0,pouring:false,drink:0,strum:0,ev:null,evT:0,evHits:0,evNext:20,evLast:'dog'};
+    en:100,star:0,fer:0,ferNext:16,queja:0,pour:0,pouring:false,drink:0,strum:0,ev:null,evT:0,evHits:0,evNext:20,evLast:'dog'};
   sEl.forEach(e=>e.innerHTML='');gEl.forEach(e=>{e.classList.remove('late','happy');e.firstChild.hidden=false});
   GENTE.forEach((_,i)=>pide(i));select('cho');say('¡Llegaron los Gorriones!');
 }
 /* Cada músico tiene siempre un globo: su pedido, o una palabra mientras elige el próximo */
 function pide(i){
-  if(!S.bolsa.length)S.bolsa=[...KS].sort(()=>Math.random()-.5); // salen los cinco cortes antes de repetir
-  const k=S.bolsa.pop(),mx=CUTS[k].t*3+50+(S.born<5?i*7:0);
+  if(i!==CAMI&&!S.bolsa.length){S.bolsa=[...KS].sort(()=>Math.random()-.5);if(!S.born)S.bolsa.sort((a,b)=>(a==='tir'||a==='mrr')-(b==='tir'||b==='mrr'))} // salen todos antes de repetir; la tira y el morrón, desde el arranque
+  const k=i===CAMI?rnd(['pro','mrr']):S.bolsa.pop() /* Cami no come carne */,mx=CUTS[k].t*3+60+(S.born<5?i*7:0);
   S.born++;S.g[i]={k,p:mx,max:mx};
   const e=gEl[i].firstChild;e.innerHTML=pic(k+'1')+`<span>${CUTS[k].n}</span><div class="pat"><i></i></div>`;e.setAttribute('aria-label',GENTE[i][1]+' pide '+CUTS[k].n);
 }
@@ -161,6 +161,8 @@ function serve(i){
 function pourOn(){if(!run||lvl!==0||S.pouring)return;if(S.en>70){say('Todavía no tengo sed.');return}S.pouring=true}
 function pourOff(){if(!run||lvl!==0||!S.pouring)return;S.pouring=false;
   if(S.pour>=.75){S.pour=0;S.en=100;S.drink=2.6;S.pts+=30;fly($('beer'),'¡Salud! +30');say('¡Ahhh! Ahora sí.');sfx.good()}else say('Le falta, seguí sirviendo.')}
+/* El fernet: aparece cada tanto y, si lo tocás, Alonso queda imparable unos segundos */
+function fernet(){if(!S.fer||S.star>0)return;S.fer=0;S.ferNext=26+Math.random()*8;S.star=ESTRELLA;S.en=Math.max(S.en,40);S.pts+=30;fly($('fernet'),'¡Fernet! +30');sfx.star();if(S.ev)endEv(true);S.evNext=Math.min(S.evNext,2);say('¡Fernet! ¡Estoy imparable!',3)}
 /* Ladrido: dos golpes de voz ronca que bajan de tono */
 function ladrido(){
   if(!ac)return;
@@ -181,7 +183,7 @@ function gritar(t){
 const guau=e=>{e.hidden=false;fly(e,'¡Guau, guau!');ladrido()};
 const fuira=e=>{fly(e,'¡Fuera, bicho!');gritar('¡Fuera, bicho!');sfx.flip()};
 function endEv(ok){
-  const w=S.ev;S.ev=null;S.evLast=w;S.evNext=11+Math.random()*8;
+  const w=S.ev;S.ev=null;S.evLast=w;S.evNext=14+Math.random()*8;
   if(ok){S.pts+=20;if(w==='dog')fuira($('dog'));say(w==='dog'?'¡Fuera, bicho!':'Aguantá, fiera, que ya sale.');sfx.flip();return}
   const a=S.s.map((m,i)=>m?i:-1).filter(i=>i>=0);
   if(!a.length){say(w==='dog'?'Se fue con hambre.':'Se fue con las manos vacías.');return}
@@ -195,26 +197,31 @@ function tick1(dt){
   S.g.forEach((o,i)=>{if(!o)return;o.p-=dt;gEl[i].querySelector('.pat i').style.transform=`scaleX(${clamp(o.p/o.max,0,1)})`;gEl[i].classList.toggle('late',o.p/o.max<.28);
     if(o.p<=0){S.lost++;S.done++;S.streak=0;S.mood=2.5;espera(i,'Ya fue');fly(gEl[i],'Se cansó');say(GENTE[i][1]+' se llenó con pan.');sfx.bad()}});
   S.supT+=dt;if(S.supT>3){S.supT=0;S.sup=Math.min(6,S.sup+1)}
-  const enB=S.en;S.en=Math.max(0,S.en-dt*2.1);if(enB>=28&&S.en<28)say('Uf, qué calor. Me vendría bien una birra.');if(enB>0&&S.en<=0){S.queja=Math.random()*HUELGA.length|0;sfx.bad()}
+  const star=S.star>0;if(star){S.star-=dt;if(S.star<=0)say('Se me pasó el efecto. ¡Qué fernet!')}
+  else if(S.fer>0)S.fer=Math.max(0,S.fer-dt);else if((S.ferNext-=dt)<=0&&!S.ev){S.fer=7;S.ferNext=22+Math.random()*8;say('¿Eso es un fernet? ¡Tocalo!');sfx.flip()}
+  $('fernet').hidden=!S.fer;
+  $('l0').classList.toggle('star',S.star>0);$('estrella').hidden=S.star<=0;$('estrella').lastChild.style.transform=`scaleX(${clamp(S.star/ESTRELLA,0,1)})`;
+  const enB=S.en;if(!star)S.en=Math.max(0,S.en-dt*1.7);if(enB>=28&&S.en<28)say('Uf, qué calor. Me vendría bien una birra.');if(enB>0&&S.en<=0){S.queja=Math.random()*HUELGA.length|0;sfx.bad()}
   if(S.pouring){S.pour+=dt/1.3;if(S.pour>1.12){S.pour=0;S.pouring=false;S.mood=1.5;fly($('beer'),'¡Se derramó!');say('¡Eso es un crimen! Serví otra.');sfx.bad()}}
   let sz=0;
   for(let c=0;c<3;c++){
     S.heat[c]=Math.max(0,S.heat[c]-dt*2.6);
     const fat=[c,c+3].some(i=>S.s[i]&&CUTS[S.s[i].k].fat);
-    if(S.fl[c]>0)S.fl[c]-=dt;else if(fat&&S.heat[c]>82&&Math.random()<dt*.14){S.fl[c]=6;S.mood=1.5;say('¡Llamarada! Tocá esas brasas.')}
+    if(S.fl[c]>0)S.fl[c]-=dt;else if(fat&&S.heat[c]>82&&Math.random()<dt*.09){S.fl[c]=6;S.mood=1.5;say('¡Llamarada! Tocá esas brasas.')}
     const h=S.heat[c],txt=S.fl[c]>0?'¡Apagar!':h<12?'Sin fuego':h<40?'Suave':h<75?'Parejo':'Fuerte';
     cEl[c].classList.toggle('fl',S.fl[c]>0);cEl[c].style.setProperty('--o',(.85-h/118).toFixed(2));put(cEl[c].lastChild,txt);cEl[c].setAttribute('aria-label','Arrimar brasas, zona '+(c+1)+': '+txt);
     for(const i of [c,c+3]){
       const m=S.s[i],e=sEl[i];e.style.setProperty('--h',(S.fl[c]>0?.75:h/210).toFixed(2));e.classList.toggle('can',!m);e.setAttribute('aria-label',m?CUTS[m.k].n+' en la parrilla':'Lugar libre '+(i+1));
       if(!m)continue;
       m.lock-=dt;m.d[m.side]+=dt/CUTS[m.k].t*(h/55)*(S.fl[c]>0?1.9:1);sz+=h/100;
+      if(star&&!m.side&&m.d[0]>=.85&&m.lock<=0){m.side=1;m.lock=.4;draw(i);pulse(e,'flip',300);sfx.flip()} // con el fernet se da vuelta sola
       const d=m.d[m.side];if(d>=MAX+.35){trash(i);continue}
       e.querySelector('.meter i').style.left=clamp(d/MAX*100,0,100)+'%';
       const tg=e.querySelector('.tag');put(tg,d>=1.5?'Quemado':d>HI?'¡Se pasa!':d>=LO?(m.side?'Servir':'Dar vuelta'):'');tg.classList.toggle('bad',d>HI);
     }
   }
-  if(S.ev){S.evT-=dt;if(S.evT<=0)endEv(false)}
-  else if((S.evNext-=dt)<=0){if(S.s.some(m=>m)){S.ev=S.evLast==='dog'?'fis':'dog';S.evHits=0;S.evT=S.evMax=S.ev==='dog'?5:6;if(S.ev==='dog')guau($('dog'));say(S.ev==='dog'?'¡Ojo con el perro!':'Eh, maestro, ¿sale un chori?')}else S.evNext=3}
+  if(S.ev){S.evT-=dt;if(star&&S.evMax-S.evT>.7)endEv(true);else if(S.evT<=0)endEv(false)}
+  else if(!S.fer&&(S.evNext-=dt)<=0){if(S.s.some(m=>m)){S.ev=S.evLast==='dog'?'fis':'dog';S.evHits=0;S.evT=S.evMax=S.ev==='dog'?6:7;if(S.ev==='dog')guau($('dog'));say(S.ev==='dog'?'¡Ojo con el perro!':'Eh, maestro, ¿sale un chori?')}else S.evNext=3}
   $('dog').hidden=S.ev!=='dog';$('fis').hidden=S.ev!=='fis';if(S.ev==='fis')$('fis').style.setProperty('--p',clamp((1-S.evT/S.evMax)*1.6,0,1).toFixed(3));
   sup.forEach((e,i)=>e.classList.toggle('on',i<S.sup));
   S.mood-=dt;S.msgT-=dt;S.drink-=dt;S.strum-=dt;
@@ -225,7 +232,7 @@ function tick1(dt){
   const need=S.en<28;$('beer').classList.toggle('need',need&&!S.pouring);$('beer').style.setProperty('--f',clamp(S.pour,0,1).toFixed(2));$('beer').querySelector('.en i').style.transform=`scaleX(${S.en/100})`;
   const seco=S.en<=0;$('huelga').hidden=!seco;$('l0').classList.toggle('seco',seco);if(seco)put($('huelgaT'),HUELGA[S.queja]);
   put($('beerT'),S.pouring?(S.pour>=.75?'¡Soltá!':'Sirviendo'):need?'Mantené':'Energía');
-  face($('al'),S.drink>0?'birra':S.mood>0||S.ev?'susto':need?'cansado':S.strum>0?'toca':'feliz');
+  face($('al'),S.drink>0?'birra':S.mood>0||S.ev?'susto':need?'cansado':S.strum>0||S.star>0?'toca':'feliz');
   put($('pts'),String(S.pts));put($('left'),reloj(S.t)+' · '+S.served+(S.served===1?' servido':' servidos'));$('left').classList.toggle('poco',S.t<=15);
   if(ac)siz.gain.value=Math.min(.05,sz*.015);
   music();
@@ -233,7 +240,7 @@ function tick1(dt){
 }
 
 /* ================= NOCHE 2: PEÑA HERO ================= */
-let H=null,hero=null,sinHero=false;const cv=$('cv'),cx=cv.getContext('2d'),AHEAD=1.9,WIN=.15;
+let H=null,hero=null,sinHero=false;const cv=$('cv'),cx=cv.getContext('2d'),AHEAD=1.9,WIN=.18;
 const pua=[0,1,2,3].map(i=>{const m=new Image();m.src=`img/pua${i}.webp`;return m}),wood=new Image();wood.src='img/madera.webp';
 function carta(){ // milonga del juego, por si no carga la grabación
   const n=[];let last=-9;
@@ -246,7 +253,7 @@ function analizar(b){ // busca los ataques del tema y arma una púa para cada un
   for(let f=0;f<F;f++){let s=0,c=0;for(let i=1;i<h;i++){const a=d[f*h+i],p=d[f*h+i-1];s+=(a-p)**2*4+a*a;c+=(a>=0)!==(p>=0)?1:0}e[f]=Math.log(1e-6+s/h);z[f]=c}
   const fl=e.map((v,f)=>f?Math.max(0,v-e[f-1]):0),pk=[];let last=-9;const w=Math.round(.7*r/h);
   for(let f=2;f<F-2;f++){let m=0,k=0;for(let j=Math.max(0,f-w);j<Math.min(F,f+w);j++){m+=fl[j];k++}m/=k;const t=f*h/r;
-    if(fl[f]>m*1.7+.05&&fl[f]>=fl[f-1]&&fl[f]>=fl[f+1]&&t>1&&t-last>=(t<15?.5:.34)){pk.push({t,z:z[f]});last=t}}
+    if(fl[f]>m*1.7+.05&&fl[f]>=fl[f-1]&&fl[f]>=fl[f+1]&&t>1&&t-last>=(t<15?.6:.42)){pk.push({t,z:z[f]});last=t}}
   // fuera las púas que caen donde el tema ya no suena (silencios y cola del final)
   const vol=new Float32Array(F);for(let f=0;f<F;f++){let s=0;for(let i=0;i<h;i++)s+=d[f*h+i]**2;vol[f]=Math.sqrt(s/h)}
   const piso=[...vol].sort((a,b)=>a-b)[F*.8|0]*.25,suena=t=>{const f=t*r/h|0;let m=0,k=0;for(let j=f;j<Math.min(F,f+14);j++){m+=vol[j];k++}return k>0&&m/k>piso};
@@ -284,7 +291,7 @@ function tick2(dt){
   put($('pts'),String(S.pts));put($('left'),'Quedan '+reloj(H.dur-Math.max(0,H.t)));
   put($('combo'),H.t<0?String(Math.ceil(-H.t)):H.combo>4?H.combo+' seguidas'+(H.combo>9?' ×'+Math.min(4,1+(H.combo/10|0)):''):'');
   pista();
-  if(H.t>H.dur){const r=H.hit/Math.max(1,H.n.length);stopSong();finish(r>=.88?3:r>=.7?2:r>=.45?1:0,`Tocaste ${H.hit} de ${H.n.length} notas. La racha más larga fue de ${H.max}.`)}
+  if(H.t>H.dur){const r=H.hit/Math.max(1,H.n.length);stopSong();finish(r>=.82?3:r>=.62?2:r>=.38?1:0,`Tocaste ${H.hit} de ${H.n.length} notas. La racha más larga fue de ${H.max}.`)}
 }
 function pista(){
   if(!cv.w)return;const G=geo(),{w,h,lw,c}=G;cx.clearRect(0,0,w,h);
@@ -314,7 +321,7 @@ $('bins').innerHTML=BINS.map((b,i)=>`<button class="bin" data-b="${i}">${pic(b[0
 const bEl=$$('.bin');
 function start3(){$$('.it').forEach(e=>e.remove());S={pts:0,msg:'',msgT:0,t:LLUEVE,it:[],sel:null,ok:0,caidas:0,bad:0,combo:0,mood:0,dogT:15,dog:0,spawn:.4,joy:0,x:50};
   say('¡Ojo, que llueven cosas! Que no toquen el suelo.',3.5)}
-const cae=()=>7.5-3*(1-Math.max(0,S.t)/LLUEVE); // segundos que tarda en llegar al suelo
+const cae=()=>8.6-2.8*(1-Math.max(0,S.t)/LLUEVE); // segundos que tarda en llegar al suelo
 function nuevo(k=rnd(Object.keys(COSAS))){
   let x;do x=12+Math.random()*78;while(Math.abs(x-S.x)<20);S.x=x;
   const e=document.createElement('button');e.className='it';e.innerHTML=pic(k);e.setAttribute('aria-label',COSAS[k][1]);
@@ -335,7 +342,7 @@ function drop(o,b){
 }
 function tick3(dt){
   S.t-=dt;S.msgT-=dt;S.mood-=dt;S.joy-=dt;
-  if(S.t>0&&(S.spawn-=dt)<=0){nuevo();S.spawn=1.05+1.15*S.t/LLUEVE}
+  if(S.t>0&&(S.spawn-=dt)<=0){nuevo();S.spawn=1.3+1.1*S.t/LLUEVE}
   for(const o of [...S.it]){ // lo que tenés en la mano no cae
     if(o.on)continue;o.y+=o.v*dt;home(o);
     if(o.y>=PISO){S.it.splice(S.it.indexOf(o),1);if(S.sel===o)S.sel=null;S.caidas++;S.combo=0;S.mood=1.2;fly(o.e,'¡Al suelo!');o.e.className='it roto';setTimeout(()=>o.e.remove(),900);sfx.bad()}
@@ -347,7 +354,7 @@ function tick3(dt){
   put($('say3'),S.msgT>0?S.msg:S.sel?'Ahora tocá dónde va.':'');put($('pts'),String(S.pts));put($('left'),`${reloj(S.t)} · al suelo ${S.caidas}`);$('left').classList.toggle('poco',S.t<=15);
   music();
   if(S.t<=0&&!S.it.length){const r=S.ok/Math.max(1,S.ok+S.caidas);
-    finish(r>=.9?3:r>=.72?2:r>=.5?1:0,`Guardaste ${S.ok} ${S.ok===1?'cosa':'cosas'} y ${S.caidas===1?'se cayó 1':'se cayeron '+S.caidas}.`)}
+    finish(r>=.85?3:r>=.65?2:r>=.42?1:0,`Guardaste ${S.ok} ${S.ok===1?'cosa':'cosas'} y ${S.caidas===1?'se cayó 1':'se cayeron '+S.caidas}.`)}
 }
 
 /* ---------- El disco ---------- */
@@ -402,7 +409,7 @@ addEventListener('pointerdown',()=>{if(run&&ac&&ac.state!=='running')ac.resume()
 const act=(l,f)=>()=>{if(run&&lvl===l)f()};
 sEl.forEach((e,i)=>e.onclick=act(0,()=>tapSlot(i)));cEl.forEach((e,i)=>e.onclick=act(0,()=>coal(i)));
 $('tray').onclick=e=>{const b=e.target.closest('.cut');if(b&&run)select(b.dataset.k)};
-$('dog').onclick=act(0,()=>hitEv('dog'));$('fis').onclick=act(0,()=>hitEv('fis'));
+$('dog').onclick=act(0,()=>hitEv('dog'));$('fis').onclick=act(0,()=>hitEv('fis'));$('fernet').onclick=act(0,fernet);
 $('beer').onpointerdown=e=>{e.preventDefault();pourOn()};addEventListener('pointerup',pourOff);addEventListener('pointercancel',pourOff);$('beer').oncontextmenu=e=>e.preventDefault();
 $('beer').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();pourOn()}};$('beer').onkeyup=e=>{if(e.key===' '||e.key==='Enter')pourOff()};
 $('dog3').onclick=act(2,()=>{S.dog=0;S.dogT=15;S.pts+=20;fuira($('dog3'));say('¡Fuera, bicho!')});
@@ -424,5 +431,5 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(e.key.toLowerCase()==='b')pourOff()});
 menu();
 /* Para probar el juego desde la consola */
-window.asado={get S(){return S},get H(){return H},get hero(){return hero},get bg(){return bg},get ac(){return ac},TICKS,COSAS,start,menu,tapSlot,coal,select,pourOn,pourOff,hitEv,lane,drop,analizar,get run(){return run},set run(v){run=v}};
+window.asado={get S(){return S},get H(){return H},get hero(){return hero},get bg(){return bg},get ac(){return ac},TICKS,COSAS,start,menu,tapSlot,coal,select,pourOn,pourOff,hitEv,fernet,lane,drop,analizar,get run(){return run},set run(v){run=v}};
 }

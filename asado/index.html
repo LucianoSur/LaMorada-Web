@@ -19,7 +19,7 @@
 <link rel="icon" href="img/icono.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icono.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@500;700&family=Averia+Serif+Libre:wght@700&display=swap">
-<link rel="stylesheet" href="juego.css?v=1">
+<link rel="stylesheet" href="juego.css?v=2">
 </head>
 <body>
 <main id="game" data-l="0">
@@ -28,7 +28,10 @@
   <section id="l0" class="lev" hidden>
     <div id="guests"></div>
     <div id="stage">
+      <div id="rayos" aria-hidden="true"></div>
       <div class="al" id="al"></div>
+      <div id="estrella" hidden><b>¡Imparable!</b><i></i></div>
+      <button id="fernet" hidden aria-label="Darle el fernet a Alonso"><b>¡Fernet!</b><img data-n="fernet" src="img/fernet.webp" alt=""></button>
       <div id="say" role="status"></div>
       <button id="beer" aria-label="Mantené apretado para servirle una birra a Alonso"><span class="glass"><img src="img/chopp.webp" alt=""><img class="full" src="img/chopp.webp" alt=""></span><span id="beerT">Birra</span><span class="en"><i></i></span></button>
       <div id="huelga" role="alert" hidden><b>Alonso se plantó</b><p id="huelgaT"></p><span>Mantené apretado el vaso</span></div>
@@ -78,6 +81,6 @@
 <section class="screen" id="disco" hidden><div class="in"><h2>Gorriones</h2><div id="discoAca"></div><button class="go" id="discoMenu">Volver al menú</button></div></section>
 
 <section class="screen" id="paused" hidden><div class="in"><div class="card"><h2>En pausa</h2><button class="go" id="resume">Seguir</button><button class="go alt" id="quit">Salir al menú</button></div></div></section>
-<script src="juego.js?v=1"></script>
+<script src="juego.js?v=2"></script>
 </body>
 </html>
