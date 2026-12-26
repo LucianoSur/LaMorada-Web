@@ -1,0 +1,1 @@
+ARCHIVO.indice("ip",{"ip":"2:1jw","ipa":"a0:3vw","ipad":"bc:8sz;bi:22e;bn:6d9","ipanema":"3p:39s","ipayos":"78:7gs","ipc":"36:68;40:1z0;41:6mg","iphone":"v:m;2w:1ds,2y;8n:2uz;al:7fl","ipi":"c6:9ob","ipico":"65:53e;6i:2gk","ipo":"4u:1gz"});

@@ -1,0 +1,1 @@
+ARCHIVO.indice("qr",{"qr":"5:88;7:2uw,a,w;3p:7y,t;3r:2l3,n;3u:64p,b;3y:et,57,7q5;40:2oj;41:7aq,252;43:3he;46:7ov;4a:4ai;4c:21f,t;4d:5jm,25r,t;4e:1yn;4g:fo,7ut;4h:1o3;4n:9nu,37;4o:hp;4q:2c9;4r:4g;4s:2sp,10r,29;4t:aw;4u:zb;4z:u4,78d;68:c3,2wa;6g:3c1,8,v;7d:3re,8;c3:37d","qrtto":"aq:35a"});

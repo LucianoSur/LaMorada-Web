@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Historia viva | La Morada del Nuevo Tango</title>
+<meta name="description" content="Buscá un nombre, un tango o una frase en los programas de La Morada y saltá al minuto exacto en que se dijo.">
+<meta name="theme-color" content="#14110F">
+<link rel="canonical" href="https://lamoradadeltango.com.ar/historia-viva/">
+<link rel="alternate" hreflang="es" href="https://lamoradadeltango.com.ar/historia-viva/">
+<link rel="alternate" hreflang="en" href="https://lamoradadeltango.com.ar/historia-viva/?lang=en">
+<link rel="alternate" hreflang="de" href="https://lamoradadeltango.com.ar/historia-viva/?lang=de">
+<link rel="alternate" hreflang="it" href="https://lamoradadeltango.com.ar/historia-viva/?lang=it">
+<link rel="alternate" hreflang="fr" href="https://lamoradadeltango.com.ar/historia-viva/?lang=fr">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Historia viva de La Morada del Nuevo Tango">
+<meta property="og:description" content="Buscá un nombre, un tango o una frase y saltá al minuto exacto en que se dijo.">
+<meta property="og:url" content="https://lamoradadeltango.com.ar/historia-viva/">
+<meta property="og:image" content="https://lamoradadeltango.com.ar/historia-viva/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/img/web/favicon.png">
+<link rel="preload" as="image" href="img/tele.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/" data-aria="volver"><img src="/img/web/logo-capitan.webp" width="64" height="61" alt="La Morada del Tango Nuevo"></a>
+  <h1><span data-t="titulo">Historia viva</span></h1>
+  <label class="idioma"><span class="solo-voz">Idioma / Language</span><select id="idioma"><option value="es">ES</option><option value="en">EN</option><option value="de">DE</option><option value="it">IT</option><option value="fr">FR</option></select></label>
+</header>
+<main>
+  <section class="mesa">
+    <div class="tele" id="tele">
+      <svg class="antena" viewBox="0 0 200 100" aria-hidden="true"><path d="M92 92 38 12M108 92 162 6" stroke="#8d857a" stroke-width="4"/><path d="M91 92 37 12M107 92 161 6" stroke="#e3dccf" stroke-width="1.4"/><circle cx="38" cy="12" r="6" fill="#cfc6b7"/><circle cx="162" cy="6" r="6" fill="#cfc6b7"/><path d="M66 100a34 24 0 0 1 68 0z" fill="#9b9184"/></svg>
+      <img class="caja" src="img/tele.webp" width="646" height="512" alt="">
+      <div class="pantalla">
+        <img id="previa" alt="" hidden>
+        <div id="video" hidden></div>
+        <div id="nieve" aria-hidden="true"></div>
+        <p id="aviso" data-t="invita">Elegí un casete</p>
+      </div>
+      <p class="cartel" id="cartel" role="status" aria-live="polite" hidden></p>
+      <div class="ranura" aria-hidden="true"><i></i></div>
+      <p class="reloj" aria-hidden="true"><span id="tiempo">00:00:00</span> <b>▶ PLAY</b></p>
+    </div>
+    <article class="ficha" id="ficha" hidden>
+      <h2 id="f-titulo"></h2>
+      <p id="f-detalle"></p>
+      <div id="momentos"></div>
+      <div id="lineas" tabindex="0" role="region" data-aria="leer" hidden></div>
+      <div class="acciones"><button type="button" id="leer" data-t="leer" aria-expanded="false" aria-controls="lineas">Leer todo</button><button type="button" id="copiar" data-t="copiar">Copiar enlace</button><a id="yt" target="_blank" rel="noopener">YouTube</a></div>
+    </article>
+  </section>
+  <section class="biblioteca">
+    <form id="buscador" role="search">
+      <label class="solo-voz" for="q" data-t="etiqueta">Qué buscás</label>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" data-ph="escribi" placeholder="Un nombre, un tango, una frase">
+      <button type="submit" data-t="buscar">Buscar</button>
+    </form>
+    <div id="filtros"></div>
+    <button type="button" id="todos" data-t="todosCasetes" hidden>Volver a ver todos los casetes</button>
+    <div class="mueble">
+      <div class="m-arriba"></div>
+      <div id="estantes"></div>
+      <div class="m-abajo"></div>
+      <button type="button" id="mas" data-t="mas" hidden>Más casetes</button>
+    </div>
+  </section>
+</main>
+<footer><p id="nota"></p></footer>
+<script src="textos.js"></script>
+<script src="datos/catalogo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

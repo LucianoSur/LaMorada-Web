@@ -1,0 +1,1 @@
+ARCHIVO.recibir({"id":"VpG-Wnoxa8c","fecha":"20240506","r":[[0,"vamos con ese Dale este agosto este no está grabado sol okay"],[60,"B"],[127,"un"],[187,"y"],[217,"Qué temazo es un tema hermoso aparte el que más me el que más me gustaba de ahí lo agarré lo quería tocar lo quiero"],[227,"seguir tocando Cómo adaptas un tu a un instrumento solista eh en"]]});

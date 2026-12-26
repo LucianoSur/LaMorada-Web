@@ -1,0 +1,1 @@
+ARCHIVO.recibir({"id":"GQ6_SeVYEGU","fecha":"20240506","r":[[0,"el primero que salió después el primero o sea el segundo con el que empieza el se llama el último Dios"],[38,"bu"],[97,"as"],[157,"un"],[201,"Bravo"]]});

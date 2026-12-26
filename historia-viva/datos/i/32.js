@@ -1,0 +1,1 @@
+ARCHIVO.indice("32",{"32":"41:1r;4b:1al;4d:1zm;4z:6gn;5b:r2;6c:5ku;6z:ea,1,4a9;7t:5tv;8l:5pd;9f:4qe;ap:119,2,4g4;at:4pc;b1:32w;bg:52g,d;bu:1df;c4:6rq,pz,9,a,6;c6:3g2","321":"ad:8nl;au:64x","3231":"an:7s5","3255":"9l:6sv;be:13a","32555":"8v:c2h","327":"as:17x","32ado":"6z:4ol"});

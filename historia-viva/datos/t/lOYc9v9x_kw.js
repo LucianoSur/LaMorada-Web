@@ -1,0 +1,1 @@
+ARCHIVO.recibir({"id":"lOYc9v9x_kw","fecha":"20240819","r":[[27,"T"],[49,"T"],[61,"bonguero bando conbo los primero los acordiones son viajeros pero los cantos son del pueblo"],[73,"bando con bombo bando huero bando con bombo los primeros los acordiones son"],[83,"viajero ya están para tocar ja"],[118,"yole Oh"]]});

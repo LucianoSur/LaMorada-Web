@@ -1,0 +1,1 @@
+ARCHIVO.indice("kn",{"knew":"8o:60p","knobloch":"6w:3li,2j,3q,2","knockout":"7m:3i4;7q:648,v;7s:6l2;8f:15a,7y;8q:eo;b0:1x5","know":"7t:1z7,8d,bq,12,bs,9j,1hz,q,a,7x,kr,1g,3z,8l,80;8o:4dn,4,1tg,86,2r","knowing":"9z:26g,1e","knows":"8o:4cv,z","knox":"3f:15z;bv:8oe"});

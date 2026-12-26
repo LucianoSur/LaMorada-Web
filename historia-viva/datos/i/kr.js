@@ -1,0 +1,1 @@
+ARCHIVO.indice("kr",{"krasberg":"6m:5ad","krikko":"74:oe","kripko":"88:5k0;8q:1zr,569;9l:3h","krishna":"2g:r6;2i:f0","krishnamurti":"4s:4it","kristen":"5e:11i;c4:2en","kristian":"5i:4oy","kristler":"6i:75f;85:57e","kritegrowski":"80:1v5","kron":"6g:8qn","krueger":"48:t9","kruger":"8a:5bg","kryler":"86:1j0"});

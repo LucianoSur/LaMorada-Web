@@ -1,0 +1,1 @@
+ARCHIVO.indice("2x",{"2x":"6i:1i2,41;6y:5vp,19q","2x1":"be:5ec","2x4":"2:244;u:7z,1f,7,s;4c:6m,8;4d:5xq,8;69:1mg;6b:2jt,4,qu;6g:ur,7,a;6i:1ez,3q,4e;6x:5ah,8;6y:2jc,t,uv,1wx,1ls;73:4kn,8,d,31,mf;74:88e,1w,1c,2,19,10,6l,db,4,8,3,m,f,a;76:4tn,3k,x,11,21;78:9k3,2,2a,h,1h,17,1g,3n,b5;7d:cn,9;7e:5m4,c;7j:3ur,5vz;7k:azl;7l:369;7u:2ms,v;84:7nm;85:kf,c;8c:72h,b,b;8d:27m,11,g;ak:11l"});
