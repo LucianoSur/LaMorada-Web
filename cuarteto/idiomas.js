@@ -1,6 +1,11 @@
 // Traducciones: texto en inglés (el de data-en en index.html) → [alemán, italiano, francés].
 // Si se cambia un texto en data-en, hay que cambiarlo también acá.
 const TRADUCCIONES = {
+  'Dates': ['Termine', 'Date', 'Dates'],
+  'New dates are coming soon. We announce them first on Instagram.': ['Neue Termine folgen bald. Wir kündigen sie zuerst auf Instagram an.', 'Presto annunceremo nuove date. Escono prima su Instagram.', 'De nouvelles dates arrivent bientôt. Nous les annonçons d’abord sur Instagram.'],
+  'Videos, photos and new dates, first on Instagram': ['Videos, Fotos und neue Termine, zuerst auf Instagram', 'Video, foto e nuove date, prima su Instagram', 'Vidéos, photos et nouvelles dates, d’abord sur Instagram'],
+  'Bahía Blanca (2022), Tema Otoñal (2025) and Milonga del Ángel, by Astor Piazzolla.': ['Bahía Blanca (2022), Tema Otoñal (2025) und Milonga del Ángel von Astor Piazzolla.', 'Bahía Blanca (2022), Tema Otoñal (2025) e Milonga del Ángel di Astor Piazzolla.', 'Bahía Blanca (2022), Tema Otoñal (2025) et Milonga del Ángel d’Astor Piazzolla.'],
+  'It burst onto the scene with a modern, powerful and highly danceable sound, and quickly became one of the most popular tango ensembles today. Its colourful, dynamic staging turns every show into a celebration, and its audience keeps growing in Argentina and abroad.': ['Mit einem modernen, kraftvollen und sehr tanzbaren Klang betrat es die Szene und wurde schnell zu einem der gefragtesten Tango-Ensembles der Gegenwart. Die farbenfrohe, dynamische Bühnenshow macht jedes Konzert zu einem Fest, und das Publikum wächst in Argentinien und im Ausland.', 'Ha fatto irruzione sulla scena con una proposta moderna, potente e molto ballabile, ed è diventato in fretta uno degli ensemble di tango più seguiti di oggi. La sua messa in scena colorata e dinamica trasforma ogni concerto in una festa, e il suo pubblico cresce in Argentina e all’estero.', 'Il a fait irruption sur la scène avec une proposition moderne, puissante et très dansante, et il est vite devenu l’un des ensembles de tango les plus suivis d’aujourd’hui. Sa mise en scène colorée et dynamique fait de chaque concert une fête, et son public grandit en Argentine comme à l’étranger.'],
   'Skip to content': ['Zum Inhalt springen', 'Vai al contenuto', 'Aller au contenu'],
   'Main': ['Hauptmenü', 'Menu principale', 'Menu principal'],
   'Language': ['Sprache', 'Lingua', 'Langue'],
@@ -71,9 +76,9 @@ const TRADUCCIONES = {
   '3/4 double bass in good condition': ['3/4-Kontrabass in gutem Zustand', 'Contrabbasso 3/4 in buone condizioni', 'Contrebasse 3/4 en bon état'],
   'Four independent monitors': ['Vier unabhängige Monitore', 'Quattro monitor indipendenti', 'Quatre retours indépendants'],
   'At least one hour for soundcheck': ['Mindestens eine Stunde Soundcheck', 'Almeno un’ora di soundcheck', 'Une heure de balance au minimum'],
-  'Full technical rider (PDF, 9 MB)': ['Vollständiger Technical Rider, auf Englisch (PDF, 9 MB)', 'Scheda tecnica completa, in inglese (PDF, 9 MB)', 'Fiche technique complète, en anglais (PDF, 9 Mo)'],
-  'Press kit in Spanish (PDF, 6 MB)': ['Pressemappe auf Spanisch (PDF, 6 MB)', 'Dossier in spagnolo (PDF, 6 MB)', 'Dossier en espagnol (PDF, 6 Mo)'],
-  'Press kit in English (PDF, 7 MB)': ['Pressemappe auf Englisch (PDF, 7 MB)', 'Dossier in inglese (PDF, 7 MB)', 'Dossier en anglais (PDF, 7 Mo)'],
+  'Full technical rider (PDF, 0.4 MB)': ['Vollständiger Technical Rider, auf Englisch (PDF, 0,4 MB)', 'Scheda tecnica completa, in inglese (PDF, 0,4 MB)', 'Fiche technique complète, en anglais (PDF, 0,4 Mo)'],
+  'Press kit in Spanish (PDF, 3 MB)': ['Pressemappe auf Spanisch (PDF, 3 MB)', 'Dossier in spagnolo (PDF, 3 MB)', 'Dossier en espagnol (PDF, 3 Mo)'],
+  'Press kit in English (PDF, 4 MB)': ['Pressemappe auf Englisch (PDF, 4 MB)', 'Dossier in inglese (PDF, 4 MB)', 'Dossier en anglais (PDF, 4 Mo)'],
   'Photos: La Nieta de Nietzsche and others': ['Fotos: La Nieta de Nietzsche und andere', 'Foto: La Nieta de Nietzsche e altri', 'Photos : La Nieta de Nietzsche et autres'],
   'Back to La Morada del Nuevo Tango': ['Zurück zu La Morada del Nuevo Tango', 'Torna a La Morada del Nuevo Tango', 'Retour à La Morada del Nuevo Tango'],
   'Enlarged photo': ['Vergrößertes Foto', 'Foto ingrandita', 'Photo agrandie'],

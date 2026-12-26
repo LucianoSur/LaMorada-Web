@@ -274,3 +274,20 @@ footer{padding-bottom:6rem}
 .cuarteto{background:linear-gradient(var(--cae) 4px,var(--magenta) 4px)}
 .contratar{background:linear-gradient(var(--cae) 4px,var(--cian) 4px)}
 .musica,footer{background:linear-gradient(var(--cae) 4px,transparent 4px)}
+
+/* ───── Agenda e Instagram ───── */
+.agenda{--cae:var(--violeta);--papelito:var(--amarillo);--letra:var(--negro);--forma:var(--gotas-a);background:linear-gradient(var(--cae) 4px,var(--negro) 4px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem 6vw;align-items:start}
+.contratar{--cae:var(--negro);background:linear-gradient(var(--cae) 4px,var(--cian) 4px)}
+.fechas:not(:has(li)),.fechas:has(li)+.sin-fechas{display:none}
+.fechas li{display:grid;grid-template-columns:8rem 10rem 1fr;gap:.25rem 1.5rem;padding:.9rem 0;border-top:1px solid rgb(255 255 255/.35)}
+.fechas time{font-weight:700;color:var(--amarillo)}
+.sin-fechas{max-width:30ch}
+.publicaciones:not(:empty){display:grid;gap:1rem;margin-bottom:1.5rem}
+.publicaciones .instagram-media{min-width:0!important;margin:0!important}
+.ig{display:block;text-decoration:none;background:var(--magenta);color:var(--negro);padding:clamp(1.5rem,3vw,2.5rem);rotate:1.5deg;transition:rotate .4s,background .3s}
+.ig:hover,.ig:focus-visible{rotate:0deg;background:var(--amarillo)}
+.ig-usuario{font-size:clamp(1.1rem,2vw,1.5rem);margin:0 0 1rem}
+.ig-texto{display:block;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:700;line-height:1.3}
+.nombre-disco small{display:block;margin:.6em 0 0;font:500 1.1rem var(--texto);color:var(--amarillo)}
+.pie{color:var(--gris);font-size:1rem}
+@media(max-width:860px){.agenda{grid-template-columns:minmax(0,1fr)}.fechas li{grid-template-columns:7rem 1fr}.fechas li span{grid-column:2}}
