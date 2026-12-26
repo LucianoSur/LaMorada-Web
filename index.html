@@ -24,6 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="preload" as="image" href="img/celu/fondo.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/web/fondo.jpg" media="(min-width:768.02px)" fetchpriority="high">
   <link rel="icon" type="image/png" href="/img/web/favicon.png">
 <link rel="apple-touch-icon" href="/img/web/apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
@@ -856,8 +858,8 @@ nav{border-bottom:2px solid #E0107A!important}
 <style>#afiche[hidden]{display:none}#afiche>a{position:absolute;width:38vmin;height:39.13vmin;left:calc((100% - 38vmin)*.02);top:calc((100% - 39.13vmin)*.06);border-radius:50%}@media(orientation:landscape){#afiche>a{left:calc((100% - 38vmin)*.6)}}</style>
 <style>
 :root{--capitan:url(img/web/capitan.webp);--cuarteto:url(img/web/cuarteto.webp);--gauchito:url(img/web/gauchito.webp);}
-#afiche{background:var(--capitan) 96% 2%/46vmin no-repeat,var(--cuarteto) 2% 6%/38vmin no-repeat,var(--gauchito) 97% 94%/36vmin no-repeat,var(--part) center/cover}
-@media(orientation:landscape){#afiche{background-position:97% 4%,60% 6%,82% 92%,center}}
+#afiche{background:var(--capitan) 96% 2%/46vmin no-repeat,var(--cuarteto) 2% 6%/38vmin no-repeat,var(--gauchito) 97% 94%/36vmin no-repeat,var(--part) center/cover,radial-gradient(#14110F40 1.4px,transparent 1.6px) 0 0/9px 9px,linear-gradient(118deg,#D8C9A6 0 17%,#14110F 17% 19%,#E0107A 19% 46%,#FFE100 46% 53%,#E0107A 53% 74%,#14110F 74% 76%,#E8E2D3 76%)}
+@media(orientation:landscape){#afiche{background-position:97% 4%,60% 6%,82% 92%,center,0 0,0 0}}
 body{background:linear-gradient(#E8E2D3d9,#E8E2D3d9),var(--capitan) 92% 120px/200px no-repeat,var(--cuarteto) 4% 55%/180px no-repeat,var(--gauchito) 96% 92%/170px no-repeat,var(--part) 0 0/900px}
 #programa,#equipo,#columnas,#contacto{background:linear-gradient(#DDD5C1d9,#DDD5C1d9),var(--capitan) 92% 120px/200px no-repeat,var(--cuarteto) 4% 55%/180px no-repeat,var(--gauchito) 96% 92%/170px no-repeat,var(--part) 0 0/900px!important}
 </style>
@@ -924,6 +926,7 @@ html{scroll-padding-top:28px}
 </head>
 <body>
 <div id="afiche" hidden><a href="/cuarteto/" aria-label="Cuarteto Extraordinario" draggable="false"></a><p><span>Hoy</span><span>es</span><span>tango</span></p><button type="button">↑ Deslizá</button></div>
+<script>if(!location.hash){document.getElementById('afiche').hidden=false;document.documentElement.style.overflow='hidden'}</script>
 
 <!-- NAV -->
 <nav>
