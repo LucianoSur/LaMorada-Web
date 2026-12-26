@@ -34,6 +34,7 @@ h1{font-size:clamp(46px,8vw,112px);line-height:.98;max-width:6.2em}
 #entrar::before{content:"";width:1px;height:34px;background:linear-gradient(#d3ac5b00,var(--oro))}
 #entrar svg{width:40px;height:40px;fill:none;stroke:var(--oro-luz);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .entrada,.entrada body{overflow:hidden}
+.asoma #inicio,#inicio.suelta{box-shadow:0 1px 0 var(--filo),0 24px 60px #000}
 
 /* Barra de la consola */
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:32px;height:var(--cabeza);padding:0 var(--lado);background:var(--negro)}
@@ -221,8 +222,10 @@ dialog::backdrop{background:#040507d9}
   #inicio.suelta{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
   #entrar svg{animation:sube 1.8s ease-in-out infinite}
   #fila,.panel,#fondo{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
-  .entrada :is(#fila,.panel){transform:translateY(60px);opacity:0}
-  .entrada #fondo{transform:scale(1.08)}
+  /* "asoma": mientras se desliza la entrada, el menú ya se ve debajo. */
+  .entrada:not(.asoma) :is(#fila,.panel){transform:translateY(60px);opacity:0}
+  .asoma :is(#fila,.panel){transition-duration:.35s,.2s}
+  .entrada:not(.asoma) #fondo{transform:scale(1.08)}
   .panel.entra{animation:entra .45s cubic-bezier(.2,.8,.2,1)}
   #fila button{transition:width .25s,height .25s,box-shadow .25s}
   #v-lista button,.boton{transition:border-color .2s,box-shadow .2s}
@@ -234,9 +237,9 @@ dialog::backdrop{background:#040507d9}
   :root{--cabeza:104px}
   body{font-size:16px}
   /* El alto deja libre el lugar del nombre; en pantallas bajas la foto se achica entera. */
-  #inicio>img{--alto:calc(100svh - 308px);left:0;right:0;margin:0 auto;width:min(100%,calc(var(--alto)*.86));height:var(--alto);object-position:50% 60%;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 90%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 90%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+  #inicio>img{--alto:calc(100svh - 334px);left:0;right:0;margin:0 auto;width:min(100%,calc(var(--alto)*.86));height:var(--alto);object-position:50% 60%;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 90%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#000 90%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
   #inicio::after{background:linear-gradient(0deg,var(--negro) 20%,#07080b00 42%)}
-  #inicio>div{padding-bottom:128px}
+  #inicio>div{padding-bottom:calc(132px + max(22px,env(safe-area-inset-bottom)))}
   header{flex-wrap:wrap;align-content:center;gap:0 12px}
   .marca{margin-right:auto}
   header nav{order:3;width:100%}

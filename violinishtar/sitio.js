@@ -427,7 +427,7 @@ function bloquear() {
 }
 function abrir() {
   if (!raiz.classList.contains('entrada')) return;
-  raiz.classList.remove('entrada');
+  raiz.classList.remove('entrada', 'asoma');
   $('sitio').inert = false;
   inicio.classList.add('suelta');
   inicio.style.transform = 'translateY(-102%)';
@@ -443,6 +443,7 @@ addEventListener('pointermove', e => {
   const dy = Math.min(0, e.clientY - desde.y);
   if (!desde.mueve && dy > -6) return;
   desde.mueve = true;
+  raiz.classList.toggle('asoma', raiz.classList.contains('entrada'));
   inicio.classList.remove('suelta');
   inicio.style.transform = `translateY(${dy}px)`;
 });
@@ -455,6 +456,7 @@ function soltar(e) {
   if (dy < -innerHeight * .16 || vel < -.45) return abrir();
   inicio.classList.add('suelta');
   inicio.style.transform = '';
+  raiz.classList.remove('asoma');
 }
 addEventListener('pointerup', soltar);
 addEventListener('pointercancel', soltar);
