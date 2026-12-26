@@ -1,0 +1,1 @@
+ARCHIVO.recibir({"id":"OXn6ayGHv6g","fecha":"20240216","r":[[0,"¿Qué viene? El nuevo Vamos a hacer un tema nuevo que es tan nuevo que no tiene ni nombre así que le vamos a decir el"],[10,"nuevo como si pudiera entrar al colegio Pobre, no le hagan bugle Tiene que ser amigo de los otros Muchas gracias, adelante"]]});

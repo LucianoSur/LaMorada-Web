@@ -1,0 +1,1 @@
+ARCHIVO.indice("cy",{"cya":"5i:2ip;bf:892","cyber":"3d:3ho;65:5jh","cyberpunk":"67:2jy;9i:15j;9v:947;b7:7oc","cyborg":"2n:b7;6j:6eo,4,3;9k:1s6;am:12t,8,4,3,bx","cynthia":"31:5y;3r:1l0;48:17y;4a:le,6pf;5c:1x2;5e:3q8;5f:2h4;5w:1js;ar:ek;b4:439;bq:jr,8j;bu:7vc","cyntia":"7n:2po;84:8ey;85:39o","cyrus":"9f:815"});

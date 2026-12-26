@@ -1,0 +1,1 @@
+ARCHIVO.indice("sk",{"ska":"44:2av;bw:9m","skate":"4z:7zt","sketch":"a8:336","skici":"ab:2g6","skill":"3o:5qy;7s:5q9,q","skin":"3p:ck;4a:15a","skins":"86:7cd","skip":"bc:4uz","skisi":"6n:1x2,1k","skisik":"7f:561","skisis":"b1:20m","sky":"5b:44;5v:ls,32;9l:6fz;9m:4dp;a3:1cl;bc:2ii","skye":"ac:2s7","skylando":"83:2eu"});

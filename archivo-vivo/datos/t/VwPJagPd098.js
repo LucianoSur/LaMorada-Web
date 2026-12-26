@@ -1,0 +1,1 @@
+ARCHIVO.recibir({"id":"VwPJagPd098","fecha":"20240506","r":[[0,"ah"],[38,"un"],[68,"un"],[97,"un"],[174,"Bravo espectacular Qué temazo es De quién es este es tachala doble de Adrián la cruz"],[184,"tachala doble Adrián la cruz sí temón la hace la cruz niquit un trio de guitarras este es instrumental justo instrumental"]]});

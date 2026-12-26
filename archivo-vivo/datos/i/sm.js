@@ -1,0 +1,1 @@
+ARCHIVO.indice("sm",{"sma":"6w:8sk","smash":"5h:2r2;aa:1wp","smile":"8o:6b7,c","smith":"48:1bg;6b:vu,b;an:5pt","smn":"2u:bk","smock":"74:kb;c1:136","smoke":"3g:17a;8r:6ty;8s:2pr;bg:1c5;c6:5ft,1fj","smoker":"7e:7p;9k:4ta","smoking":"3z:1iw;41:2by","smot":"j:no"});

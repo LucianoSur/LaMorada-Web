@@ -1,0 +1,1 @@
+ARCHIVO.indice("sn",{"sna":"8k:198,6c8;8m:75","snap":"a9:7tr","snark":"bb:g6","sne":"8s:178","snela":"8r:6kt","sniper":"65:8n0","snob":"a7:3eg","snoopy":"91:52i;93:6wf","snowing":"a9:41r","snowy":"ba:42i,i"});
