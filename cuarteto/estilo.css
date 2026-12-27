@@ -282,7 +282,8 @@ footer{padding-bottom:6rem}
 .fechas li{display:grid;grid-template-columns:8rem 10rem 1fr;gap:.25rem 1.5rem;padding:.9rem 0;border-top:1px solid rgb(255 255 255/.35)}
 .fechas time{font-weight:700;color:var(--amarillo)}
 .sin-fechas{max-width:30ch}
-.publicaciones:not(:empty){display:grid;gap:1rem;margin-bottom:1.5rem}
+.publicaciones{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,326px),1fr));gap:1.5rem;align-items:start;max-width:76rem}
+.publicaciones blockquote{background:var(--blanco);color:var(--negro);padding:1.5rem;border-radius:3px}
 .publicaciones .instagram-media{min-width:0!important;margin:0!important}
 .ig{display:block;text-decoration:none;background:var(--magenta);color:var(--negro);padding:clamp(1.5rem,3vw,2.5rem);rotate:1.5deg;transition:rotate .4s,background .3s}
 .ig:hover,.ig:focus-visible{rotate:0deg;background:var(--amarillo)}

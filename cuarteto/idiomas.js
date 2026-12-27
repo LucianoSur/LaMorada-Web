@@ -1,6 +1,7 @@
 // Traducciones: texto en inglés (el de data-en en index.html) → [alemán, italiano, francés].
 // Si se cambia un texto en data-en, hay que cambiarlo también acá.
 const TRADUCCIONES = {
+  'View this post on Instagram': ['Diesen Beitrag auf Instagram ansehen', 'Visualizza questo post su Instagram', 'Voir cette publication sur Instagram'],
   'Dates': ['Termine', 'Date', 'Dates'],
   'New dates are coming soon. We announce them first on Instagram.': ['Neue Termine folgen bald. Wir kündigen sie zuerst auf Instagram an.', 'Presto annunceremo nuove date. Escono prima su Instagram.', 'De nouvelles dates arrivent bientôt. Nous les annonçons d’abord sur Instagram.'],
   'Videos, photos and new dates, first on Instagram': ['Videos, Fotos und neue Termine, zuerst auf Instagram', 'Video, foto e nuove date, prima su Instagram', 'Vidéos, photos et nouvelles dates, d’abord sur Instagram'],
