@@ -44,32 +44,42 @@ h1 span{display:flex}h1 i{font-style:normal;display:block;padding:.04em .11em .1
 .bajada{font:400 clamp(18px,2.1vw,25px)/1.4 "Special Elite",monospace;color:#fff;max-width:34em;margin:0 auto}
 .cuando{margin:14px 0 0}.cuando .p{font-size:clamp(25px,3.6vw,44px);transform:rotate(-1.5deg)}
 .acc{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px}
-.bt{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px 10px;font:400 21px/1.1 Anton,Impact,sans-serif;text-decoration:none;background:var(--n);color:var(--h);transition:transform .15s}.bt:hover{transform:rotate(-1.5deg) scale(1.04)}.bt.a{background:var(--a);color:var(--n)}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px 10px;font:400 21px/1.1 Anton,Impact,sans-serif;text-decoration:none;background:var(--n);color:var(--h);transition:transform .15s}.bt{clip-path:var(--r1)}.bt:focus-visible{clip-path:none}.bt:hover{transform:rotate(-1.5deg) scale(1.04)}.bt.a{background:var(--a);color:var(--n)}
 .cuatro{margin:auto auto 0;width:min(1180px,100%);max-width:none;align-self:center;padding-top:10px}
+/* rayos y letras de la peli */
+.b{position:relative;isolation:isolate;overflow:hidden}
+.b::before{content:"";position:absolute;left:50%;top:50%;width:max(220vw,220vh,2600px);aspect-ratio:1;translate:-50% -50%;z-index:-1;background:repeating-conic-gradient(var(--ray) 0 10deg,transparent 10deg 20deg);opacity:.5;animation:gira 300s linear infinite}
+.peli{--ray:#2f2a2f}.sino{--ray:#f2a900}.actos{--ray:#d9c9a4}.gente{--ray:#0d7f88}.ficha{--ray:#d9c9a4}.fin{--ray:#a80b53}
+.letras{display:flex;flex-wrap:wrap;gap:.1em .3em;font:400 clamp(40px,5vw,66px)/1 Anton,Impact,sans-serif;filter:drop-shadow(4px 6px 3px #0005)}.letras span{display:flex}
+.letras i{font-style:normal;padding:.05em .13em .11em;margin-right:-.02em;transform:rotate(var(--g));clip-path:polygon(3% 2%,18% 5%,33% 0,50% 4%,67% 1%,83% 5%,98% 1%,95% 18%,100% 34%,96% 51%,100% 68%,96% 84%,99% 98%,83% 95%,66% 100%,50% 96%,33% 100%,17% 95%,1% 99%,5% 82%,0 66%,4% 49%,0 33%,5% 17%)}
+.lf{background:var(--f) url(img/papel-fucsia.webp);color:var(--h)}
 /* peli */
 .peli{background:var(--n) url(img/papel-negro.webp);color:var(--h)}
-.marco{clip-path:var(--r2);background:var(--h);padding:clamp(9px,1.4vw,18px)}.marco iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.pantalla{position:relative}.pantalla>.p{position:absolute;z-index:2;left:-10px;top:-20px;font-size:clamp(22px,2.8vw,34px);rotate:-3deg}.marco{clip-path:var(--r2);background:var(--h);padding:clamp(9px,1.4vw,18px)}.marco iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .cta{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between;margin-top:26px}
 .cuenta{font:400 clamp(27px,4vw,46px)/1.1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
 /* sinopsis */
-.sino{background:var(--a) url(img/papel-amarillo.webp)}.sino .w{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}.sino p+p{margin-top:1em}.sino .txt{font-size:20px}
+.sino{background:var(--a) url(img/papel-amarillo.webp)}.sino .w{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}.sino h2 .p{font-size:min(7.4vw,clamp(28px,3.6vw,46px));white-space:nowrap;display:table;rotate:-1.6deg}.sino h2 .p+.p{margin:-.06em 0 0 .35em;rotate:1deg}.sino p+p{margin-top:1em}.sino .txt{font-size:20px}
 /* actos */
 .actos{background:var(--h) url(img/papel-hueso.webp)}.acto{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(22px,4.5vw,64px);align-items:center;margin-top:clamp(44px,6vw,84px)}.acto:nth-of-type(even) figure{order:2}
-.acto figure{clip-path:var(--r2);background:#fff;padding:12px;rotate:-1.2deg}.acto:nth-of-type(even) figure{rotate:1.2deg}.acto img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.acto h3{font:400 clamp(34px,4.4vw,58px)/1.05 Anton,Impact,sans-serif;margin-bottom:12px}.acto q{display:block;font:400 21px/1.45 "Special Elite",monospace;margin-top:18px;quotes:"“" "”"}.acto small{font-size:16px}
+.acto figure{position:relative;rotate:-1.2deg;filter:drop-shadow(6px 9px 6px #0004)}.acto:nth-of-type(even) figure{rotate:1.2deg}.acto figure .foto{clip-path:var(--r2);background:#fff;padding:12px}.acto figcaption{position:absolute;left:-8px;bottom:-14px;font-size:clamp(19px,2vw,25px);rotate:-1.5deg}.acto img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.acto h3{margin-bottom:20px}.acto q{display:block;clip-path:var(--r2);background:var(--n) url(img/papel-negro.webp);color:var(--h);padding:16px 22px 18px;font:400 clamp(21px,2vw,25px)/1.32 Anton,Impact,sans-serif;margin:22px 0 10px;quotes:"“" "”"}.acto small{font:400 17px/1.4 "Special Elite",monospace}
 /* gente */
-.gente{background:var(--t) url(img/papel-turquesa.webp)}.gente ul{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px}.gente li b{display:block;font:400 clamp(27px,2.9vw,38px)/1.08 Anton,Impact,sans-serif}.gente .vis{margin-top:44px;font-size:20px;max-width:46em}
+.gente{background:var(--t) url(img/papel-turquesa.webp)}.gente ul{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 14px}
+.gente li{display:flex;flex-direction:column;align-items:center;text-align:center}.gente li img{height:clamp(210px,27vw,350px);width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(8px 6px 0 #0005)}
+.gente li .p{position:relative;margin-top:-22px;font-size:clamp(20px,2.05vw,28px);rotate:-2deg}.gente li:nth-child(even) .p{rotate:1.6deg}.gente li .p+.p{margin-top:-3px;font-size:19px}
+.vis{margin-top:52px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}.vis .p{font-size:21px}.vis .p:nth-child(even){rotate:-1.2deg}
 /* ficha */
 .ficha{background:var(--h) url(img/papel-hueso.webp)}.ficha .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:start}dl{display:grid;grid-template-columns:8.5em 1fr;gap:10px 18px;margin-top:26px}dt{font-weight:600}
 .afi{clip-path:var(--r2);background:#fff;padding:12px;rotate:1.4deg;margin-bottom:26px}.links{display:flex;flex-wrap:wrap;gap:12px}
 .fin{position:relative;overflow:hidden;background:var(--f) url(img/papel-fucsia.webp);color:#fff;text-align:center;padding-bottom:0}.fin .frase{font:400 clamp(20px,2.7vw,31px)/1.55 "Special Elite",monospace;max-width:26em;margin:0 auto 34px;text-wrap:balance}.fin .acc{margin-bottom:34px}.fin img{margin:0 auto;width:min(540px,82vw)}
 footer{background:var(--n);color:var(--h);padding:30px max(5vw,18px);font-size:16px}footer .w{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}footer a{padding:8px 0;display:inline-block}
-@media(max-width:760px){.sino .w,.acto,.ficha .w{grid-template-columns:minmax(0,1fr)}.acto:nth-of-type(even) figure{order:0}.gente ul{grid-template-columns:1fr 1fr}.tapa{min-height:0}h1{font-size:31vw;row-gap:.04em}.cuando .p{font-size:23px}h1 span:last-child{font-size:.83em}.cuatro{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px;padding-top:34px}dl{grid-template-columns:7em 1fr}}
+@media(max-width:760px){.sino .w,.acto,.ficha .w{grid-template-columns:minmax(0,1fr)}.acto:nth-of-type(even) figure{order:0}.gente ul{grid-template-columns:1fr 1fr}.pantalla>.p{left:-6px}.acto{gap:36px}.tapa{min-height:0}h1{font-size:31vw;row-gap:.04em}.cuando .p{font-size:23px}h1 span:last-child{font-size:.83em}.cuatro{width:calc(100% + 32px);margin-left:-16px;margin-right:-16px;padding-top:34px}dl{grid-template-columns:7em 1fr}}
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}h1 i{transform:rotate(var(--g))}}
 </style>
 </head>
 <body>
-<a class="saltar" href="#pelicula">Ir al minidocumental</a>
+<a class="saltar" href="#pelicula">Ir al video</a>
 <header class="tapa">
   <nav aria-label="Principal"><a href="/">La Morada</a><a href="/cuarteto/">El Cuarteto</a></nav>
   <h1 aria-label="A la gorra">
@@ -78,50 +88,50 @@ footer{background:var(--n);color:var(--h);padding:30px max(5vw,18px);font-size:1
   </h1>
   <p class="bajada">La Morada y el Cuarteto Extraordinario, de la calle al escenario</p>
   <p class="cuando"><span class="p a" id="cuando">Jueves 7 de enero, 20&nbsp;h</span></p>
-  <div class="acc"><a class="bt" href="#pelicula">Ver el minidocumental</a></div>
+  <div class="acc"><a class="bt" id="ver" href="#pelicula">Ver el tráiler</a></div>
   <img class="cuatro" src="img/cuatro.webp?v=3" width="2000" height="652" fetchpriority="high" alt="Juan Manuel Fagnano, Ishtar Hernández con el violín, Basilio Fernández con el bandoneón y Teo Ballesi con el contrabajo">
 </header>
 <main>
-<section class="b peli" id="pelicula" aria-label="El minidocumental"><div class="w">
-  <div class="marco"><iframe src="https://www.youtube-nocookie.com/embed/8NHKY_64pD0?rel=0" title="A la gorra, minidocumental" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<section class="b peli" id="pelicula" aria-label="Tráiler y estreno"><div class="w">
+  <div class="pantalla"><span class="p a" id="rotulo">Tráiler</span><div class="marco"><iframe id="video" src="https://www.youtube-nocookie.com/embed/0j-XM1VNWrs?rel=0" title="Tráiler de A la gorra" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
   <div class="cta"><p class="cuenta" id="cuenta">Estreno: jueves 7 de enero, 20&nbsp;h</p><a class="bt a" id="verYT" href="https://youtu.be/8NHKY_64pD0" target="_blank" rel="noopener">Activar el aviso en YouTube</a></div>
 </div></section>
 
 <section class="b sino"><div class="w">
-  <h2>¿Cómo se sostiene algo que nadie te paga?</h2>
+  <h2><span class="p">¿Cómo se sostiene </span><span class="p f">algo que nadie te paga?</span></h2>
   <div class="txt"><p>En octubre de 2020, en plena pandemia, La Morada del Nuevo Tango arrancó por streaming, con una gorra virtual. En San Telmo, otra gorra esperaba en la vereda: la del Cuarteto Extraordinario.</p>
   <p>“A la gorra” cuenta la historia de esos dos proyectos hermanos. Está hecha con archivo propio: programas, grabaciones en la calle, milongas, camarines y conciertos.</p></div>
 </div></section>
 
 <section class="b actos"><div class="w">
-  <h2>De la calle al escenario</h2>
-  <article class="acto"><figure><img src="img/calle.webp" width="1100" height="619" loading="lazy" alt="El Cuarteto toca en una vereda de San Telmo, con teclado, violín y bandoneón"></figure><div><h3>La calle</h3><p>Los domingos de San Telmo, el frío, el piano sobre los adoquines, como antes la Fernández Fierro y El Arranque, la policía y la jornada con Dama Manchada en el Walsh.</p><q>Nosotros nacimos en la calle, en San Telmo.</q><small>Juan Manuel Fagnano, programa 154</small></div></article>
-  <article class="acto"><figure><img src="img/milonga.webp" width="1100" height="619" loading="lazy" alt="Gente bailando con los brazos en alto en la Milonga del Bicentenario"></figure><div><h3>La milonga</h3><p>El cruce con El Cachivache, la Milonga del Bicentenario en Avellaneda y una gira por Europa que incluyó una valija perdida.</p></div></article>
-  <article class="acto"><figure><img src="img/escenario.webp" width="1100" height="619" loading="lazy" alt="Los cuatro músicos abrazados al terminar un concierto"></figure><div><h3>El escenario</h3><p>El camarín y el concierto en el CCK, el videoclip de “Tema otoñal” y “Responso”, en vivo en el Borges.</p><q>Una banda que he visto nacer, crecer y evolucionar en su lucha por llevar al tango a otro nivel.</q><small>Luciano Porcelli, programa 138</small></div></article>
+  <h2 class="letras " aria-label="De la calle al escenario"><span aria-hidden="true"><i class="la" style="--g:0.1deg">D</i><i class="ln" style="--g:-0.3deg">E</i></span><span aria-hidden="true"><i class="lt" style="--g:-0.5deg">L</i><i class="lf" style="--g:-1.4deg">A</i></span><span aria-hidden="true"><i class="la" style="--g:2.1deg">C</i><i class="ln" style="--g:-0.1deg">A</i><i class="lt" style="--g:1.6deg">L</i><i class="lf" style="--g:-1.4deg">L</i><i class="la" style="--g:-0.5deg">E</i></span><span aria-hidden="true"><i class="ln" style="--g:-1.7deg">A</i><i class="lt" style="--g:1.7deg">L</i></span><span aria-hidden="true"><i class="lf" style="--g:1.6deg">E</i><i class="la" style="--g:2.2deg">S</i><i class="ln" style="--g:1.9deg">C</i><i class="lt" style="--g:1.9deg">E</i><i class="lf" style="--g:4.1deg">N</i><i class="la" style="--g:-3.0deg">A</i><i class="ln" style="--g:3.2deg">R</i><i class="lt" style="--g:3.9deg">I</i><i class="lf" style="--g:2.7deg">O</i></span></h2>
+  <article class="acto"><figure><div class="foto"><img src="img/calle-cuarteto.webp" width="1100" height="619" loading="lazy" alt="El Cuarteto toca en una calle de San Telmo: violín, piano, contrabajo y bandoneón"></div><figcaption class="p a">San Telmo, los domingos</figcaption></figure><div><h3 class="letras " aria-label="La calle"><span aria-hidden="true"><i class="la" style="--g:0.4deg">L</i><i class="ln" style="--g:-2.8deg">A</i></span><span aria-hidden="true"><i class="lt" style="--g:-2.9deg">C</i><i class="lf" style="--g:2.1deg">A</i><i class="la" style="--g:-1.0deg">L</i><i class="ln" style="--g:-1.9deg">L</i><i class="lt" style="--g:0.6deg">E</i></span></h3><p>Los domingos de San Telmo, el frío, el piano sobre los adoquines, como antes la Fernández Fierro y El Arranque, la policía y la jornada con Dama Manchada en el Walsh.</p><q>Nosotros nacimos en la calle, en San Telmo.</q><small>Juan Manuel Fagnano, programa 154</small></div></article>
+  <article class="acto"><figure><div class="foto"><img src="img/milonga.webp" width="1100" height="619" loading="lazy" alt="Gente bailando con los brazos en alto en la Milonga del Bicentenario"></div><figcaption class="p a">Milonga del Bicentenario</figcaption></figure><div><h3 class="letras " aria-label="La milonga"><span aria-hidden="true"><i class="la" style="--g:2.0deg">L</i><i class="ln" style="--g:-2.2deg">A</i></span><span aria-hidden="true"><i class="lt" style="--g:1.3deg">M</i><i class="lf" style="--g:1.4deg">I</i><i class="la" style="--g:4.0deg">L</i><i class="ln" style="--g:-3.7deg">O</i><i class="lt" style="--g:2.6deg">N</i><i class="lf" style="--g:-1.1deg">G</i><i class="la" style="--g:-0.5deg">A</i></span></h3><p>El cruce con El Cachivache, la Milonga del Bicentenario en Avellaneda y una gira por Europa que incluyó una valija perdida.</p></div></article>
+  <article class="acto"><figure><div class="foto"><img src="img/escenario.webp" width="1100" height="619" loading="lazy" alt="Los cuatro músicos abrazados al terminar un concierto"></div><figcaption class="p a">En vivo en el Borges</figcaption></figure><div><h3 class="letras " aria-label="El escenario"><span aria-hidden="true"><i class="la" style="--g:4.1deg">E</i><i class="ln" style="--g:2.9deg">L</i></span><span aria-hidden="true"><i class="lt" style="--g:2.9deg">E</i><i class="lf" style="--g:-3.1deg">S</i><i class="la" style="--g:4.4deg">C</i><i class="ln" style="--g:-0.5deg">E</i><i class="lt" style="--g:-4.4deg">N</i><i class="lf" style="--g:-3.2deg">A</i><i class="la" style="--g:1.2deg">R</i><i class="ln" style="--g:-1.4deg">I</i><i class="lt" style="--g:2.9deg">O</i></span></h3><p>El camarín y el concierto en el CCK, el videoclip de “Tema otoñal” y “Responso”, en vivo en el Borges.</p><q>Una banda que he visto nacer, crecer y evolucionar en su lucha por llevar al tango a otro nivel.</q><small>Luciano Porcelli, programa 138</small></div></article>
 </div></section>
 
 <section class="b gente"><div class="w">
-  <h2>El Cuarteto Extraordinario</h2>
-  <ul><li><b>Ishtar Hernández</b>violín</li><li><b>Juan Manuel Fagnano</b>piano</li><li><b>Basilio Fernández</b>bandoneón</li><li><b>Teo Ballesi</b>contrabajo</li></ul>
-  <p class="vis"><strong>De visita:</strong> El Gauche Tognola, Tomi Lago, Huilén, Guido Iacopetti, El Cachivache, Juan Iriarte, Julián Peralta, Dama Manchada y Manu Barrios.</p>
+  <h2 class="letras " aria-label="El cuarteto extraordinario"><span aria-hidden="true"><i class="la" style="--g:-2.5deg">E</i><i class="lh" style="--g:3.8deg">L</i></span><span aria-hidden="true"><i class="ln" style="--g:-1.8deg">C</i><i class="lf" style="--g:2.2deg">U</i><i class="la" style="--g:0.5deg">A</i><i class="lh" style="--g:-2.0deg">R</i><i class="ln" style="--g:-1.8deg">T</i><i class="lf" style="--g:3.5deg">E</i><i class="la" style="--g:-1.0deg">T</i><i class="lh" style="--g:3.4deg">O</i></span><span aria-hidden="true"><i class="ln" style="--g:1.2deg">E</i><i class="lf" style="--g:-1.6deg">X</i><i class="la" style="--g:0.4deg">T</i><i class="lh" style="--g:2.4deg">R</i><i class="ln" style="--g:-1.6deg">A</i><i class="lf" style="--g:-1.2deg">O</i><i class="la" style="--g:2.9deg">R</i><i class="lh" style="--g:-0.7deg">D</i><i class="ln" style="--g:3.6deg">I</i><i class="lf" style="--g:-2.7deg">N</i><i class="la" style="--g:3.5deg">A</i><i class="lh" style="--g:-2.4deg">R</i><i class="ln" style="--g:-0.2deg">I</i><i class="lf" style="--g:-1.7deg">O</i></span></h2>
+  <ul><li><img src="img/fig-ish.webp" loading="lazy" alt="Ishtar Hernández"><b class="p a">Ishtar Hernández</b><span class="p">violín</span></li><li><img src="img/fig-juanma.webp" loading="lazy" alt="Juan Manuel Fagnano"><b class="p a">Juan Manuel Fagnano</b><span class="p">piano</span></li><li><img src="img/fig-basi.webp" loading="lazy" alt="Basilio Fernández"><b class="p a">Basilio Fernández</b><span class="p">bandoneón</span></li><li><img src="img/fig-teo.webp" loading="lazy" alt="Teo Ballesi"><b class="p a">Teo Ballesi</b><span class="p">contrabajo</span></li></ul>
+  <p class="vis"><strong class="p f">De visita</strong><span class="p h">El Gauche Tognola</span> <span class="p h">Tomi Lago</span> <span class="p h">Huilén</span> <span class="p h">Guido Iacopetti</span> <span class="p h">El Cachivache</span> <span class="p h">Juan Iriarte</span> <span class="p h">Julián Peralta</span> <span class="p h">Dama Manchada</span> <span class="p h">Manu Barrios</span></p>
 </div></section>
 
 <section class="b ficha"><div class="w">
-  <div><h2>Para difundir</h2><dl>
+  <div><h2 class="letras " aria-label="Para difundir"><span aria-hidden="true"><i class="la" style="--g:-4.0deg">P</i><i class="ln" style="--g:-3.7deg">A</i><i class="lt" style="--g:2.0deg">R</i><i class="lf" style="--g:2.8deg">A</i></span><span aria-hidden="true"><i class="la" style="--g:-4.5deg">D</i><i class="ln" style="--g:-2.5deg">I</i><i class="lt" style="--g:4.3deg">F</i><i class="lf" style="--g:-1.8deg">U</i><i class="la" style="--g:-3.1deg">N</i><i class="ln" style="--g:-1.0deg">D</i><i class="lt" style="--g:-3.4deg">I</i><i class="lf" style="--g:4.2deg">R</i></span></h2><dl>
     <dt>Título</dt><dd>A la gorra</dd><dt>Formato</dt><dd>Minidocumental, Full HD</dd><dt>Duración</dt><dd>17 minutos, 24 segundos</dd><dt>Idioma</dt><dd>Español</dd><dt>Estreno</dt><dd>7 de enero de 2027, 20 h de Argentina, en YouTube</dd><dt>Producción</dt><dd>La Morada del Nuevo Tango, Luciano Porcelli</dd><dt>Fotos</dt><dd>Joergen Erik Assentoft (Abrazo Productions), Antares, archivo del Cuarteto, prensa de El Cachivache y de Guido Iacopetti</dd><dt>Ilustraciones</dt><dd>La calle de San Telmo, el mapa, la valija y la milonga de Berlín fueron hechos con inteligencia artificial</dd></dl></div>
   <div><div class="afi"><img src="img/afiche.jpg?v=2" width="1280" height="720" loading="lazy" alt="Afiche de A la gorra"></div>
   <div class="links"><a class="bt" href="img/afiche.jpg?v=2" download="a-la-gorra-afiche.jpg">Descargar el afiche</a><a class="bt a" href="/#contacto">Contacto y prensa</a></div></div>
 </div></section>
 
 <section class="b fin"><p class="frase">No sabemos cómo se sostiene. Pero sabemos por qué lo hacemos: por el tango, por los tangueros y por todos los amantes de la vida.</p>
-  <div class="acc"><a class="bt a" id="compartir" target="_blank" rel="noopener" href="https://wa.me/?text=A%20la%20gorra%2C%20el%20minidocumental%20de%20La%20Morada%20y%20el%20Cuarteto%20Extraordinario%3A%20https%3A%2F%2Flamoradadeltango.com.ar%2Fa-la-gorra%2F">Pasala por WhatsApp</a><a class="bt" href="https://www.youtube.com/@LaMoradatango" target="_blank" rel="noopener">Suscribite al canal</a></div>
+  <div class="acc"><a class="bt a" id="compartir" target="_blank" rel="noopener" href="https://wa.me/?text=A%20la%20gorra%2C%20el%20minidocumental%20de%20La%20Morada%20y%20el%20Cuarteto%20Extraordinario%3A%20https%3A%2F%2Flamoradadeltango.com.ar%2Fa-la-gorra%2F">Pasalo por WhatsApp</a><a class="bt" href="https://www.youtube.com/@LaMoradatango" target="_blank" rel="noopener">Suscribite al canal</a></div>
   <img src="img/gorra.webp" loading="lazy" alt="Una gorra"></section>
 </main>
 <footer><div class="w"><a href="/">La Morada del Nuevo Tango</a><a href="/cuarteto/">Web del Cuarteto Extraordinario</a><a href="https://www.instagram.com/cuartetoextraordinario" target="_blank" rel="noopener">Instagram del Cuarteto</a></div></footer>
 <script>{
 const T=Date.parse('2027-01-07T20:00:00-03:00'),q=i=>document.getElementById(i),d=n=>String(n).padStart(2,'0');let r;
 const pinta=()=>{const s=Math.floor((T-Date.now())/1000);
- if(s<=0){q('cuenta').textContent='Ya está en YouTube';q('verYT').textContent='Verla en YouTube';q('cuando').textContent='Ya está en YouTube';clearInterval(r);return}
+ if(s<=0){q('cuenta').textContent='Ya está en YouTube';q('verYT').textContent='Verlo en YouTube';q('ver').textContent='Ver el minidocumental';q('rotulo').textContent='Minidocumental';q('video').title='A la gorra, minidocumental';q('video').src='https://www.youtube-nocookie.com/embed/8NHKY_64pD0?rel=0';q('cuando').textContent='Ya está en YouTube';clearInterval(r);return}
  q('cuenta').textContent=`Faltan ${s>=86400?Math.floor(s/86400)+(s<172800?' día y ':' días y '):''}${d(Math.floor(s/3600)%24)}:${d(Math.floor(s/60)%60)}:${d(s%60)}`};
 r=setInterval(pinta,1000);pinta()}
 </script>
