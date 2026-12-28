@@ -2,6 +2,7 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 body{font:600 16px/1.4 Archivo,sans-serif;color:var(--negro);background:var(--magenta) url(/img/web/fondo.jpg) center/1100px fixed}
+@media(max-width:768px){body{background-image:url(/img/celu/fondo.webp)}}
 button,input,select{font:inherit;color:inherit}
 button,select{cursor:pointer}
 :focus-visible{outline:4px solid var(--amarillo);outline-offset:2px;box-shadow:0 0 0 7px var(--negro)}

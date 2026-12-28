@@ -28,6 +28,8 @@
 <link rel="preload" as="image" href="img/web/fondo.jpg" media="(min-width:768.02px)" fetchpriority="high">
   <link rel="icon" type="image/png" href="/img/web/favicon.png">
 <link rel="apple-touch-icon" href="/img/web/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -1334,9 +1336,9 @@ html{scroll-padding-top:28px}
 <!-- FOOTER -->
 <footer>
   <div class="footer-logos">
-    <img src="img/web/logo-capitan.webp" alt="La Morada del Nuevo Tango" />
-    <a href="/cuarteto/" style="display:flex"><img src="img/web/logo-cuarteto.webp" alt="Cuarteto Extraordinario" /></a>
-    <img src="img/web/logo-gauchito.webp" alt="Gauchito Gil" />
+    <img loading="lazy" src="img/web/logo-capitan.webp" alt="La Morada del Nuevo Tango" />
+    <a href="/cuarteto/" style="display:flex"><img loading="lazy" src="img/web/logo-cuarteto.webp" alt="Cuarteto Extraordinario" /></a>
+    <img loading="lazy" src="img/web/logo-gauchito.webp" alt="Gauchito Gil" />
   </div>
   <p class="footer-copy">
     © 2026 <span>La Morada del Nuevo Tango</span> · Tango Siglo XXI
@@ -1364,10 +1366,27 @@ html{scroll-padding-top:28px}
     });
   });
 
+  // El servicio de listas rechaza muchos pedidos juntos: van de a uno y, si falla, se reintenta dos veces.
+  let filaFeeds = Promise.resolve();
+  function pedirFeed(url) {
+    const pedido = filaFeeds.then(async () => {
+      for (let i = 0; ; i++) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) return await res.json();
+        } catch { /* sin conexión: se reintenta */ }
+        if (i === 2) throw new Error('El servicio de listas no respondió');
+        await new Promise(listo => setTimeout(listo, 2000 * (i + 1)));
+      }
+    });
+    filaFeeds = pedido.catch(() => {});
+    return pedido;
+  }
+
   // ─── FUNCIÓN GENÉRICA PARA CARGAR VIDEOS DESDE RSS ──────────────
   // Recibe una URL de feed RSS de YouTube (canal o playlist) y un contenedor
   // Renderiza el primer video como reproductor y los siguientes 3 como miniaturas.
-  async function loadYouTubeFeed(rssUrl, containerId, maxThumbs = 3, respaldo) {
+  async function loadYouTubeFeed(rssUrl, containerId, maxThumbs = 3, respaldo, tituloRespaldo = '¿Esto es Tango?') {
     const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
     const cacheKey = `morada_feed_${containerId}_${rssUrl}`;
     const cacheTimeKey = `morada_feed_time_${containerId}_${rssUrl}`;
@@ -1385,8 +1404,7 @@ html{scroll-padding-top:28px}
     }
 
     try {
-      const response = await fetch(proxyUrl);
-      const data = await response.json();
+      const data = await pedirFeed(proxyUrl);
       if (data && data.items && data.items.length > 0) {
         // Guardar en caché
         localStorage.setItem(cacheKey, JSON.stringify(data.items));
@@ -1397,8 +1415,9 @@ html{scroll-padding-top:28px}
       }
     } catch (error) {
       console.error(`Error cargando feed ${containerId}:`, error);
+      if (cached) { renderFeed(JSON.parse(cached), containerId, maxThumbs); return; }
       if (containerId === 'col-bandoneon') { document.getElementById(containerId).innerHTML = '<div class="columna-player"><iframe src="https://www.youtube.com/embed/videoseries?list=PLaowfkOghUXY" title="Escritura para Bandoneón" allowfullscreen loading="lazy"></iframe></div>'; return; }
-      if (respaldo) { renderFeed([{ link: `https://youtu.be/${respaldo}`, title: '¿Esto es Tango?' }], containerId, 0); return; }
+      if (respaldo) { renderFeed([{ link: `https://youtu.be/${respaldo}`, title: tituloRespaldo }], containerId, 0); return; }
       const container = document.getElementById(containerId);
       if (container) {
         container.innerHTML = `<div class="videos-error">// Error al cargar videos. Podés verlos directamente en YouTube.</div>`;
@@ -1418,13 +1437,7 @@ html{scroll-padding-top:28px}
 
     // Extraer IDs de YouTube desde el link del feed (formato: https://youtu.be/XXXX)
     function getVideoId(link) {
-      const url = new URL(link);
-      if (url.hostname === 'youtu.be') return url.pathname.slice(1);
-      if (url.hostname.includes('youtube.com')) {
-        const params = new URLSearchParams(url.search);
-        return params.get('v');
-      }
-      return null;
+      return idDeVideo(link);
     }
 
     // Primer video como reproductor embebido
@@ -1467,13 +1480,23 @@ html{scroll-padding-top:28px}
     }
   }
 
+  // ID de un link de YouTube, o null si el link no es de YouTube o el ID tiene algo raro
+  function idDeVideo(link) {
+    try {
+      const url = new URL(link);
+      const id = url.hostname === 'youtu.be' ? url.pathname.slice(1)
+        : /(^|\.)youtube\.com$/.test(url.hostname) ? url.searchParams.get('v') : null;
+      return /^[\w-]{11}$/.test(id) ? id : null;
+    } catch { return null; }
+  }
+
   // Helper para escapar HTML
   function escapeHtml(str) {
-    return str.replace(/[&<>]/g, function(m) {
+    return String(str).replace(/[&<>"']/g, function(m) {
       if (m === '&') return '&amp;';
       if (m === '<') return '&lt;';
       if (m === '>') return '&gt;';
-      return m;
+      return m === '"' ? '&quot;' : '&#39;';
     });
   }
 
@@ -1503,8 +1526,7 @@ html{scroll-padding-top:28px}
     }
 
     try {
-      const response = await fetch(proxyUrl);
-      const data = await response.json();
+      const data = await pedirFeed(proxyUrl);
       if (data && data.items && data.items.length) {
         const videos = data.items.slice(0, maxChannelVideos);
         localStorage.setItem(cacheKey, JSON.stringify(videos));
@@ -1514,6 +1536,7 @@ html{scroll-padding-top:28px}
         throw new Error('No se pudieron obtener videos');
       }
     } catch (err) {
+      if (cached) { renderMainVideos(JSON.parse(cached)); return; }
       container.innerHTML = `<div class="videos-error">// Error al cargar videos. Podés verlos directamente en nuestro canal de YouTube.</div>`;
     }
   }
@@ -1529,12 +1552,7 @@ html{scroll-padding-top:28px}
 
     videos.forEach(video => {
       // Extraer video ID del link del feed (ej: https://youtu.be/XXXX)
-      let videoId = null;
-      try {
-        const url = new URL(video.link);
-        if (url.hostname === 'youtu.be') videoId = url.pathname.slice(1);
-        else if (url.hostname.includes('youtube.com')) videoId = new URLSearchParams(url.search).get('v');
-      } catch(e) { /* ignore */ }
+      const videoId = idDeVideo(video.link);
       if (!videoId) return;
 
       const title = video.title;
@@ -1566,6 +1584,9 @@ html{scroll-padding-top:28px}
     });
   }
 
+  // Iniciar carga principal: va primera porque es lo que se ve antes
+  loadMainVideos();
+
   // ─── CARGAR PLAYLISTS DE COLUMNAS ───────────────────────────────
   const PLAYLISTS = [
     { id: 'PLFsploAkhKME', container: 'col-estotango', name: '¿Esto es Tango?', respaldo: '7iusxgnKYuA' },
@@ -1579,10 +1600,8 @@ html{scroll-padding-top:28px}
   });
 
   // Contrabajo x Contrabajo: último video de su canal
-  loadYouTubeFeed('https://www.youtube.com/feeds/videos.xml?channel_id=UCMMJliYA7Fss1uIhK0VuszA', 'col-contrabajo', 0);
+  loadYouTubeFeed('https://www.youtube.com/feeds/videos.xml?channel_id=UCMMJliYA7Fss1uIhK0VuszA', 'col-contrabajo', 0, 'AkAoSM8lWF0', 'Sesiones en Avellaneda: Juan Pablo Navarro - Tierra querida');
 
-  // Iniciar carga principal
-  loadMainVideos();
 
   // ─── NAV activo al hacer scroll ────────────────────────────────
   const sections = document.querySelectorAll('section, #hero');

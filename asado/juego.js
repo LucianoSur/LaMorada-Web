@@ -47,7 +47,8 @@ function pluck(m,t=0,g=.3){
 /* Temas de Gorriones: Tanguera en Peña Hero, Cuartito Azul en el asado y Uno al ordenar */
 const bytes=n=>fetch(`audio/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 const bajada={},traer=n=>{if(!bajada[n]){bajada[n]=bytes(n);bajada[n].catch(()=>{})}return bajada[n]};
-listo.then(async()=>{for(const n of ['cuartito','tanguera','uno'])try{await traer(n)}catch{}}); // con datos móviles, los dibujos van antes que la música
+const TEMA=['cuartito','tanguera','uno'];let quiere=0;
+const pedir=i=>{quiere=i;listo.then(()=>{if(quiere===i)traer(TEMA[i])})}; // cada tema se baja al elegir su noche, y después de los dibujos
 const tracks={};
 function track(n){ // audio ya decodificado, o null si no se pudo cargar
   return tracks[n]??=(async()=>{try{return await ac.decodeAudioData(await traer(n))}catch{try{return await ac.decodeAudioData(await bytes(n))}catch{return null}}})();
@@ -379,7 +380,7 @@ $('verDisco').onclick=()=>{$('discoAca').append($('links'));$('links').hidden=fa
 const STARTS=[start1,start2,start3],TICKS=[tick1,tick2,tick3];
 function menu(){run=false;stopSong();stopBg();if(ac)ac.resume();hush();show('menu');
   $('levels').innerHTML=LV.map((l,i)=>{const lock=i&&!best[i-1];return `<button class="lv" data-l="${i}" ${lock?'disabled':''}><span>${l.n}<small>${lock?'Ganá una púa en el anterior':l.d}</small></span>${picks(best[i])}</button>`}).join('')}
-function intro(i){lvl=i;put($('inT'),LV[i].n);$('inL').innerHTML=LV[i].how.filter(t=>!/teclado/.test(t)||matchMedia('(hover:hover)').matches).map(t=>`<li>${t}</li>`).join('');put($('song'),['Suena Cuartito Azul, por Gorriones.','Tocás Tanguera, por Gorriones.','Suena Uno, por Gorriones.'][i]);show('intro');$('play').focus()}
+function intro(i){lvl=i;pedir(i);put($('inT'),LV[i].n);$('inL').innerHTML=LV[i].how.filter(t=>!/teclado/.test(t)||matchMedia('(hover:hover)').matches).map(t=>`<li>${t}</li>`).join('');put($('song'),['Suena Cuartito Azul, por Gorriones.','Tocás Tanguera, por Gorriones.','Suena Uno, por Gorriones.'][i]);show('intro');$('play').focus()}
 async function cargarHero(){
   $('play').disabled=true;put($('play'),'Cargando el tema…');
   const b=ac&&await track('tanguera');if(b)hero=analizar(b);else{sinHero=true}

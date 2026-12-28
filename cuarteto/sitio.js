@@ -221,3 +221,13 @@ if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
   const color = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('a-color', e.isIntersecting)), { rootMargin: '-35% 0px -35% 0px' });
   document.querySelectorAll('.galeria a').forEach(a => color.observe(a));
 }
+
+// Instagram pesa mucho: se carga recién al acercarse a las publicaciones.
+const publicaciones = document.querySelector('.publicaciones');
+if (publicaciones) new IntersectionObserver((vistas, o) => {
+  if (!vistas.some(v => v.isIntersecting)) return;
+  o.disconnect();
+  const s = document.createElement('script');
+  s.src = 'https://www.instagram.com/embed.js';
+  document.body.append(s);
+}, { rootMargin: '1200px' }).observe(publicaciones);
