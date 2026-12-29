@@ -1,1 +1,1 @@
-ARCHIVO.indice("ld",{"ld":"c4:73w","lda":"98:3hv","ldo":"8q:16m"});
+ARCHIVO.indice("ld",{"ld":"c5:73w","lda":"99:3hv","ldo":"8r:16m"});

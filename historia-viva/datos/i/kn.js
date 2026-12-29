@@ -1,1 +1,1 @@
-ARCHIVO.indice("kn",{"knew":"8q:60p","knobloch":"6y:37q,2j,3q,2","knockout":"7o:3i4;7s:648,v;7u:6l2;8h:15a,7y;8s:eo;b2:1x5","know":"7v:1z7,8d,bq,12,bs,9j,1hz,q,a,7x,kr,1g,3z,8l,80;8q:4dn,4,1tg,86,2r","knowing":"a1:26g,1e","known":"67:12u","knows":"8q:4cv,z","knox":"3h:15z;bx:8oe"});
+ARCHIVO.indice("kn",{"knew":"8r:60p","knobloch":"6z:37q,2j,3q,2","knockout":"7p:3i4;7t:648,v;7v:6l2;8i:15a,7y;8t:eo;b3:1x5","know":"7w:1z7,8d,bq,12,bs,9j,1hz,q,a,7x,kr,1g,3z,8l,80;8r:4dn,4,1tg,86,2r","knowing":"a2:26g,1e","known":"68:12u","knows":"8r:4cv,z","knox":"3i:15z;by:8oe"});

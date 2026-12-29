@@ -1,1 +1,1 @@
-ARCHIVO.indice("rn",{"rne":"be:jc;by:1za"});
+ARCHIVO.indice("rn",{"rne":"bf:jc;bz:1za"});

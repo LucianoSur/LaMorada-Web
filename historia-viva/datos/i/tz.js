@@ -1,1 +1,1 @@
-ARCHIVO.indice("tz",{"tz":"1p:247;8t:7lk"});
+ARCHIVO.indice("tz",{"tz":"1q:247;8u:7lk"});

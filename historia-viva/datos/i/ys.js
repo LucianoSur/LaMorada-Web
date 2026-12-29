@@ -1,1 +1,1 @@
-ARCHIVO.indice("ys",{"ys":"9a:3c6;9f:1lo;9l:1s"});
+ARCHIVO.indice("ys",{"ys":"9b:3c6;9g:1lo;9m:1s"});

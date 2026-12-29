@@ -1,1 +1,1 @@
-ARCHIVO.indice("tq",{"tque":"1g:4e4"});
+ARCHIVO.indice("tq",{"tque":"1h:4e4"});

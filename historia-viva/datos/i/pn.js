@@ -1,1 +1,1 @@
-ARCHIVO.indice("pn",{"png":"3y:133;40:1qo"});
+ARCHIVO.indice("pn",{"png":"3z:133;41:1qo"});

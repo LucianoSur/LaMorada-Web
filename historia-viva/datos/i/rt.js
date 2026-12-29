@@ -1,1 +1,1 @@
-ARCHIVO.indice("rt",{"rt":"9r:9ve","rtas":"9k:1s0","rte":"aq:12k","rteto":"ag:2u8"});
+ARCHIVO.indice("rt",{"rt":"9s:9ve","rtas":"9l:1s0","rte":"ar:12k","rteto":"ah:2u8"});

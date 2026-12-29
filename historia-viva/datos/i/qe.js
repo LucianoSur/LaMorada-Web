@@ -1,1 +1,1 @@
-ARCHIVO.indice("qe",{"qe2":"2y:5m"});
+ARCHIVO.indice("qe",{"qe2":"2z:5m"});

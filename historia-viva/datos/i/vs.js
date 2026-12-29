@@ -1,1 +1,1 @@
-ARCHIVO.indice("vs",{"vs":"8q:6vy"});
+ARCHIVO.indice("vs",{"vs":"8r:6vy"});

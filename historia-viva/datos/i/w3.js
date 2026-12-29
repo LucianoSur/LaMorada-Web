@@ -1,1 +1,1 @@
-ARCHIVO.indice("w3",{"w30":"6u:3fp;6w:4az"});
+ARCHIVO.indice("w3",{"w30":"6v:3fp;6x:4az"});

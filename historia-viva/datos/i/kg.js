@@ -1,1 +1,1 @@
-ARCHIVO.indice("kg",{"kg":"b6:40v","kgb":"a6:14b"});
+ARCHIVO.indice("kg",{"kg":"b7:40v","kgb":"a7:14b"});

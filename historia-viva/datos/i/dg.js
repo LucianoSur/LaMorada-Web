@@ -1,1 +1,1 @@
-ARCHIVO.indice("dg",{"dg":"c9:4cy","dga":"3l:ir","dgt":"5g:58r","dgu":"9z:1rm"});
+ARCHIVO.indice("dg",{"dg":"ca:4cy","dga":"3m:ir","dgt":"5h:58r","dgu":"a0:1rm"});

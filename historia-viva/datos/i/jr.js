@@ -1,1 +1,1 @@
-ARCHIVO.indice("jr",{"jr":"3m:14v;bb:25n;c5:3fq"});
+ARCHIVO.indice("jr",{"jr":"3n:14v;bc:25n;c6:3fq"});

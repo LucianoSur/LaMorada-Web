@@ -1,1 +1,1 @@
-ARCHIVO.indice("jj",{"jj":"2p:gm;ak:105;ao:18p"});
+ARCHIVO.indice("jj",{"jj":"2q:gm;al:105;ap:18p"});

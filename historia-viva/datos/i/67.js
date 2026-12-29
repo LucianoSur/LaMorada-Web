@@ -1,1 +1,1 @@
-ARCHIVO.indice("67",{"67":"1p:1gw;33:ay;3n:1g0;93:3un;9h:7g4;ak:59a;am:415;b0:2lk;b3:67q;bi:2ox;bj:5km;by:5sx","673":"9i:9a1;a9:um;bg:5cs","678":"4w:7xh"});
+ARCHIVO.indice("67",{"67":"1q:1gw;34:ay;3o:1g0;94:3un;9i:7g4;al:59a;an:415;b1:2lk;b4:67q;bj:2ox;bk:5km;bz:5sx","673":"9j:9a1;aa:um;bh:5cs","678":"4x:7xh"});

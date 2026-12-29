@@ -1,1 +1,1 @@
-ARCHIVO.indice("kb",{"kbps":"bl:63d"});
+ARCHIVO.indice("kb",{"kbps":"bm:63d"});

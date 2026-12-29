@@ -1,1 +1,1 @@
-ARCHIVO.indice("vx",{"vxo":"8u:6nh"});
+ARCHIVO.indice("vx",{"vxo":"8v:6nh"});

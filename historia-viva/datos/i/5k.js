@@ -1,1 +1,1 @@
-ARCHIVO.indice("5k",{"5k":"3t:3i"});
+ARCHIVO.indice("5k",{"5k":"3u:3i"});

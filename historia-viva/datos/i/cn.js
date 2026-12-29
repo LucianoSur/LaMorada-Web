@@ -1,1 +1,1 @@
-ARCHIVO.indice("cn",{"cna":"9f:5ab","cname":"9g:24i","cnd":"c5:3ty","cndh":"3r:2mw;bp:67;bw:3hf","cni":"2w:jm;3f:5vh;br:27o","cnn":"5d:6br;86:8zf","cnoqueno":"7v:6al"});
+ARCHIVO.indice("cn",{"cna":"9g:5ab","cname":"9h:24i","cnd":"c6:3ty","cndh":"3s:2mw;bq:67;bx:3hf","cni":"2x:jm;3g:5vh;bs:27o","cnn":"5e:6br;87:8zf","cnoqueno":"7w:6al"});

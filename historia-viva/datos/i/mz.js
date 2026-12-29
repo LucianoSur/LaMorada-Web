@@ -1,1 +1,1 @@
-ARCHIVO.indice("mz",{"mz":"8n:ef"});
+ARCHIVO.indice("mz",{"mz":"8o:ef"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("a7",{"a7":"3k:pr,k;c9:1wq,k"});
+ARCHIVO.indice("a7",{"a7":"3l:pr,k;ca:1wq,k"});

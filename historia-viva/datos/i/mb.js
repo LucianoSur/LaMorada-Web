@@ -1,1 +1,1 @@
-ARCHIVO.indice("mb",{"mb":"7s:5ld","mba":"3c:dh;4g:67,113;5n:47,3b;5t:178;bk:21t;bw:5io","mbondi":"5g:3a3","mbre":"8y:50u","mbuma":"92:tg"});
+ARCHIVO.indice("mb",{"mb":"7t:5ld","mba":"3d:dh;4h:67,113;5o:47,3b;5u:178;bl:21t;bx:5io","mbondi":"5h:3a3","mbre":"8z:50u","mbuma":"93:tg"});

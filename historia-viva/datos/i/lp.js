@@ -1,1 +1,1 @@
-ARCHIVO.indice("lp",{"lp":"6h:2u;6m:1c3;78:1wr;8x:390;ab:16c;b6:7s1;c6:9xa,2g"});
+ARCHIVO.indice("lp",{"lp":"6i:2u;6n:1c3;79:1wr;8y:390;ac:16c;b7:7s1;c7:9xa,2g"});

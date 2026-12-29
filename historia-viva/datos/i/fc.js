@@ -1,1 +1,1 @@
-ARCHIVO.indice("fc",{"fcaf":"7u:6qs","fchando":"83:4ha"});
+ARCHIVO.indice("fc",{"fcaf":"7v:6qs","fchando":"84:4ha","fclore":"6y:3d1"});

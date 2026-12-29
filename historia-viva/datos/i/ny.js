@@ -1,1 +1,1 @@
-ARCHIVO.indice("ny",{"nylon":"79:6iv,e;7r:1q8"});
+ARCHIVO.indice("ny",{"nylon":"7a:5yz,e;7s:1q8"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("mp",{"mp":"7g:7y","mp3":"5z:4ok;7o:6kk;88:5et,ld;8x:867;bl:63a;bu:16e","mp4":"bh:8is","mpa":"4f:4vt","mple":"2i:3kd"});
+ARCHIVO.indice("mp",{"mp":"7h:7y","mp3":"60:4ok;7p:6kk;89:5et,ld;8y:867;bm:63a;bv:16e","mp4":"bi:8is","mpa":"4g:4vt","mple":"2j:3kd"});

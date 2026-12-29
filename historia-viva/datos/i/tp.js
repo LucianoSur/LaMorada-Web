@@ -1,1 +1,1 @@
-ARCHIVO.indice("tp",{"tpa":"8p:4ya"});
+ARCHIVO.indice("tp",{"tpa":"8q:4ya"});

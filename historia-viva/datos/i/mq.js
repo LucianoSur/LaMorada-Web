@@ -1,1 +1,1 @@
-ARCHIVO.indice("mq",{"mqu":"9z:364"});
+ARCHIVO.indice("mq",{"mqu":"a0:364"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("gc",{"gch":"6p:161"});
+ARCHIVO.indice("gc",{"gch":"6q:161"});

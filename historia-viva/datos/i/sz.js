@@ -1,1 +1,1 @@
-ARCHIVO.indice("sz",{"sz":"2j:12t"});
+ARCHIVO.indice("sz",{"sz":"2k:12t"});

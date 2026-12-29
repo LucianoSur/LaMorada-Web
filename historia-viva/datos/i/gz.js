@@ -1,1 +1,1 @@
-ARCHIVO.indice("gz",{"gz":"1e:fo;9o:z8;9r:c1e;9u:5mp;a5:3s2","gzz":"9l:310"});
+ARCHIVO.indice("gz",{"gz":"1f:fo;9p:z8;9s:c1e;9v:5mp;a6:3s2","gzz":"9m:310"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("oh",{"ohiggins":"6s:6bk","oho":"69:5h6;6b:3oy;6c:4je;6o:7u8;6p:gg;7c:cw;7i:8tz;7k:2;7n:6ll;7o:79e;7s:6xg;7t:mm;7u:3bn,1nx;85:1ve;87:7z;8k:wp"});
+ARCHIVO.indice("oh",{"oho":"6a:5h6;6c:3oy;6d:4je;6p:7u8;6q:gg;7d:cw;7j:8tz;7l:2;7o:6ll;7p:79e;7t:6xg;7u:mm;7v:3bn,1nx;86:1ve;88:7z;8l:wp"});

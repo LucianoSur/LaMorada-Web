@@ -1,1 +1,1 @@
-ARCHIVO.indice("1e",{"1er":"3d:1gv;43:d4;4w:76f;59:6w;by:2s6","1es":"99:1m1"});
+ARCHIVO.indice("1e",{"1er":"3e:1gv;44:d4;4x:76f;5a:6w;bz:2s6","1es":"9a:1m1"});

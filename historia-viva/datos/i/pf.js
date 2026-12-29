@@ -1,1 +1,1 @@
-ARCHIVO.indice("pf",{"pf":"8n:14g","pfa":"93:5js","pfizer":"47:ye"});
+ARCHIVO.indice("pf",{"pf":"8o:14g","pfa":"94:5js","pfizer":"48:ye"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("r5",{"r52":"6o:2db"});
+ARCHIVO.indice("r5",{"r52":"6p:2db"});

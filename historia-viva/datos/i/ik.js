@@ -1,1 +1,1 @@
-ARCHIVO.indice("ik",{"ikanengue":"7s:78m","ikem":"a8:4te","iken":"bg:7ih,2","iker":"3h:6eq","ikobu":"9p:17x"});
+ARCHIVO.indice("ik",{"ikanengue":"7t:78m","ikem":"a9:4te","iken":"bh:7ih,2","iker":"3i:6eq","ikobu":"9q:17x"});

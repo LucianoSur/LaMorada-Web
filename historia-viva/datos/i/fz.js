@@ -1,1 +1,1 @@
-ARCHIVO.indice("fz",{"fzo":"6o:740"});
+ARCHIVO.indice("fz",{"fzo":"6p:740"});

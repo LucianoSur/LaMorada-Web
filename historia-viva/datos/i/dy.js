@@ -1,1 +1,1 @@
-ARCHIVO.indice("dy",{"dylan":"3n:v5"});
+ARCHIVO.indice("dy",{"dylan":"3o:v5"});

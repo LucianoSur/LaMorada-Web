@@ -1,1 +1,1 @@
-ARCHIVO.indice("bn",{"bn":"8q:4e1","bnc":"bj:6kp","bne":"2e:5a","bney":"2e:5e;9u:1nj","bng":"4u:2gy"});
+ARCHIVO.indice("bn",{"bn":"8r:4e1","bnc":"bk:6kp","bne":"2f:5a","bney":"2f:5e;9v:1nj","bng":"4v:2gy"});

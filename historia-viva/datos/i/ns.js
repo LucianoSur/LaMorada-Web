@@ -1,1 +1,1 @@
-ARCHIVO.indice("ns",{"ns":"9g:w0"});
+ARCHIVO.indice("ns",{"ns":"9h:w0"});

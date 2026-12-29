@@ -1,1 +1,1 @@
-ARCHIVO.indice("jg",{"jgor":"8v:pt","jgos":"8o:lk"});
+ARCHIVO.indice("jg",{"jgor":"8w:pt","jgos":"8p:lk"});

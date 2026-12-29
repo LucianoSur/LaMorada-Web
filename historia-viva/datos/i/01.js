@@ -1,1 +1,1 @@
-ARCHIVO.indice("01",{"01":"2j:1ca;7y:1xb;au:19p"});
+ARCHIVO.indice("01",{"01":"2k:1ca;7z:1xb;av:19p"});

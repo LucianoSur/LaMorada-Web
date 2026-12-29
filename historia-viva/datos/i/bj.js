@@ -1,1 +1,1 @@
-ARCHIVO.indice("bj",{"bj":"bl:4ae","bjork":"3n:2qe;55:19b;59:2na"});
+ARCHIVO.indice("bj",{"bj":"bm:4ae","bjork":"3o:2qe;56:19b;5a:2na;76:rm"});

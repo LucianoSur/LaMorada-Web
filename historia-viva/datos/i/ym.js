@@ -1,1 +1,1 @@
-ARCHIVO.indice("ym",{"yman":"8n:3sl"});
+ARCHIVO.indice("ym",{"yman":"8o:3sl"});

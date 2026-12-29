@@ -1,1 +1,1 @@
-ARCHIVO.indice("cz",{"cza":"h:2je;6c:fx;7g:2es;83:2xz","czotera":"h:1pj;85:18j"});
+ARCHIVO.indice("cz",{"cza":"i:2je;6d:fx;7h:2es;84:2xz","czotera":"i:1pj;86:18j"});

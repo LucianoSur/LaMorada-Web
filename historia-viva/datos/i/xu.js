@@ -1,1 +1,1 @@
-ARCHIVO.indice("xu",{"xunta":"3h:4d0;3q:5gw;4c:15n;a6:qf;bb:1du;br:179;bw:1q3","xura":"8e:4k2"});
+ARCHIVO.indice("xu",{"xunta":"3i:4d0;3r:5gw;4d:15n;a7:qf;bc:1du;bs:179;bx:1q3","xura":"8f:4k2"});
