@@ -1,1 +1,1 @@
-ARCHIVO.indice("vq",{"vquez":"9d:3zc;9y:21y"});
+ARCHIVO.indice("vq",{"vquez":"9f:3zc;a0:21y"});

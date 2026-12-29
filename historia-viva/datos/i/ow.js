@@ -1,1 +1,1 @@
-ARCHIVO.indice("ow",{"owen":"41:7v4;6d:5br;6i:je,60t;6j:4i1,8k,1;6r:i0,8,3;9w:723;9x:3hg;ae:161,3bk;b1:bh,1yl,4b,k0,1cr,x,c,d,1d,1n,ba,du,f7;b2:13y,6c,d,7","own":"7t:1z1;8o:64m","owner":"65:81b"});
+ARCHIVO.indice("ow",{"ow":"67:7of,1","owen":"43:7v4;6f:5bp;6k:37,61n;6l:4nb,8i,1;6t:i4,8,3;9y:723;9z:3hg;ag:161,3bk;b3:bh,1yl,4b,k0,1cr,x,c,d,1d,1n,ba,du,f7;b4:13y,6c,d,7","own":"7v:1z1;8q:64m","owner":"67:71q"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("3g",{"3gs":"4m:ea"});
+ARCHIVO.indice("3g",{"3gs":"4o:ea"});

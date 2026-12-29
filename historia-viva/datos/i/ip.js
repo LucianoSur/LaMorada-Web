@@ -1,1 +1,1 @@
-ARCHIVO.indice("ip",{"ip":"2:1jw","ipa":"a0:3vw","ipad":"bc:8sz;bi:22e;bn:6d9","ipanema":"3p:39s","ipayos":"78:7gs","ipc":"36:68;40:1z0;41:6mg","iphone":"v:m;2w:1ds,2y;8n:2uz;al:7fl","ipi":"c6:9ob","ipico":"65:53e;6i:2gk","ipo":"4u:1gz"});
+ARCHIVO.indice("ip",{"ip":"5:1jw","ipa":"a2:3vw","ipad":"be:8sz;bk:22e;bp:6d9","ipanema":"3r:39s","ipayos":"7a:6ty","ipc":"38:68;42:1z0;43:6mg","iphone":"y:m;2y:1ds,2y;8p:2uz;an:7fl","ipi":"c8:9ob","ipico":"6c:2fw;6g:1n3,1,ls;6k:209;6l:1wu","ipo":"4w:1gz"});

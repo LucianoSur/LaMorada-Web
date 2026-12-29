@@ -1,1 +1,1 @@
-ARCHIVO.indice("lz",{"lz":"8l:2fc"});
+ARCHIVO.indice("lz",{"lz":"8n:2fc"});

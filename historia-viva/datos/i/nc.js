@@ -1,1 +1,1 @@
-ARCHIVO.indice("nc",{"nc":"2w:2mk","nca":"8t:14w"});
+ARCHIVO.indice("nc",{"nc":"2y:2mk","nca":"8v:14w"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("wy",{"wyoming":"3p:2ao"});
+ARCHIVO.indice("wy",{"wyoming":"3r:2ao"});

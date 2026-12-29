@@ -4,7 +4,8 @@ Uso:   python actualizar.py               (transcribe hasta 56 videos nuevos)
        python actualizar.py --max 150     (transcribe más por corrida)
        python actualizar.py --max 0       (solo actualiza el catálogo)
 
-Necesita yt-dlp instalado. No repite lo que ya está en datos/t.
+Necesita yt-dlp instalado. No repite lo que ya está en datos/t, salvo los videos que se recortaron en YouTube:
+si cambió la duración, vuelve a leer sus subtítulos para que los minutos coincidan.
 """
 import argparse
 import json
@@ -111,9 +112,21 @@ def transcribir(v):
         if not filas:
             return v["id"], "subtítulos vacíos"
         dato = {"id": v["id"], "fecha": fecha, "r": filas}
-        cuerpo = json.dumps(dato, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        (TRANS / f"{v['id']}.js").write_text(f"ARCHIVO.recibir({cuerpo});\n", "utf-8")
+        escribir_transcripcion(dato)
         return v["id"], None
+
+
+def escribir_transcripcion(d):
+    cuerpo = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    (TRANS / f"{d['id']}.js").write_text(f"ARCHIVO.recibir({cuerpo});\n", "utf-8")
+
+
+def duraciones_guardadas():
+    p = DATOS / "catalogo.js"
+    if not p.exists():
+        return {}
+    cuerpo = p.read_text("utf-8").split("window.CATALOGO=", 1)[1].strip().rstrip(";")
+    return {v["id"]: v["dur"] for v in json.loads(cuerpo)}
 
 
 def leer_transcripcion(ident):
@@ -121,6 +134,12 @@ def leer_transcripcion(ident):
     if not p.exists():
         return None
     return json.loads(p.read_text("utf-8").strip()[len("ARCHIVO.recibir("):-2])
+
+
+def correr_minutos(ident, corte):
+    d = leer_transcripcion(ident)
+    d["r"] = [[max(0, s - corte), texto] for s, texto in d["r"] if s >= corte - 10]
+    escribir_transcripcion(d)
 
 
 # Palabras que no se indexan: están en todos lados. La página recibe esta misma lista.
@@ -201,6 +220,12 @@ def main():
     sin = set(json.loads(SIN.read_text("utf-8"))) if SIN.exists() else set()
     nuevos = {v["id"] for v in videos[:5] + vivos[:5]}
 
+    antes = duraciones_guardadas()
+    recortados = [v for v in todo if v["dur"] and antes.get(v["id"]) and antes[v["id"]] - v["dur"] > 2
+                  and (TRANS / f"{v['id']}.js").exists()]
+    if recortados:
+        print(f"Recortados en YouTube, se vuelven a leer: {len(recortados)}.", flush=True)
+
     def falta(v):
         return (not (TRANS / f"{v['id']}.js").exists()
                 and (v["id"] not in sin or v["id"] in nuevos))
@@ -209,15 +234,24 @@ def main():
     b = [v for v in vivos if falta(v)]
     mitad = maximo // 2
     na = min(len(a), max(mitad, maximo - len(b)))
-    cola = a[:na] + b[:maximo - na]
+    cola = recortados + a[:na] + b[:maximo - na]
+    fallados = set()
     print(f"Catálogo: {len(todo)} videos. A transcribir: {len(cola)}.", flush=True)
     with ThreadPoolExecutor(4) as ex:
         for ident, error in ex.map(transcribir, cola):
+            if error:
+                fallados.add(ident)
             if error and error != "pendiente":
                 print(f"  {ident}: {error}", flush=True)
-                if error == "sin subtítulos en español":
+                if error == "sin subtítulos en español" and ident not in antes:
                     sin.add(ident)
     SIN.write_text(json.dumps(sorted(sin)), "utf-8")
+
+    # Después de un recorte YouTube tarda en rehacer los subtítulos. Mientras tanto se corren los minutos
+    # guardados: se recorta la música del comienzo, así que todo se adelanta lo mismo que se acortó el video.
+    for v in recortados:
+        if v["id"] in fallados:
+            correr_minutos(v["id"], antes[v["id"]] - v["dur"])
 
     con = 0
     for v in todo:

@@ -1,1 +1,1 @@
-ARCHIVO.indice("bs",{"bs":"3w:1jx;4u:3r1;5x:5av;65:30j;9w:2yy","bsica":"92:1zr","bski":"8r:574;8v:5lp"});
+ARCHIVO.indice("bs",{"bs":"3y:1jx;4w:3r1;5z:5av;9y:2yy","bsica":"94:1zr","bski":"8t:574;8x:5lp"});

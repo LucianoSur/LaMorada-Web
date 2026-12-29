@@ -1,1 +1,1 @@
-ARCHIVO.indice("rd",{"rd":"bh:4ge;c6:4tf"});
+ARCHIVO.indice("rd",{"rd":"bj:4ge;c8:4tf"});

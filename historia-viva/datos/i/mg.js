@@ -1,1 +1,1 @@
-ARCHIVO.indice("mg",{"mgd":"2s:hq"});
+ARCHIVO.indice("mg",{"mgd":"2u:hq"});

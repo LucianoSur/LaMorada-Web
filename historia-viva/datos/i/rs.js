@@ -1,1 +1,1 @@
-ARCHIVO.indice("rs",{"rsa":"4b:2ao;4d:2zz"});
+ARCHIVO.indice("rs",{"rsa":"4d:2ao;4f:2zz"});

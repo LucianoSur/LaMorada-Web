@@ -1,1 +1,1 @@
-ARCHIVO.indice("ek",{"ekumene":"b9:2o3"});
+ARCHIVO.indice("ek",{"ekumene":"bb:2o3"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("kq",{"kqueeliporche":"2:1ex"});
+ARCHIVO.indice("kq",{"kqueeliporche":"5:1ex"});

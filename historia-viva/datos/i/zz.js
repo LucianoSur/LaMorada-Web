@@ -1,1 +1,1 @@
-ARCHIVO.indice("zz",{"zzo":"98:y2"});
+ARCHIVO.indice("zz",{"zzo":"9a:y2"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("qa",{"qantas":"b9:17c;bg:510","qatar":"5e:637;64:7r9;6s:1v2;ap:cr"});
+ARCHIVO.indice("qa",{"qantas":"bb:17c;bi:510","qatar":"5g:637;66:7r9;6u:1v2;ar:cr"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("wu",{"wurt":"6q:1tr"});
+ARCHIVO.indice("wu",{"wurt":"6s:1tr"});

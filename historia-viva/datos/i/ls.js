@@ -1,1 +1,1 @@
-ARCHIVO.indice("ls",{"ls1":"78:9q2","lsd":"8z:4gq"});
+ARCHIVO.indice("ls",{"ls1":"7a:938","lsd":"91:4gq"});

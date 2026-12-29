@@ -1,1 +1,1 @@
-ARCHIVO.indice("f1",{"f100":"3t:222"});
+ARCHIVO.indice("f1",{"f100":"3v:222"});

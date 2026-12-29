@@ -1,1 +1,1 @@
-ARCHIVO.indice("dv",{"dv":"c3:17m","dvd":"2g:262,2k;2k:2b3;46:13l;6r:3wz","dvorak":"6c:50r"});
+ARCHIVO.indice("dv",{"dv":"c5:17m","dvd":"2i:262,2k;2m:2b3;48:13l;6t:487","dvorak":"6e:4tb"});

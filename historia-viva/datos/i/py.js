@@ -1,1 +1,1 @@
-ARCHIVO.indice("py",{"py":"j:8xg;8r:2zh;9b:10u","pymes":"5x:kr"});
+ARCHIVO.indice("py",{"py":"m:8xg;8t:2zh;9d:10u","pymes":"5z:kr"});

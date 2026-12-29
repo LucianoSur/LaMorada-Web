@@ -1,1 +1,1 @@
-ARCHIVO.indice("aw",{"awak":"9z:26t","awaking":"9r:12b","awards":"5v:4xw;b4:5dp","away":"8o:2b3","awski":"6n:225,5,3"});
+ARCHIVO.indice("aw",{"awak":"a1:26t","awaking":"9t:12b","awards":"5x:4xw;b6:5dp","away":"8q:2b3"});

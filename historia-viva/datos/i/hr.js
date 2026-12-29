@@ -1,1 +1,1 @@
-ARCHIVO.indice("hr",{"hra":"1b:9d","hracia":"6z:1lt","hras":"9w:1si"});
+ARCHIVO.indice("hr",{"hra":"1e:9d","hras":"9y:1si","hrich":"6p:3q6"});

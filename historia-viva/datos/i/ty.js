@@ -1,1 +1,1 @@
-ARCHIVO.indice("ty",{"tyler":"c2:9lj","tylor":"16:7s;93:i6","type":"7t:5gm;8u:2zu"});
+ARCHIVO.indice("ty",{"tyler":"c4:9lj","tylor":"19:7s;95:i6","type":"7v:5gm;8w:2zu"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("ng",{"ng":"2j:9","ngoni":"41:40;4i:kx;56:1bf;58:23x;61:8s;bi:2kt"});
+ARCHIVO.indice("ng",{"ng":"2l:9","ngoni":"43:40;4k:kx;58:1bf;5a:23x;63:8s;bk:2kt"});

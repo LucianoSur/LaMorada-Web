@@ -1,1 +1,1 @@
-ARCHIVO.indice("pc",{"pc":"5e:3ib;bh:3uz","pcad":"8w:3vw","pce":"5x:4tu","pcha":"bz:3bg"});
+ARCHIVO.indice("pc",{"pc":"5g:3ib;bj:3uz","pcad":"8y:3vw","pce":"5z:4tu","pcha":"c1:3bg"});

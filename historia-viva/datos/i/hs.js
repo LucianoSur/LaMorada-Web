@@ -1,1 +1,1 @@
-ARCHIVO.indice("hs",{"hs":"3d:23a;5i:46p"});
+ARCHIVO.indice("hs",{"hs":"3f:23a;5k:46p"});

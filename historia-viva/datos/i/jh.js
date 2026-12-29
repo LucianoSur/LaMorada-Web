@@ -1,1 +1,1 @@
-ARCHIVO.indice("jh",{"jh":"5f:3ky","jhon":"bm:6xc"});
+ARCHIVO.indice("jh",{"jh":"5h:3ky","jhon":"bo:6xc"});

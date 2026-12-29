@@ -1,1 +1,1 @@
-ARCHIVO.indice("ax",{"ax":"85:470","axel":"9p:2vb,bv","axiomas":"2o:1dp;bg:605","axiomaticas":"2q:2pb","axistango":"au:4h5"});
+ARCHIVO.indice("ax",{"ax":"87:470","axel":"9r:2vb,bv","axiomas":"2q:1dp;bi:605","axiomaticas":"2s:2pb","axistango":"aw:4h5"});

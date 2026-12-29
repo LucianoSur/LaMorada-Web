@@ -1,1 +1,1 @@
-ARCHIVO.indice("lr",{"lra":"as:26u,25o","lrima":"9e:8q"});
+ARCHIVO.indice("lr",{"lra":"70:67j;au:26u,25o","lrima":"9g:8q"});

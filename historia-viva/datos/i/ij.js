@@ -1,1 +1,1 @@
-ARCHIVO.indice("ij",{"ijay":"6q:6ku"});
+ARCHIVO.indice("ij",{"ijay":"6s:6ku"});

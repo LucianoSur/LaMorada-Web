@@ -1,1 +1,1 @@
-ARCHIVO.indice("gy",{"gym":"4b:1fr;4d:255;67:7hr","gyntoli":"ay:1xj","gypsy":"ba:5a7"});
+ARCHIVO.indice("gy",{"gym":"4d:1fr;4f:255;69:5zb","gyntoli":"b0:1xj","gypsy":"bc:5a7"});

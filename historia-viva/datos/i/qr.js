@@ -1,1 +1,1 @@
-ARCHIVO.indice("qr",{"qr":"5:88;7:2uw,a,w;3p:7y,t;3r:2l3,n;3u:64p,b;3y:et,57,7q5;40:2oj;41:7aq,252;43:3he;46:7ov;4a:4ai;4c:21f,t;4d:5jm,25r,t;4e:1yn;4g:fo,7ut;4h:1o3;4n:9nu,37;4o:hp;4q:2c9;4r:4g;4s:2sp,10r,29;4t:aw;4u:zb;4z:u4,78d;68:c3,2wa;6g:3c1,8,v;7d:3re,8;c3:37d","qrtto":"aq:35a"});
+ARCHIVO.indice("qr",{"qr":"8:88;a:2uw,a,w;3r:7y,t;3t:2l3,n;3w:64p,b;40:et,57,7q5;42:2oj;43:7aq,252;45:3he;48:7ov;4c:4ai;4e:21f,t;4f:5jm,25r,t;4g:1yn;4i:fo,7ut;4j:1o3;4p:9nu,37;4q:hp;4s:2c9;4t:4g;4u:2sp,10r,29;4v:aw;4w:zb;51:u4,78d;6a:c3,2wa;6i:2w8,8,v;7f:3re,8;c5:37d","qrtto":"as:35a"});

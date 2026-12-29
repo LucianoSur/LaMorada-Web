@@ -1,1 +1,1 @@
-ARCHIVO.indice("sq",{"sqr":"3u:81","square":"b0:4to","squen":"6s:5za"});
+ARCHIVO.indice("sq",{"sqr":"3w:81","square":"b2:4to","squen":"6u:5za"});

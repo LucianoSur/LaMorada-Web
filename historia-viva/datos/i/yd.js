@@ -1,1 +1,1 @@
-ARCHIVO.indice("yd",{"yd":"8v:a3w"});
+ARCHIVO.indice("yd",{"yd":"8x:a3w"});

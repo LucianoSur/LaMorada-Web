@@ -1,1 +1,1 @@
-ARCHIVO.indice("ry",{"ryan":"5x:740;7l:vx;7n:2vg","ryota":"6g:6yb","rythm":"8o:393,2st"});
+ARCHIVO.indice("ry",{"ryan":"5z:740;7n:vx;7p:2vg","ryota":"6i:6ii","rythm":"8q:393,2st"});

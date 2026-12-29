@@ -1,1 +1,1 @@
-ARCHIVO.indice("sj",{"sja":"9s:fn"});
+ARCHIVO.indice("sj",{"sja":"9u:fn"});

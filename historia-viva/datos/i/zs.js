@@ -1,1 +1,1 @@
-ARCHIVO.indice("zs",{"zsa":"5d:m6,1,1"});
+ARCHIVO.indice("zs",{"zsa":"5f:m6,1,1"});

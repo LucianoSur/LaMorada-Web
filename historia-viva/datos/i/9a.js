@@ -1,1 +1,1 @@
-ARCHIVO.indice("9a",{"9a":"c2:aa1","9am":"7x:4hk"});
+ARCHIVO.indice("9a",{"9a":"c4:aa1","9am":"7z:4hk"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("rv",{"rval":"1d:27v;8v:15z"});
+ARCHIVO.indice("rv",{"rval":"1g:27v;8x:15z"});

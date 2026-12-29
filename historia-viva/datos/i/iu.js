@@ -1,1 +1,1 @@
-ARCHIVO.indice("iu",{"iu":"2s:15;4f:1lw;53:1ii;57:2w2,2ft;b5:21u;bl:26p;bm:6fx;c6:xh","iuna":"3v:o7;3y:7sh","iupa":"ak:4yj"});
+ARCHIVO.indice("iu",{"iu":"2u:15;4h:1lw;55:1ii;59:2w2,2ft;b7:21u;bn:26p;bo:6fx;c8:xh","iukoado":"6o:1go","iuna":"3x:o7;40:7sh","iupa":"am:4yj"});

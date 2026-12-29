@@ -1,1 +1,1 @@
-ARCHIVO.indice("kf",{"kfc":"8a:7tt,5"});
+ARCHIVO.indice("kf",{"kfc":"8c:7tt,5"});

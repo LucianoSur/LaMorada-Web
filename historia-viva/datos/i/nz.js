@@ -1,1 +1,1 @@
-ARCHIVO.indice("nz",{"nz":"92:bz"});
+ARCHIVO.indice("nz",{"nz":"94:bz"});

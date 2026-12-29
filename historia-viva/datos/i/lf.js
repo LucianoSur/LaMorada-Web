@@ -1,1 +1,1 @@
-ARCHIVO.indice("lf",{"lfa":"1d:209;98:wp","lfi":"96:529"});
+ARCHIVO.indice("lf",{"lfa":"1g:209;9a:wp","lfi":"98:529"});

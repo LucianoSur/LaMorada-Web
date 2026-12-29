@@ -1,1 +1,1 @@
-ARCHIVO.indice("kh",{"khan":"bb:1jo","kharja":"4u:r2"});
+ARCHIVO.indice("kh",{"khan":"bd:1jo","kharja":"4w:r2"});

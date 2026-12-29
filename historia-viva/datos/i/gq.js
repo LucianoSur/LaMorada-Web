@@ -1,1 +1,1 @@
-ARCHIVO.indice("gq",{"gq":"3m:vk"});
+ARCHIVO.indice("gq",{"gq":"3o:vk"});

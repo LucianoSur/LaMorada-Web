@@ -1,1 +1,1 @@
-ARCHIVO.indice("xr",{"xrummer":"5p:5r"});
+ARCHIVO.indice("xr",{"xrummer":"5r:5r"});

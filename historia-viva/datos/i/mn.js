@@ -1,1 +1,1 @@
-ARCHIVO.indice("mn",{"mnac":"5i:1t2","mndz":"9s:4if"});
+ARCHIVO.indice("mn",{"mnac":"5k:1t2","mndz":"9u:4if"});

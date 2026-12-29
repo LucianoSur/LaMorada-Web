@@ -1,1 +1,1 @@
-ARCHIVO.indice("t1",{"t1600":"b4:4gw"});
+ARCHIVO.indice("t1",{"t1600":"b6:4gw"});

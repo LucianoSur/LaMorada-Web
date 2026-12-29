@@ -1,1 +1,1 @@
-ARCHIVO.indice("bz",{"bz":"a0:6rv"});
+ARCHIVO.indice("bz",{"bz":"69:3rk;a2:6rv"});

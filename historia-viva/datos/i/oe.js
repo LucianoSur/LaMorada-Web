@@ -1,1 +1,1 @@
-ARCHIVO.indice("oe",{"oe":"7:2bp","oeste":"30:le;32:3h;3x:qb;3y:4mw;4a:77y;6m:2b8,l,3aa;6o:3uf;7u:250;80:36g;8b:1vf,5c,3z,kz,3a,n,1b;9a:21j;9d:40i;9e:621;9f:7n9;a3:2ar;a5:1kc,nj,1f,1d,n,v,9,83;an:5lr,a;b6:29g;b9:2u5,4,2;bb:621,7a;bc:7gw"});
+ARCHIVO.indice("oe",{"oe":"a:2bp","oeste":"32:le;34:3h;3z:qb;40:4mw;4c:77y;6o:2ds,38t;6q:2te;7w:250;82:36g;8d:1vf,5c,3z,kz,3a,n,1b;9c:21j;9f:40i;9g:621;9h:7n9;a5:2ar;a7:1kc,nj,1f,1d,n,v,9,83;ap:5lr,a;b8:29g;bb:2u5,4,2;bd:621,7a;be:7gw"});

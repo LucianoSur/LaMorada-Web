@@ -1,1 +1,1 @@
-ARCHIVO.indice("sn",{"sna":"8k:198,6c8;8m:75","snap":"a9:7tr","snark":"bb:g6","sne":"8s:178","snela":"8r:6kt","sniper":"65:8n0","snob":"a7:3eg","snoopy":"91:52i;93:6wf","snowing":"a9:41r","snowy":"ba:42i,i"});
+ARCHIVO.indice("sn",{"sna":"8m:198,6c8;8o:75","snagged":"67:6rv","snap":"ab:7tr","snark":"bd:g6","sne":"8u:178","snela":"8t:6kt","snob":"a9:3eg","snoopy":"93:52i;95:6wf","snowing":"ab:41r","snowy":"bc:42i,i"});

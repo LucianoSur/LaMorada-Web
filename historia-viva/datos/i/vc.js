@@ -1,1 +1,1 @@
-ARCHIVO.indice("vc",{"vctor":"a0:42y"});
+ARCHIVO.indice("vc",{"vctor":"a2:42y"});

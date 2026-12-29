@@ -1,1 +1,1 @@
-ARCHIVO.indice("og",{"og":"1m:3eu;9y:275","ogd":"6k:6lq","oggero":"bw:5yr","ogli":"2o:2m5"});
+ARCHIVO.indice("og",{"og":"70:1pn;a0:275","oggero":"by:5yr","ogli":"2q:2m5"});

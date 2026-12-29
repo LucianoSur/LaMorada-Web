@@ -1,1 +1,1 @@
-ARCHIVO.indice("rf",{"rfc":"8s:3rv"});
+ARCHIVO.indice("rf",{"rfc":"8u:3rv"});

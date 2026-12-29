@@ -1,1 +1,1 @@
-ARCHIVO.indice("bm",{"bm":"6z:2a","bman":"99:ca"});
+ARCHIVO.indice("bm",{"bman":"9b:ca"});

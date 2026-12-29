@@ -1,1 +1,1 @@
-ARCHIVO.indice("rz",{"rzo":"9e:4ff","rzuca":"9s:2qk"});
+ARCHIVO.indice("rz",{"rzo":"9g:4ff","rzuca":"9u:2qk"});

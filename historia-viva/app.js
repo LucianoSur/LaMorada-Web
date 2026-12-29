@@ -305,22 +305,44 @@ function detalle() {
     .format(new Date(actual.fecha.replace(/(....)(..)(..)/, "$1-$2-$3"))), actual.fallo ? T.falla : !actual.texto ? T.sinTexto : hallados?.get(actual)?.length === 0 ? T.soloTitulo : ""].filter(Boolean).join(" · ");
 }
 
-function poner(v, desde) {
+function poner(v, desde, base = v.dur) {
   actual = v; cartel(); uno(".ranura").classList.add("con");
   $("nieve").classList.remove("on"); void $("nieve").offsetWidth; $("nieve").classList.add("on");
-  const pos = v.r && hallados?.get(v) || [];
   $("f-titulo").textContent = v.titulo; detalle();
+  const pos = momentos(v);
+  $("leer").hidden = !v.r; $("ficha").hidden = false; $("momentos").scrollLeft = 0;
+  segundo = desde ?? (pos.length ? v.r[pos[0].r][0] : 0);
+  uno(".pantalla").classList.add("llena"); $("previa").hidden = $("aviso").hidden = true; $("video").hidden = false; $("tele").classList.add("anda");
+  ahora(); guardar(); ver(v, segundo, base);
+}
+
+function momentos(v) {
+  const pos = v.r && hallados?.get(v) || [];
   $("momentos").replaceChildren(...pos.map(p => {
     const s = v.r[p.r][0], b = el("button", { type: "button" }, el("b", { textContent: hms(s) }), el("span", {}, marcado(fragmento(v, p), usados)));
     b.dataset.s = s; b.onclick = () => ir(s); return b;
   }));
-  $("momentos").hidden = !pos.length; $("leer").hidden = !v.r; $("ficha").hidden = false; $("momentos").scrollLeft = 0;
-  segundo = desde ?? (pos.length ? v.r[pos[0].r][0] : 0);
-  uno(".pantalla").classList.add("llena"); $("previa").hidden = $("aviso").hidden = true; $("video").hidden = false; $("tele").classList.add("anda");
-  ahora(); guardar(); ver(v, segundo);
+  $("momentos").hidden = !pos.length;
+  return pos;
 }
 
-async function ver(v, s) {
+/* Si al video le recortaron el comienzo en YouTube, hoy dura menos que en el catálogo: todo se adelanta esa diferencia.
+   "base" es lo que duraba el video cuando se anotó el segundo pedido (lo guardan los enlaces). */
+function ajustar(v, base) {
+  const hoy = Math.round(reproductor?.getDuration?.() || 0);
+  if (!hoy) return false;
+  const corte = v.dur - hoy, salto = base - hoy;
+  if (v.dur && corte > 2) {
+    v.r?.forEach(x => { x[0] = Math.max(0, x[0] - corte); }); v.dur = hoy;
+    momentos(v); if (!$("lineas").hidden) textoAbierto(true);
+  }
+  if (base && salto > 2 && segundo) { segundo = Math.max(0, segundo - salto); reproductor.seekTo(segundo, true); }
+  ahora(); guardar();
+  return true;
+}
+
+async function ver(v, s, base) {
+  let listo = false;
   const mia = puesta, hueco = el("div"); $("video").replaceChildren(hueco);
   const roto = () => { if (mia !== puesta) return; $("video").hidden = true; $("aviso").textContent = T.sinVideo; $("aviso").hidden = false; };
   $("aviso").textContent = T.invita;
@@ -328,7 +350,7 @@ async function ver(v, s) {
   if (mia !== puesta) return;
   reproductor = new YT.Player(hueco, { videoId: v.id, host: "https://www.youtube-nocookie.com",
     playerVars: { start: Math.floor(s), autoplay: 1, rel: 0, playsinline: 1 }, events: { onError: roto } });
-  latido = setInterval(() => { const t = reproductor?.getCurrentTime?.(); if (t) { segundo = t; ahora(); } }, 500);
+  latido = setInterval(() => { if (!listo && !(listo = ajustar(v, base))) return; const t = reproductor?.getCurrentTime?.(); if (t) { segundo = t; ahora(); } }, 500);
 }
 
 function ir(s) {
@@ -373,7 +395,7 @@ $("leer").onclick = () => textoAbierto($("lineas").hidden);
 function direccion() {
   const p = new URLSearchParams();
   if (estado.q) p.set("q", estado.q); if (estado.tipo) p.set("tipo", estado.tipo);
-  if (actual) { p.set("v", actual.id); p.set("t", Math.floor(segundo)); }
+  if (actual) { p.set("v", actual.id); p.set("t", Math.floor(segundo)); if (actual.dur) p.set("d", actual.dur); }
   return location.href.split("#")[0] + (p.size ? "#" + p : "");
 }
 const guardar = () => history.replaceState(null, "", direccion());
@@ -386,7 +408,7 @@ async function leerEnlace() {
   const p = new URLSearchParams(location.hash.slice(1)), v = porId.get(p.get("v")), t = Math.max(0, parseInt(p.get("t"), 10) || 0);
   estado.tipo = TIPOS.some(x => x[0] === p.get("tipo")) ? p.get("tipo") : ""; marcarFiltro();
   await buscar(p.get("q") || "");
-  if (v) { const mia = puesta; await cargar(v); if (mia !== puesta) return; actual = v; estantes(); poner(v, t); }
+  if (v) { const mia = puesta; await cargar(v); if (mia !== puesta) return; actual = v; estantes(); poner(v, t, parseInt(p.get("d"), 10) || v.dur); }
 }
 addEventListener("hashchange", leerEnlace);
 traducir(); leerEnlace();

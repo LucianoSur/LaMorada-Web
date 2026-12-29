@@ -1,1 +1,1 @@
-ARCHIVO.indice("pj",{"pj":"65:1em;67:66p,3;7l:36c,2,4"});
+ARCHIVO.indice("pj",{"pj":"67:pz;69:4ok;7n:36c,2,4","pjas":"69:4oh"});

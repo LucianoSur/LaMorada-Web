@@ -1,1 +1,1 @@
-ARCHIVO.indice("bt",{"btos":"8g:2zb","bts":"6b:23m,2b"});
+ARCHIVO.indice("bt",{"btos":"8i:2zb","bts":"6d:23l,2b"});

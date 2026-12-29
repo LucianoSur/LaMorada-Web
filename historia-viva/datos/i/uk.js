@@ -1,1 +1,1 @@
-ARCHIVO.indice("uk",{"ukelele":"8f:1f3"});
+ARCHIVO.indice("uk",{"ukelele":"8h:1f3"});

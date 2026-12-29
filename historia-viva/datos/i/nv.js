@@ -1,1 +1,1 @@
-ARCHIVO.indice("nv",{"nvidia":"7s:5s2"});
+ARCHIVO.indice("nv",{"nvidia":"7u:5s2"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("zw",{"zwart":"c6:40h"});
+ARCHIVO.indice("zw",{"zwart":"c8:40h"});

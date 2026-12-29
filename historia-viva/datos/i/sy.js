@@ -1,1 +1,1 @@
-ARCHIVO.indice("sy",{"sylvain":"3o:1he","syncopators":"ba:4de","system":"1m:1s4;6g:93x;8c:3st;9m:4px,b,17"});
+ARCHIVO.indice("sy",{"sya":"6o:70o","sylvain":"3q:1he","syncopators":"bc:4de","system":"6i:8o4;8e:3st;9o:4px,b,17"});

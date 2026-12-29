@@ -1,1 +1,1 @@
-ARCHIVO.indice("sm",{"sma":"6w:8sk","smash":"5h:2r2;aa:1wp","smile":"8o:6b7,c","smith":"48:1bg;6b:vu,b;an:5pt","smn":"2u:bk","smock":"74:kb;c1:136","smoke":"3g:17a;8r:6ty;8s:2pr;bg:1c5;c6:5ft,1fj","smoker":"7e:7p;9k:4ta","smoking":"3z:1iw;41:2by","smot":"j:no"});
+ARCHIVO.indice("sm",{"sma":"6y:8es","smash":"5j:2r2;ac:1wp","smile":"8q:6b7,c","smith":"4a:1bg;6d:vt,b;ap:5pt","smn":"2w:bk","smock":"76:kb;c3:136","smoke":"3i:17a;8t:6ty;8u:2pr;bi:1c5;c8:5ft,1fj","smoker":"7g:7p;9m:4ta","smoking":"41:1iw;43:2by","smot":"m:no"});

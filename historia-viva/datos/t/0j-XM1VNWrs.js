@@ -1,0 +1,1 @@
+ARCHIVO.recibir({"id":"0j-XM1VNWrs","fecha":"20261228","r":[[0,"pero nosotros nacimos, nacimos en la calle, en San Telmo. Son artistas que trabajan a la gorra"],[12,"todos los domingos en San Telmo."],[32,"El Cuarteto Extraordinario, una banda que he visto nacer, crecer eh y evolucionar en su lucha por llevar el tango a otro nivel."],[49,"Pará un cachito."],[60,"Ahí va."]]});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("tc",{"tc":"4s:2aj;7l:6dd","tc2000":"6b:33n,5,c","tch":"8t:5ym","tchaikovsky":"4l:fc;4x:f5;5c:6l2,l;5u:ez;5y:1j2;9f:2u9;at:2ug;be:3fg,l","tck":"9j:1go","tco":"8n:3dc;c4:11x"});
+ARCHIVO.indice("tc",{"tc":"4u:2aj;7n:6dd","tc2000":"6d:33m,5,c","tch":"8v:5ym","tchaikovsky":"4n:fc;4z:f5;5e:6l2,l;5w:ez;60:1j2;9h:2u9;av:2ug;bg:3fg,l","tck":"9l:1go","tco":"6c:3w0;8p:3dc;c6:11x"});

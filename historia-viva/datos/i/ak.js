@@ -1,1 +1,1 @@
-ARCHIVO.indice("ak",{"aka":"66:3up;6i:x4","aki":"7j:ax6","akon":"3s:6c"});
+ARCHIVO.indice("ak",{"ak":"6r:j0","aka":"68:3ul;6k:gz","aki":"7l:ax6","akon":"3u:6c"});

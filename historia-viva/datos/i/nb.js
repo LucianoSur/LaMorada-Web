@@ -1,1 +1,1 @@
-ARCHIVO.indice("nb",{"nba":"e:no;38:5n"});
+ARCHIVO.indice("nb",{"nba":"h:no;3a:5n"});

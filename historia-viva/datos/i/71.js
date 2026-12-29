@@ -1,1 +1,1 @@
-ARCHIVO.indice("71",{"71":"6b:3zj;7c:1jy;82:17y,1;a0:1ol"});
+ARCHIVO.indice("71",{"71":"6d:3zi;7e:1jy;84:17y,1;a2:1ol"});

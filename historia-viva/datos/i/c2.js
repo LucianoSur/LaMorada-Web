@@ -1,1 +1,1 @@
-ARCHIVO.indice("c2",{"c2":"73:52g"});
+ARCHIVO.indice("c2",{"c2":"75:52g"});

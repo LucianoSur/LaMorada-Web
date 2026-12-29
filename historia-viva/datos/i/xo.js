@@ -1,1 +1,1 @@
-ARCHIVO.indice("xo",{"xodo":"67:72f,q","xomi":"8s:1wa"});
+ARCHIVO.indice("xo",{"xomi":"8u:1wa"});

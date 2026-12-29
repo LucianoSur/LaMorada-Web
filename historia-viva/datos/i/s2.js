@@ -1,1 +1,1 @@
-ARCHIVO.indice("s2",{"s2":"5f:5w6"});
+ARCHIVO.indice("s2",{"s2":"5h:5w6"});

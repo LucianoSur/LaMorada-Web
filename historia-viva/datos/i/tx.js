@@ -1,1 +1,1 @@
-ARCHIVO.indice("tx",{"txt":"3o:24p"});
+ARCHIVO.indice("tx",{"txt":"3q:24p"});
