@@ -5,62 +5,47 @@ const cuerpo = document.body, calmo = matchMedia('(prefers-reduced-motion:reduce
 const ALTO = { pieza: 844, musica: 844, fotos: 844, nosotros: 717, contacto: 844, balcon: 844 };
 let escena = 'pieza', noche = false, sonando = false;
 
-/* ---------- Sonido: todo sintetizado, no hay archivos de audio ---------- */
-let ac, salida, ambiente, ruidoBuf, conSonido = true;
+/* ---------- Sonido: grabaciones reales mezcladas en una sola pista, más un ambiente para el día y otro para la noche ---------- */
+// Dónde empieza y cuánto dura cada sonido dentro de sonidos/sonidos.mp3, en segundos
+const PISTA = { clic: [0.1, 0.255], paso: [0.475, 0.948], puaa: [1.544, 2.551], guitarra: [4.214, 2.632], premio: [6.966, 2.953], gato: [10.039, 1.115], gatito: [11.274, 2.041], mate: [13.435, 1.896], copa: [15.451, 2.719], golpe: [18.29, 0.54], tela: [18.95, 1.114], papel: [20.184, 1.078], pegar: [21.381, 1.733], heladera: [23.234, 2.875], cafe: [26.229, 2.902], regar: [29.252, 2.202], chapa: [31.573, 0.59], campana: [32.284, 5.107], bocina: [37.511, 4.7], puerta: [42.331, 0.651], llave: [43.102, 0.316], cama: [43.538, 2.012] };
+const LAZO = { dia: 30, noche: 20 }; // segundos que se repiten; el archivo trae .2 de más en cada punta
+let ac, salida, ambiente, ventana, conSonido = true, pista, pendiente, fuentes = {};
+const bajar = n => fetch(`sonidos/${n}.mp3?v=1`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); });
+const leer = d => new Promise((si, no) => ac.decodeAudioData(d, si, no));
+let crudo; const pedirPista = () => crudo = crudo || bajar('sonidos').catch(() => { crudo = null; });
+if (!navigator.connection?.saveData) addEventListener('load', () => setTimeout(pedirPista, 800));
 function audio() {
   if (ac) return;
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   ac = new AC(); salida = ac.createGain(); salida.connect(ac.destination);
-  ambiente = ac.createGain(); ambiente.gain.value = 0; ambiente.connect(salida);
-  ruidoBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
-  const d = ruidoBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  const aire = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  aire.buffer = ruidoBuf; aire.loop = true; f.type = 'lowpass'; f.frequency.value = 330; g.gain.value = .07;
-  aire.connect(f).connect(g).connect(ambiente); aire.start();
-  setInterval(bichos, 1500); nivelar();
+  ventana = ac.createBiquadFilter(); ventana.type = 'lowpass'; ventana.frequency.value = 2600; ventana.connect(salida);
+  ambiente = ac.createGain(); ambiente.gain.value = 0; ambiente.connect(ventana);
+  pedirPista().then(d => d && leer(d)).then(b => { pista = b; if (pendiente && performance.now() - pendiente[1] < 1500) suena(pendiente[0]); pendiente = null; }).catch(() => {});
+  ambientar();
 }
-function nivelar() { if (ac) ambiente.gain.setTargetAtTime(sonando ? 0 : 1, ac.currentTime, .5); }
-function tono(f0, f1, dur, vol, tipo = 'sine', cuando = 0, destino = salida) {
-  if (!ac) return; const t = ac.currentTime + cuando, o = ac.createOscillator(), g = ac.createGain();
-  o.type = tipo; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.02, dur / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(g).connect(destino); o.start(t); o.stop(t + dur + .05);
+// Adentro de la pieza la calle llega apagada; en el balcón se abre
+function nivelar() {
+  if (!ac) return; const afuera = escena === 'balcon', t = ac.currentTime;
+  ambiente.gain.setTargetAtTime(sonando ? 0 : afuera ? 1.6 : .8, t, .5); ventana.frequency.setTargetAtTime(afuera ? 12000 : 2600, t, .3);
 }
-function ruido(frec, dur, vol, tipo = 'bandpass', cuando = 0, q = 1) {
-  if (!ac) return; const t = ac.currentTime + cuando, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  s.buffer = ruidoBuf; f.type = tipo; f.frequency.value = frec; f.Q.value = q;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  s.connect(f).connect(g).connect(salida); s.start(t, Math.random()); s.stop(t + dur + .05);
+function ambientar() {
+  if (!ac) return; const n = noche ? 'noche' : 'dia';
+  if (!fuentes[n]) {
+    const g = ac.createGain(); g.gain.value = 0; g.connect(ambiente); fuentes[n] = g;
+    bajar(n).then(leer).then(b => { const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .2; s.loopEnd = .2 + LAZO[n]; s.connect(g); s.start(0, .2); }).catch(() => { delete fuentes[n]; });
+  }
+  for (const k in fuentes) fuentes[k].gain.setTargetAtTime(k === n ? 1 : 0, ac.currentTime, .8);
+  nivelar();
 }
-function cuerda(frec, cuando = 0, vol = .3) {
-  if (!ac) return; const sr = ac.sampleRate, n = Math.round(sr / frec), b = ac.createBuffer(1, sr * 2, sr), d = b.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-  for (let i = n; i < d.length; i++) d[i] = .4975 * (d[i - n] + d[i - n + 1]);
-  const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(salida); s.start(ac.currentTime + cuando);
+const ultimos = {};
+function suena(n) {
+  if (!conSonido || !ac || !PISTA[n]) return;
+  if (!pista) { pendiente = [n, performance.now()]; return; }
+  const [desde, dura] = PISTA[n], t = ac.currentTime, s = ac.createBufferSource(), g = ac.createGain();
+  if (ultimos[n]) ultimos[n].gain.setTargetAtTime(0, t, .04); // si se toca de nuevo, el anterior se apaga y no se amontonan
+  ultimos[n] = g; s.buffer = pista; s.playbackRate.value = ['guitarra', 'premio', 'campana'].includes(n) ? 1 : .96 + Math.random() * .08;
+  s.connect(g).connect(salida); s.start(t, desde, dura);
 }
-function bichos() {
-  if (document.hidden || sonando || !conSonido) return;
-  if (noche) { for (let i = 0; i < 4; i++) tono(4300, 4200, .05, .012, 'sine', i * .075, ambiente); }
-  else if (Math.random() < .3) { const f = 2300 + Math.random() * 1300; for (let i = 0; i < 3; i++) tono(f, f * 1.25, .09, .02, 'sine', i * .14, ambiente); }
-}
-const son = {
-  clic: () => ruido(1700, .05, .25), paso: () => { ruido(150, .16, .5, 'lowpass'); ruido(140, .16, .45, 'lowpass', .24); },
-  puaa: () => { ruido(900, .12, .3); for (let i = 0; i < 9; i++) ruido(3500, .02, .12, 'bandpass', .15 + Math.random()); },
-  guitarra: () => [110, 164.8, 220, 261.6, 329.6, 440].forEach((f, i) => cuerda(f, i * .045, .22)),
-  gato: () => { tono(480, 760, .2, .12, 'sawtooth'); tono(760, 420, .42, .1, 'sawtooth', .18); },
-  ronroneo: () => { for (let i = 0; i < 34; i++) ruido(110, .035, .5, 'lowpass', i * .042); },
-  mate: () => { for (let i = 0; i < 9; i++) ruido(500 + i * 90, .07, .22, 'bandpass', i * .06, 5); },
-  copa: () => { tono(1900, 1880, 1.1, .1); tono(2870, 2850, .8, .05); },
-  golpe: () => { tono(130, 45, .2, .6); ruido(700, .07, .4); tono(130, 45, .2, .5, 'sine', .22); ruido(700, .07, .35, 'bandpass', .22); },
-  tela: () => ruido(2400, .28, .12), heladera: () => { tono(90, 60, .12, .4); tono(58, 57, 1.6, .16, 'triangle', .1); },
-  cafe: () => ruido(4200, 1.1, .1, 'highpass'), chapa: () => { tono(820, 800, .5, .12, 'triangle'); tono(1370, 1340, .35, .07, 'triangle'); },
-  campana: () => [0, 1.1].forEach(c => { tono(392, 390, 2.4, .16, 'sine', c); tono(938, 934, 1.6, .07, 'sine', c); tono(1176, 1170, 1, .04, 'sine', c); }),
-  bocina: () => { [0, .22].forEach(c => { tono(392, 390, .14, .05, 'square', c); tono(494, 492, .14, .04, 'square', c); }); },
-  puerta: () => tono(310, 520, .5, .035, 'sawtooth'), llave: () => { ruido(2600, .03, .5); ruido(1500, .03, .4, 'bandpass', .06); },
-  cama: () => { ruido(400, .3, .35, 'lowpass'); tono(210, 160, .22, .04, 'sawtooth', .05); },
-  premio: () => [220, 261.6, 329.6, 440, 523.3, 659.3].forEach((f, i) => cuerda(f, i * .11, .28)),
-};
-const suena = n => { if (conSonido && ac && son[n]) son[n](); };
 
 /* ---------- Cartel de diálogo ---------- */
 const dialogo = $('.dialogo'); let relojDialogo;
@@ -71,7 +56,7 @@ function decir(t, ms) {
 
 /* ---------- Secretos ---------- */
 const FRASES = {
-  gato: { son: ['ronroneo', 'gato'], dia: ['Ronronea en dos por cuatro.', 'No lo despiertes: anoche volvió tarde.'], noche: ['Se fue a la baranda a escuchar qué suena en la cuadra.', 'Desde ahí vigila las dos veredas.'] },
+  gato: { son: ['gatito', 'gato'], dia: ['Ronronea en dos por cuatro.', 'No lo despiertes: anoche volvió tarde.'], noche: ['Se fue a la baranda a escuchar qué suena en la cuadra.', 'Desde ahí vigila las dos veredas.'] },
   mate: { son: ['mate', 'copa'], dia: ['Todavía está caliente. Un cebador atento nunca lo deja lavar.', 'Agua a ochenta grados y sin apuro.'], noche: ['De noche el mate le deja el lugar al tinto.', 'Hay dos copas servidas. Una es tuya.'] },
   guitarra: { son: ['guitarra'], dia: ['Un la menor, para empezar.', 'En el quinteto hay dos guitarras: Alonso Ortiz y Guido Arce.'], noche: ['Bajito, que los vecinos duermen.'] },
   guantes: { son: ['golpe'], dia: ['Uno, dos. El compás también se entrena.', 'Rojos, como corresponde.'], noche: ['A esta hora ya no pelea nadie.'] },
@@ -79,8 +64,8 @@ const FRASES = {
   heladera: { son: ['heladera'], dia: ['Medio limón, soda y un frasco sin etiqueta.', 'El frasco sigue sin etiqueta.'], noche: ['La única luz de la madrugada.'] },
   cafetera: { son: ['cafe'], dia: ['Café para el ensayo de la tarde.'], noche: ['¿Café a esta hora? Entonces hay milonga.'] },
   campanario: { son: ['campana'], dia: ['Da la hora cuando se acuerda.'], noche: ['A esta hora las campanas también descansan. Bueno, casi.'] },
-  pegatina: { son: ['tela'], dia: ['A la mañana la pared amanece empapelada.'], noche: ['Engrudo, escoba y a la próxima esquina.', 'Así se avisa que hay tango: pared por pared.'] },
-  malvones: { son: ['mate'], dia: ['Los malvones se riegan a la mañana, antes del ensayo.'], noche: ['De noche no se riegan. Pero se les puede cantar.'] },
+  pegatina: { son: ['pegar'], dia: ['A la mañana la pared amanece empapelada.'], noche: ['Engrudo, escoba y a la próxima esquina.', 'Así se avisa que hay tango: pared por pared.'] },
+  malvones: { son: ['regar', 'guitarra'], dia: ['Los malvones se riegan a la mañana, antes del ensayo.'], noche: ['De noche no se riegan. Pero se les puede cantar.'] },
   balcon: { son: ['bocina'], dia: ['Entra el ruido de la calle. Algún vecino está cantando.'], noche: ['La ciudad afina bajito.'] },
   cartel: { son: ['chapa'], dia: ['Otro. Quinteto. De tango. No hay mucho más que explicar.'], noche: ['El fileteado se lee hasta con la luz apagada.'] },
 };
@@ -97,7 +82,7 @@ function secreto(k) {
 }
 
 /* ---------- Mapa de objetos. Coordenadas sobre una imagen de 1500 px de ancho ---------- */
-const cuarteto = () => { suena('tela'); window.open('../cuarteto/', '_blank', 'noopener'); };
+const cuarteto = () => { suena('papel'); window.open('../cuarteto/', '_blank', 'noopener'); };
 const caja = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]];
 const MAPA = {
   pieza: [
@@ -133,7 +118,7 @@ const MAPA = {
   fotos: [{ n: 'Discos: música', a: () => ir('musica'), b: 'f-equipo', t: 'Música', p: caja(525, 742, 925, 844) }],
   nosotros: [
     { n: 'Sillón: leer la reseña', a: () => abrir('nosotros'), b: 's-sillon', t: 'Leer la reseña', p: [[150, 390], [195, 305], [425, 315], [540, 415], [690, 480], [870, 495], [880, 545], [850, 690], [600, 717], [440, 717], [190, 535]] },
-    { n: 'Revista: descargar el dossier', a: () => { suena('tela'); $('#p-nosotros a[download]').click(); decir('El dossier del quinteto. Llevátelo.'); }, b: 's-revista', t: 'Dossier', p: [[632, 340], [668, 306], [718, 318], [690, 352]] },
+    { n: 'Revista: descargar el dossier', a: () => { suena('papel'); $('#p-nosotros a[download]').click(); decir('El dossier del quinteto. Llevátelo.'); }, b: 's-revista', t: 'Dossier', p: [[632, 340], [668, 306], [718, 318], [690, 352]] },
     { k: 'mate', b: 's-mate', n: 'Mate', p: caja(750, 260, 866, 382) },
     { k: 'guitarra', b: 's-guitarra', n: 'Guitarra', p: [[1222, 110], [1252, 118], [1205, 285], [1222, 300], [1205, 425], [1150, 432], [1093, 395], [1125, 270], [1160, 265]] },
     { k: 'gato', b: 's-gato', n: 'Gato', p: caja(858, 124, 964, 170) },
@@ -231,7 +216,7 @@ async function adelantar() {
 function mostrar(e) {
   if (!Object.hasOwn(ALTO, e)) e = 'pieza';
   if (e === escena) return;
-  const antes = escena; escena = e; suena('paso'); cerrarPaneles();
+  const antes = escena; escena = e; suena('paso'); nivelar(); cerrarPaneles();
   const foco = $(`.punto[data-id="${e === 'pieza' ? antes : e}"]`), r = foco && foco.getBoundingClientRect();
   if (e !== 'pieza' && antes === 'pieza' && r) { const s = $('#e-pieza').style; s.setProperty('--ox', r.x + r.width / 2 + 'px'); s.setProperty('--oy', r.y + r.height / 2 + 'px'); }
   $$('.escena').forEach(s => { const si = s.id === 'e-' + e; s.classList.toggle('activa', si); s.inert = !si; });
@@ -255,7 +240,7 @@ function dormir() {
   noche = !noche; cuerpo.classList.toggle('es-noche', noche); suena('cama'); setTimeout(() => suena('llave'), 320);
   $$('[data-cama-texto] span').forEach(t => { t.textContent = noche ? 'Despertarse' : 'Dormir'; });
   $('meta[name=theme-color]').content = noche ? '#0b1224' : '#2b1a12';
-  luces(); decir(noche ? 'Cinco minutitos, nada más.' : 'Arriba. Ya está el agua para el mate.');
+  luces(); ambientar(); decir(noche ? 'Cinco minutitos, nada más.' : 'Arriba. Ya está el agua para el mate.');
 }
 function luces() {
   $$('[data-de]').forEach(b => { b.hidden = b.dataset.de !== (noche ? 'noche' : 'dia'); });
@@ -332,7 +317,7 @@ fechas.forEach(f => {
   if (/^https?:/.test(f.link || '')) { const a = document.createElement('a'); a.className = 'enlace'; a.href = f.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Entradas e información'; n.append(a); }
   caja2.append(n);
 });
-function agenda() { suena('tela'); abrir('agenda'); }
+function agenda() { suena('papel'); abrir('agenda'); }
 {
   const y = hoy.getFullYear(), m = hoy.getMonth(), a = $('#almanaque'), g = document.createElement('span'), t = document.createElement('b');
   t.textContent = hoy.toLocaleDateString('es-AR', { month: 'long' }).toUpperCase();
