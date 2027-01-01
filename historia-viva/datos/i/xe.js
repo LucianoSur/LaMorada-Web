@@ -1,1 +1,1 @@
-ARCHIVO.indice("xe",{"xena":"3i:57h","xenofoba":"8i:2jb","xenofobia":"8h:m7","xerez":"bg:1mb;bk:7i1"});
+ARCHIVO.indice("xe",{"xena":"3i:57h","xenofoba":"8i:28a","xenofobia":"8h:m7","xerez":"be:1mb;bi:7i1"});

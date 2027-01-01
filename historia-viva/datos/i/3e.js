@@ -1,1 +1,1 @@
-ARCHIVO.indice("3e",{"3es":"9y:8t4"});
+ARCHIVO.indice("3e",{"3es":"9x:8t4"});

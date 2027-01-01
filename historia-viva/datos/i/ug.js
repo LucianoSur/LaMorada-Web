@@ -1,1 +1,1 @@
-ARCHIVO.indice("ug",{"ug":"8r:2jz","ugalde":"aw:1u4","ugarte":"7s:96,3","ugly":"bi:1t5","ugt":"31:mp;bu:2ep","uguito":"95:4sk"});
+ARCHIVO.indice("ug",{"ugalde":"av:1u4","ugarte":"7s:7f,3","ugly":"bg:1t5","ugt":"31:mp;bs:2ep","uguito":"95:4rr"});

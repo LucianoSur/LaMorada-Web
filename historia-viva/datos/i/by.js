@@ -1,1 +1,1 @@
-ARCHIVO.indice("by",{"by":"2n:nu;2z:1d4;4c:2rd;4d:3hj;4i:2yk;5a:73x;5z:106;68:56y;6r:1zr;88:1ja,4;8f:7t7;8r:2bm,9,3qk,g7;8v:2l5;9c:72s;9s:dwi;a7:6b9;bf:8uk;bk:1yw;bt:54x;bx:3rq","bye":"52:cg;68:57l,1;9j:1cz,1;ai:63,1;bg:4e","byom":"93:133","bypasear":"7s:2j8","byron":"5l:2ff"});
+ARCHIVO.indice("by",{"by":"2n:nu;2z:1d4;4c:2rd;4d:3hj;4i:2yk;5a:73x;5z:106;68:56y;6r:1zr;88:1ih;8f:7t7;8r:1nj,4cj,h8;8v:254;9b:6ov;9r:dwi;a6:6b9;bd:8uk;bi:1yw;br:54x;bv:3rq","bye":"52:cg;68:57l,1;9i:1cz,1;ah:63,1;be:4e","byom":"93:12o","bypasear":"7s:2hv","byron":"5l:2ff"});

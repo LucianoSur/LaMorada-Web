@@ -1,1 +1,1 @@
-ARCHIVO.indice("mr",{"mre":"a1:18b"});
+ARCHIVO.indice("mr",{"mra":"87:23r","mre":"a0:18b"});

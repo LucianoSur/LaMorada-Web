@@ -1,1 +1,1 @@
-ARCHIVO.indice("wl",{"wling":"c1:839"});
+ARCHIVO.indice("wl",{"wling":"bz:839"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("ew",{"ew":"bm:2g5"});
+ARCHIVO.indice("ew",{"ew":"bk:2g5"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("jb",{"jb":"bo:2ug"});
+ARCHIVO.indice("jb",{"jb":"bm:2ug"});

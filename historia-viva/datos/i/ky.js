@@ -1,1 +1,1 @@
-ARCHIVO.indice("ky",{"ky":"9p:2ag","kyd":"8r:65b,g","kyi":"5b:fm","kylie":"bf:4oh"});
+ARCHIVO.indice("ky",{"ky":"9o:2ag","kyi":"5b:fm","kyl":"8r:3ur","kylie":"bd:4oh","kylla":"8r:3r0,35c","kyntaa":"8r:667"});

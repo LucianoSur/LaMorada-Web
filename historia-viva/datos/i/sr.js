@@ -1,1 +1,1 @@
-ARCHIVO.indice("sr",{"sr":"6m:48x","sroit":"74:rq","sros":"8r:5r0"});
+ARCHIVO.indice("sr",{"sr":"6m:48x;87:1fw","sroit":"74:rq"});

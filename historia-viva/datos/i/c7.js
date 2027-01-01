@@ -1,1 +1,1 @@
-ARCHIVO.indice("c7",{"c7":"bv:18j,ev"});
+ARCHIVO.indice("c7",{"c7":"bt:18j,ev"});

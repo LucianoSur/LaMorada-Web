@@ -1,1 +1,1 @@
-ARCHIVO.indice("ly",{"ly":"97:5tl","lynch":"2u:29s;3o:2mg;42:1vo;44:2oe;50:190;7y:39y;9j:5vu;ae:4zd;bi:4td;bz:49z","lynchter":"b6:4xl","lyndon":"3g:779","lyon":"3o:19i;3r:3c6;4c:hl,199,w4,7,8;4d:p0,ia,19z,w1,7,8;4i:28u;bi:87b;by:2wo;c5:5bz","lysy":"3e:2ux"});
+ARCHIVO.indice("ly",{"ly":"97:572","lynch":"2u:29s;3o:2mg;42:1vo;44:2oe;50:190;7y:39y;9i:5vu;ad:4zd;bg:4td;bx:49z","lynchter":"b5:4xl","lyndon":"3g:779","lyon":"3o:19i;3r:3c6;4c:hl,199,w4,7,8;4d:p0,ia,19z,w1,7,8;4i:28u;bg:87b;bw:2wo;c3:5bz","lysy":"3e:2ux"});

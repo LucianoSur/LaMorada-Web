@@ -1,1 +1,1 @@
-ARCHIVO.indice("wr",{"wren":"4l:il","write":"7w:44u","writing":"8r:2ef","written":"7w:2gp;8r:6il","wrong":"9u:124,1h;a2:26j,1e"});
+ARCHIVO.indice("wr",{"wren":"4l:il","write":"7w:3uo","writing":"8r:1pb","written":"7w:26j;8r:6h9","wrong":"9t:124,1h;a1:26j,1e"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("gw",{"gwadar":"c8:2jx"});
+ARCHIVO.indice("gw",{"gwadar":"c6:2jx"});

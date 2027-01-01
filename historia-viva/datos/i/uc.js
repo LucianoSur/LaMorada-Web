@@ -1,1 +1,1 @@
-ARCHIVO.indice("uc",{"uc":"4x:6j8","uca":"4c:1gw,d;4d:26u,d;b9:4hd,7,7,8,9,10","ucd":"7n:4u","ucha":"9p:2i8","uchardo":"41:7se","uchi":"9r:1nd","uchiha":"as:49o","uchitel":"ba:3qz","ucina":"97:1zz,2mw,6u","ucion":"94:5u5","ucrania":"aa:4tc","ucu":"9m:57f"});
+ARCHIVO.indice("uc",{"uc":"4x:6j8","uca":"4c:1gw,d;4d:26u,d;b8:4hd,7,7,8,9,10","ucha":"9o:2i8","uchardo":"41:7se","uchi":"9q:1nd","uchiha":"ar:49o","uchitel":"b9:3qz","ucho":"7p:6l8;86:6f;8o:5lh","ucina":"97:1dg,2mw,6u","ucion":"94:5pz","ucrania":"a9:4tc","ucu":"9l:57f"});

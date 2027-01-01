@@ -1,1 +1,1 @@
-ARCHIVO.indice("ix",{"ixter":"at:25o"});
+ARCHIVO.indice("ix",{"ixter":"as:25o"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("yb",{"yb":"a6:bn","yba":"z:a;8q:2v4","ybre":"9l:6mo"});
+ARCHIVO.indice("yb",{"yb":"a5:bn","yba":"z:a","ybre":"9k:6mo"});

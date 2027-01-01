@@ -1,1 +1,1 @@
-ARCHIVO.indice("qq",{"qq":"bz:6be"});
+ARCHIVO.indice("qq",{"qq":"bx:6be"});

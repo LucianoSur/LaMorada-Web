@@ -1,1 +1,1 @@
-ARCHIVO.indice("tk",{"tk":"75:3d7;80:3qu;9j:9kk;bm:138"});
+ARCHIVO.indice("tk",{"tk":"75:3d7;80:3qs;9i:9kk;bk:138"});

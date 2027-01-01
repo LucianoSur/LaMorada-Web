@@ -1,1 +1,1 @@
-ARCHIVO.indice("zp",{"zp":"bo:1kz"});
+ARCHIVO.indice("zp",{"zp":"bm:1kz"});

@@ -1,1 +1,1 @@
-ARCHIVO.indice("bp",{"bpm":"c0:1st"});
+ARCHIVO.indice("bp",{"bpm":"by:1st"});

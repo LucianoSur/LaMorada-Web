@@ -1,1 +1,1 @@
-ARCHIVO.indice("2o",{"2o":"c8:sw"});
+ARCHIVO.indice("2o",{"2o":"c6:sw"});

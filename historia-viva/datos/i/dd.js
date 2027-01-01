@@ -1,1 +1,1 @@
-ARCHIVO.indice("dd",{"ddo":"9m:nq"});
+ARCHIVO.indice("dd",{"ddo":"9l:nq"});
